@@ -39,7 +39,7 @@ A system has one `final` for x and one for y, each with its `name`. The words of
 ## How much to write
 
 - As many lines as a good student writes in the exam: 4 to 9 steps for a full question, 2 to 4 for half a question.
-- Every line follows from the one before. If a step needs a rule from the lecture, name it ("Shifting rule:", "By parts, with $u = x$:").
+- Every line follows from the one before. If a step needs a rule from the lecture, name it: `"Shifting rule:"` or `"By parts, with $u = x$:"`.
 - For partial fractions show how each constant is found.
 - Proofs: write the proof of the lecture, line by line. A proof needs no `final`. Put its result into a box yourself: `"tex": "\\boxed{\\,= \\frac{1}{s-a}\\,}"`.
 - One line must fit on the page (about 75 signs of maths). `answers` tells which lines are too wide. Split them.
