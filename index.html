@@ -1,0 +1,1899 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Exam Predictor in 3D</title>
+    <meta
+      name="description"
+      content="A 3D graph of every formula, subject and question behind the most likely final exam in Engineering Mathematics I. Rotate it, zoom in and click any point to see its numbers."
+    />
+    <meta name="theme-color" content="#f3f4f5" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Exam Predictor in 3D" />
+    <meta
+      property="og:description"
+      content="Every formula, subject and question behind the most likely final exam in Engineering Mathematics I. Rotate it and click any point."
+    />
+    <meta property="og:image" content="https://xgrs8.github.io/Exam_predictor/preview.webp" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffffff'/%3E%3Cpath d='M8 9 24 16M8 23 24 16' stroke='%234a535a' stroke-width='2'/%3E%3Ccircle cx='8' cy='9' r='4' fill='%23b5841f'/%3E%3Ccircle cx='8' cy='23' r='4' fill='%23a8402e'/%3E%3Ccircle cx='23' cy='16' r='5.5' fill='%2324568c'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700&family=Red+Hat+Text:wght@400;500;700&family=STIX+Two+Math&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap"
+    />
+    <style>
+      /* page */
+      :root {
+        color-scheme: light;
+        /* every color of the page and of the graph is in this list */
+        --back: #f3f4f5;
+        --panel: #ffffff;
+        --raise: #eef0f2;
+        --hover: #e2e6e9;
+        --line: #d5dade;
+        --ink: #1c2227;
+        --dim: #59636b;
+        --field: #ffffff;
+        --track: #dfe3e6;
+        --scroll: #b6bfc6;
+        --main: #1d4671;
+        --main-hover: #163657;
+        --on-main: #ffffff;
+        --neutral: #4a535a;
+        --steps: #9aa3aa;
+        /* the main groups of the course, in order */
+        --group1: #b5841f;
+        --group2: #24568c;
+        --group3: #a8402e;
+        --group4: #1a8f66;
+        --group5: #8a4f92;
+        --group6: #6f7f1f;
+        --math: 'STIX Two Math', 'Cambria Math', 'Latin Modern Math', 'STIX Two Text', math, serif;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--back);
+        color: var(--ink);
+        font:
+          16px/1.5 'Red Hat Text',
+          system-ui,
+          sans-serif;
+        overflow: hidden;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: 'Red Hat Display', system-ui, sans-serif;
+        line-height: 1.1;
+        margin: 0;
+        text-wrap: balance;
+      }
+      p {
+        margin: 0;
+      }
+      button,
+      input {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        background: var(--raise);
+        border-radius: 10px;
+        min-height: 44px;
+        padding: 0 14px;
+      }
+      button:hover {
+        background: var(--hover);
+      }
+      :focus-visible {
+        outline: 3px solid var(--main);
+        outline-offset: 2px;
+      }
+      math {
+        font-family: var(--math);
+        font-size: 1.14em;
+      }
+      math:not(:last-child) {
+        margin-right: 0.2em;
+      }
+      #app {
+        height: 100%;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 404px;
+      }
+      @media (max-width: 979px) {
+        #app {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: minmax(0, 57fr) minmax(0, 43fr);
+        }
+      }
+
+      /* graph */
+      #stage {
+        position: relative;
+        overflow: hidden;
+        background: var(--back);
+      }
+      #web {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+        touch-action: none;
+        cursor: grab;
+      }
+      #web.drag {
+        cursor: grabbing;
+      }
+      #web.over {
+        cursor: pointer;
+      }
+      #top {
+        position: absolute;
+        inset: 0 0 auto 0;
+        padding: 18px 20px;
+        display: flex;
+        gap: 14px 24px;
+        justify-content: space-between;
+        align-items: flex-start;
+        pointer-events: none;
+        flex-wrap: wrap;
+      }
+      #top > * {
+        pointer-events: auto;
+      }
+      #top h1 {
+        font-size: clamp(22px, 2.6vw, 34px);
+      }
+      #top p {
+        color: var(--dim);
+        margin-top: 7px;
+        font-size: 16px;
+        line-height: 1.4;
+        max-width: 470px;
+      }
+      #hint {
+        position: absolute;
+        right: 20px;
+        bottom: 18px;
+        line-height: 44px;
+        color: var(--dim);
+        pointer-events: none;
+        transition: opacity 0.5s;
+      }
+      #hint.off {
+        opacity: 0;
+      }
+      #hint .touch {
+        display: none;
+      }
+      @media (pointer: coarse) {
+        #hint .mouse {
+          display: none;
+        }
+        #hint .touch {
+          display: inline;
+        }
+      }
+      .seg {
+        position: absolute;
+        top: 18px;
+        right: 20px;
+        display: flex;
+        align-items: center;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 3px 3px 3px 14px;
+        color: var(--dim);
+      }
+      .seg span {
+        margin-right: 8px;
+      }
+      .seg button {
+        background: none;
+        min-height: 40px;
+        min-width: 44px;
+        padding: 0;
+        border-radius: 9px;
+        color: var(--dim);
+      }
+      .seg button[aria-pressed='true'] {
+        background: var(--main);
+        color: var(--on-main);
+        font-weight: 700;
+      }
+      #bottom {
+        position: absolute;
+        left: 20px;
+        bottom: 18px;
+        right: 20px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        pointer-events: none;
+      }
+      #bottom button {
+        pointer-events: auto;
+        background: var(--panel);
+        border: 1px solid var(--line);
+      }
+      #bottom button:hover {
+        background: var(--hover);
+      }
+      #bottom .sq {
+        width: 44px;
+        padding: 0;
+        font-size: 22px;
+        line-height: 1;
+      }
+      #bottom b {
+        font-weight: 400;
+      }
+      #spin {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
+      #spin svg {
+        width: 14px;
+        height: 14px;
+        fill: currentColor;
+        flex: none;
+      }
+      #spin .stop,
+      #spin.on .play {
+        display: none;
+      }
+      #spin.on .stop {
+        display: inline;
+      }
+      #spin b {
+        min-width: 102px;
+        text-align: left;
+      }
+      @media (max-width: 979px) {
+        #top {
+          padding: 12px 16px;
+        }
+        #top p {
+          display: none;
+        }
+        #hint {
+          right: 16px;
+          bottom: 12px;
+        }
+        #bottom {
+          left: 16px;
+          right: 16px;
+          bottom: 12px;
+        }
+        .seg {
+          top: 10px;
+          right: 12px;
+        }
+      }
+      @media (max-width: 560px) {
+        #top h1 {
+          font-size: 21px;
+          line-height: 1.75;
+        }
+        #hint {
+          line-height: 22px;
+          font-size: 15px;
+          text-align: right;
+        }
+        #hint .mouse {
+          display: none;
+        }
+        #hint .touch {
+          display: inline;
+        }
+        .seg {
+          padding-left: 12px;
+        }
+        #bottom button {
+          width: 44px;
+          padding: 0;
+          justify-content: center;
+        }
+        #bottom b {
+          display: none;
+        }
+        #reset::before {
+          content: '↺';
+          font-size: 20px;
+        }
+      }
+
+      /* panel */
+      #panel {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scroll) transparent;
+        background: var(--panel);
+        border-left: 1px solid var(--line);
+        overflow-y: auto;
+        padding: 18px 20px 32px;
+        overscroll-behavior: contain;
+      }
+      @media (max-width: 979px) {
+        #panel {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+          padding: 14px 16px 28px;
+        }
+      }
+      #find {
+        width: 100%;
+        min-height: 44px;
+        border-radius: 10px;
+        border: 1px solid var(--line);
+        background: var(--field);
+        padding: 0 14px;
+      }
+      #find::placeholder {
+        color: var(--dim);
+      }
+      #info {
+        margin-top: 16px;
+      }
+      #info h2 {
+        font-size: 25px;
+      }
+      #info h2 .math {
+        font-size: 20px;
+        line-height: 1.5;
+      }
+      #info h3 {
+        font-size: 16px;
+        margin: 24px 0 8px;
+      }
+      .kind {
+        color: var(--dim);
+        font-size: 14px;
+        margin-bottom: 6px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        flex: none;
+        display: inline-block;
+      }
+      .gem {
+        border-radius: 2px;
+        transform: rotate(45deg) scale(0.86);
+      }
+      .cube {
+        border-radius: 3px;
+      }
+      .big {
+        font:
+          700 40px/1 'Red Hat Display',
+          system-ui,
+          sans-serif;
+        margin: 14px 0 2px;
+      }
+      .big small {
+        font:
+          400 16px/1.3 'Red Hat Text',
+          system-ui,
+          sans-serif;
+        color: var(--dim);
+        margin-left: 8px;
+      }
+      .note {
+        color: var(--dim);
+      }
+      #info p + p,
+      #info .big + p {
+        margin-top: 10px;
+      }
+      .math {
+        overflow-x: auto;
+        padding: 6px 0 4px;
+        scrollbar-width: thin;
+        scrollbar-color: var(--scroll) transparent;
+      }
+      .eq {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .eq:last-child {
+        border-bottom: 0;
+      }
+      .eq > span {
+        display: block;
+        color: var(--dim);
+        font-size: 14px;
+        margin-bottom: 2px;
+      }
+      .eq .math {
+        padding: 2px 0;
+      }
+      .list {
+        display: grid;
+        gap: 6px;
+      }
+      .list button {
+        display: grid;
+        grid-template-columns: 12px minmax(0, 1fr) auto;
+        gap: 10px;
+        align-items: center;
+        text-align: left;
+        padding: 9px 12px;
+        line-height: 1.3;
+        width: 100%;
+      }
+      .list button b {
+        font-weight: 500;
+        color: var(--dim);
+        font-variant-numeric: tabular-nums;
+      }
+      .list button.lost {
+        background: none;
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+      .list button.lost span {
+        color: var(--dim);
+      }
+      .list .math {
+        padding: 0;
+        scrollbar-width: none;
+      }
+      .list math {
+        font-size: 1.06em;
+      }
+      details summary {
+        cursor: pointer;
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+        color: var(--dim);
+      }
+      .steps {
+        display: grid;
+        gap: 6px;
+        margin-top: 14px;
+        counter-reset: n;
+      }
+      .steps button {
+        display: grid;
+        grid-template-columns: 26px minmax(0, 1fr);
+        gap: 8px;
+        text-align: left;
+        padding: 10px 12px;
+        line-height: 1.35;
+        align-items: start;
+      }
+      .steps button::before {
+        counter-increment: n;
+        content: counter(n);
+        font-weight: 700;
+        color: var(--main);
+      }
+      .steps b {
+        display: block;
+      }
+      .steps span {
+        color: var(--dim);
+        font-size: 15px;
+      }
+      .steps button[aria-pressed='true'] {
+        background: var(--main);
+        color: var(--on-main);
+      }
+      .steps button[aria-pressed='true'] span {
+        color: inherit;
+      }
+      .steps button[aria-pressed='true']::before {
+        color: inherit;
+      }
+      .two {
+        display: grid;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .two #all[aria-pressed='true'] {
+        background: var(--ink);
+        color: var(--panel);
+        font-weight: 700;
+      }
+      .go {
+        background: var(--main);
+        color: var(--on-main);
+        font-weight: 700;
+      }
+      .go:hover {
+        background: var(--main-hover);
+      }
+      .keys {
+        display: grid;
+        gap: 8px;
+        margin-top: 4px;
+      }
+      .keys div {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .bars {
+        display: grid;
+        gap: 7px;
+        margin: 6px 0 4px;
+      }
+      .bars div {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 56px;
+        gap: 2px 10px;
+        font-size: 15px;
+      }
+      .bars i {
+        grid-column: 1/-1;
+        height: 7px;
+        border-radius: 4px;
+        background: var(--track);
+        position: relative;
+        overflow: hidden;
+      }
+      .bars i::after {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: var(--w);
+        background: var(--c);
+        border-radius: 4px;
+      }
+      .bars b {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .bars .no {
+        color: var(--dim);
+      }
+      .bars .no b {
+        font-weight: 500;
+      }
+      .bars .no i::after {
+        opacity: 0.45;
+      }
+      .why {
+        padding-left: 20px;
+        margin: 8px 0 0;
+        display: grid;
+        gap: 10px;
+      }
+      .why li::marker {
+        color: var(--main);
+        font-weight: 700;
+      }
+      .back {
+        background: none;
+        padding: 0;
+        color: var(--dim);
+        min-height: 44px;
+        margin: -6px 0 2px;
+      }
+      .back:hover {
+        background: none;
+        color: var(--ink);
+      }
+      @media (max-width: 380px) {
+        #info h2 .math {
+          font-size: 18px;
+        }
+        .list math {
+          font-size: 0.97em;
+        }
+        .list button {
+          padding: 9px 10px;
+          gap: 8px;
+        }
+      }
+
+      /* people who asked their computer for less motion */
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main id="app">
+      <section id="stage" aria-label="3D graph">
+        <canvas
+          id="web"
+          tabindex="0"
+          role="img"
+          aria-label="3D graph of points and lines. It starts with the lectures and the old exams, goes through the formulas, subjects, questions and forms, and ends at the most likely final exam. Use the arrow keys to rotate and plus or minus to zoom."
+        ></canvas>
+        <div id="top">
+          <div>
+            <h1>Exam Predictor</h1>
+            <p>Engineering Mathematics I. Every line means “goes into”, and it all ends at the most likely final exam.</p>
+          </div>
+        </div>
+        <div class="seg" id="seg" role="group" aria-label="Exam template"></div>
+        <p id="hint">
+          <span class="mouse">Drag to rotate, scroll to zoom, click a point</span><span class="touch">Drag to rotate,<br />tap a point</span>
+        </p>
+        <div id="bottom">
+          <button id="in" class="sq" aria-label="Zoom in">+</button><button id="out" class="sq" aria-label="Zoom out">−</button>
+          <button id="spin" class="on" aria-label="Stop turning">
+            <svg class="stop" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 1h3.4v12H2zM8.6 1H12v12H8.6z" /></svg
+            ><svg class="play" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 1 12.5 7 2.5 13z" /></svg><b>Stop turning</b>
+          </button>
+          <button id="reset" aria-label="Reset view"><b>Reset view</b></button>
+        </div>
+      </section>
+      <aside id="panel" aria-label="Details">
+        <input id="find" type="search" list="names" autocomplete="off" aria-label="Find a point" placeholder="Find a subject, form or question" />
+        <datalist id="names"></datalist>
+        <div id="info" aria-live="polite"></div>
+      </aside>
+    </main>
+    <script type="application/json" id="data">{"info":{"course":"Engineering Mathematics I","pages":106,"lecq":95,"base":6,"w":2,"hw":2,"start":10,"groups":["First order D.E.","Laplace transform","Second order D.E."],"steps_":1,"full":"mids","known":[18,27],"label":{"S":"S = ½ (pages/106 + questions/95)","L":"L = 1 − (1 − S)⁶","k":"k of 7 mids","P":"P = (k + 2L) / (7 + 2)","C":"C = (copied + 1) / (asked + 2)","split":"part of the proofs","w":"s = w / all w","E":"Exact = P × C × s","Z":"Exact = P (1 − C) Z / n","K":"K = 18/27","F":"F = (k + 10/n) / (T + 10)","D":"Changed = P (1 − C) K F","O":"Overall = Exact + Changed","T2":"x₂ = 1 − (1 − x)²"},"say":{"pages":"106 pages of the lectures teach one of these subjects. Title pages and general introductions are not counted.","lecq":"The lectures have 95 questions: 71 solved and 24 homework.","mids":"The 7 mids asked 31 questions directly. They show what the exams like to ask, but they don’t decide the shape of the final.","quiz":"The 5 quizzes asked 8 more questions.","home":"One homework question counts like 2 solved examples, because exams copy homework more often.","S":"How much of the lectures belongs to this subject: its part of the pages and its part of the questions, averaged.","L":"The chance that at least one of 6 exam questions is from this subject, if only the lectures decide.","k":"In how many of the 7 mids the subject was its own question. A subject that was only a step inside another question doesn’t count.","P":"The chance that the subject comes in the final. The lectures count like 2 more exams. If no old exam could ask the subject yet, P = L.","C":"How often a question of this subject was exactly a lecture question. The +1 and +2 keep it away from 0% and 100% while there is little data. All proofs share one copy rate.","split":"Properties has calculations and proofs. This number gives the proofs their part of its chance.","w":"The part of the subject’s chance that one question gets. Homework has w = 2, a solved example has w = 1.","E":"The chance that a lecture question comes word for word.","Z":"A question that was only in an exam can come again too. None of these 24 did so far, so Z is 1/27. n is how many of them the subject has.","K":"24 exam questions were not copies. 17 of them had a form we already knew. So a changed question usually has a known form.","F":"The part of the subject that one form gets. k = how often the form came, T = how often the subject came, n = its number of forms. The 10 gives every form a small start.","D":"The chance that a form comes with new numbers.","O":"The chance that a form comes in any way: exactly like one of its questions, or with new numbers.","T2":"This template has twice as many places. So every chance is taken twice.","R1":"The lectures decide the places: First order 27%, Laplace 49%, Second order 24%. In 6 questions that is 1, 3 and 1, and 1 place stays open. In 12 parts that is 3, 6 and 3.","R2":"A question with full marks has to be a full question. A small part can be short. One-line questions are never used.","R3":"The same form never comes twice in one exam. A subject can come twice, but it counts much less the second time. The most likely exams don’t share an exact question.","R4":"Copy rate 50% or more: the exam takes the exact question with the top Exact chance. Under 50%: it keeps the form with the top Overall chance and changes the numbers.","R5":"Partial fractions and Basic integration are steps inside other questions. Alone they get no place in the final.","R6":"The new numbers are made backwards from a clean answer. 8,186 made questions were checked by computer, and none was wrong."},"steps":[["Data","106 lecture pages, 95 lecture questions, 7 mids, 5 quizzes and the exam template."],["Subject chance","What the lectures teach and what the old exams asked become one chance, P."],["Subjects","16 subjects. A bigger ball has a bigger chance."],["Questions","119 questions. Each one gets its chance to come word for word."],["Forms","62 forms. Each one adds the chance of new numbers."],["Places and rules","Every place in the exam takes the subject with the top chance."]],"tpl":[{"name":"Template 1","text":"Template 1: 6 questions, leave 1, answer 5. Each question is 10 marks. 50 marks in total.","places":6,"parts":1,"marks":"10 marks","chances":1.0,"ring":4.9,"size":0.86,"what":"6 questions","won":"The 6 questions that won."},{"name":"Template 2","text":"Template 2: 6 questions with A and B, leave 1, answer 5. Each part is 5 marks, so there are 12 parts. 50 marks in total.","places":12,"parts":2,"marks":"5 marks","chances":2.0,"ring":6.4,"size":0.74,"what":"12 parts","won":"The 12 parts that won."}],"trust":"It is the most likely exam, not a promise. In a test with each old exam hidden once, 4 predicted exams together had the right form for 60% of its questions and the exact question for 18%. One exam alone had less.","ex":{"s":"s8","m":"m39","q":"q90","z":"q82","split":"s7"}},"f":{"S":"<math><mrow><mi>S</mi><mo>=</mo><mfrac><mn>1</mn><mn>2</mn></mfrac><mrow><mo>(</mo><mfrac><mtext>pages</mtext><mn>106</mn></mfrac><mo>+</mo><mfrac><mtext>questions</mtext><mn>95</mn></mfrac><mo>)</mo></mrow></mrow></math>","L":"<math><mrow><mi>L</mi><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>S</mi><mo>)</mo></mrow><mn>6</mn></msup></mrow></math>","k":"<math><mrow><mi>k</mi><mo>=</mo><mtext>old exams that asked it</mtext></mrow></math>","P":"<math><mrow><mi>P</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mo>+</mo><mn>2</mn><mi>L</mi></mrow><mrow><mn>7</mn><mo>+</mo><mn>2</mn></mrow></mfrac></mrow></math>","C":"<math><mrow><mi>C</mi><mo>=</mo><mfrac><mrow><mtext>copied</mtext><mo>+</mo><mn>1</mn></mrow><mrow><mtext>asked</mtext><mo>+</mo><mn>2</mn></mrow></mfrac></mrow></math>","w":"<math><mrow><mi>s</mi><mo>=</mo><mfrac><mi>w</mi><mrow><mtext>all </mtext><mi>w</mi><mtext> of the subject</mtext></mrow></mfrac></mrow></math>","E":"<math><mrow><mtext>Exact</mtext><mo>=</mo><mi>P</mi><mo>×</mo><mi>C</mi><mo>×</mo><mi>s</mi></mrow></math>","Z":"<math><mrow><mtext>Exact</mtext><mo>=</mo><mi>P</mi><mo>×</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>C</mi><mo>)</mo></mrow><mo>×</mo><mfrac><mi>Z</mi><mi>n</mi></mfrac></mrow></math>","K":"<math><mrow><mi>K</mi><mo>=</mo><mfrac><mrow><mn>17</mn><mo>+</mo><mn>1</mn></mrow><mrow><mn>24</mn><mo>+</mo><mn>3</mn></mrow></mfrac></mrow></math>","F":"<math><mrow><mi>F</mi><mo>=</mo><mfrac><mrow><mi>k</mi><mo>+</mo><mn>10</mn><mo>/</mo><mi>n</mi></mrow><mrow><mi>T</mi><mo>+</mo><mn>10</mn></mrow></mfrac></mrow></math>","D":"<math><mrow><mtext>Changed</mtext><mo>=</mo><mi>P</mi><mo>×</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>C</mi><mo>)</mo></mrow><mo>×</mo><mi>K</mi><mo>×</mo><mi>F</mi></mrow></math>","O":"<math><mrow><mtext>Overall</mtext><mo>=</mo><mtext>Exact</mtext><mo>+</mo><mtext>Changed</mtext></mrow></math>","T2":"<math><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>=</mo><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>x</mi><mo>)</mo></mrow><mn>2</mn></msup></mrow></math>","split":"<math><mrow><mtext>proofs</mtext><mo>=</mo><mfrac><mrow><mtext>proofs asked</mtext><mo>+</mo><mn>1</mn></mrow><mrow><mtext>asked</mtext><mo>+</mo><mn>2</mn></mrow></mfrac><mo>=</mo><mfrac><mrow><mn>2</mn><mo>+</mo><mn>1</mn></mrow><mrow><mn>5</mn><mo>+</mo><mn>2</mn></mrow></mfrac></mrow></math>"},"nodes":[{"i":"pages","t":"data","b":0,"n":"106 lecture pages","x":-16,"y":3.348,"z":0.59},{"i":"lecq","t":"data","b":0,"n":"95 lecture questions","x":-16,"y":1.163,"z":3.195},{"i":"mids","t":"data","b":0,"n":"7 mids","x":-16,"y":-2.185,"z":2.605},{"i":"quiz","t":"data","b":0,"n":"5 quizzes","x":-16,"y":-3.348,"z":-0.59},{"i":"home","t":"data","b":0,"n":"Homework counts 2","x":-16,"y":-1.163,"z":-3.195},{"i":"tmpl","t":"data","b":0,"n":"The exam template","x":-16,"y":2.185,"z":-2.605},{"i":"S","t":"f","b":0,"n":"Lecture share","x":-13.2,"y":2.5,"z":0.0},{"i":"k","t":"f","b":0,"n":"Asked directly","x":-12.6,"y":-2.2,"z":0.6},{"i":"L","t":"f","b":0,"n":"Lecture estimate","x":-11.0,"y":4.1,"z":0.4},{"i":"P","t":"f","b":0,"n":"Subject chance","x":-9.0,"y":1.2,"z":1.0},{"i":"C","t":"f","b":0,"n":"Copy rate","x":-9.6,"y":-4.3,"z":0.0},{"i":"split","t":"f","b":0,"n":"Split of Properties","x":-10.4,"y":-0.9,"z":-1.5},{"i":"w","t":"f","b":0,"n":"Share in the subject","x":-3.6,"y":3.0,"z":0.0},{"i":"E","t":"f","b":0,"n":"Exact","x":-0.9,"y":0.9,"z":0.6},{"i":"Z","t":"f","b":0,"n":"Same exam question again","x":-0.6,"y":-4.6,"z":0.0},{"i":"K","t":"f","b":0,"n":"Known form","x":2.2,"y":4.4,"z":-0.5},{"i":"F","t":"f","b":0,"n":"Form share","x":2.4,"y":-2.2,"z":0.5},{"i":"D","t":"f","b":0,"n":"Changed","x":4.3,"y":2.2,"z":0.4},{"i":"O","t":"f","b":0,"n":"Overall","x":6.0,"y":-0.7,"z":0.8},{"i":"s0","t":"s","b":1,"n":"Direct integration","x":-5.5,"y":-6.16,"z":0.7,"v":0.064124,"pg":5,"lq":6,"S":0.055164,"L":0.288559,"k":0,"nx":7,"un":0,"u":[{"n":"Direct integration","P":0.064124,"C":0.5,"as_":0,"co":0,"W":6.0,"F":1,"T":0}]},{"i":"s1","t":"s","b":1,"n":"Separable","x":-5.5,"y":-5.599,"z":2.663,"v":0.364272,"pg":3,"lq":2,"S":0.024677,"L":0.139224,"k":3,"nx":7,"un":0,"u":[{"n":"Separable","P":0.364272,"C":0.285714,"as_":5,"co":1,"W":2.0,"F":4,"T":5}]},{"i":"s2","t":"s","b":1,"n":"Exact","x":-5.5,"y":-4.786,"z":3.942,"v":0.041775,"pg":5,"lq":2,"S":0.034111,"L":0.187987,"k":0,"nx":7,"un":0,"u":[{"n":"Exact","P":0.041775,"C":0.5,"as_":0,"co":0,"W":2.0,"F":1,"T":0}]},{"i":"s3","t":"s","b":1,"n":"Integrating factor (IF)","x":-5.5,"y":-2.898,"z":5.481,"v":0.433534,"pg":9,"lq":10,"S":0.095084,"L":0.450904,"k":3,"nx":7,"un":0,"u":[{"n":"Integrating factor (IF)","P":0.433534,"C":0.428571,"as_":5,"co":2,"W":16.0,"F":4,"T":5}]},{"i":"s4","t":"s","b":1,"n":"Bernoulli","x":-5.5,"y":-0.564,"z":6.174,"v":0.157511,"pg":7,"lq":1,"S":0.038282,"L":0.2088,"k":1,"nx":7,"un":0,"u":[{"n":"Bernoulli","P":0.157511,"C":0.333333,"as_":1,"co":0,"W":1.0,"F":1,"T":1}]},{"i":"s5","t":"s","b":7,"n":"Partial fractions","x":-5.5,"y":1.602,"z":5.989,"v":0.092367,"pg":7,"lq":10,"S":0.08565,"L":0.415649,"k":0,"nx":7,"un":0,"u":[{"n":"Partial fractions","P":0.092367,"C":0.333333,"as_":1,"co":0,"W":14.0,"F":6,"T":1}]},{"i":"s6","t":"s","b":2,"n":"Definition (proofs)","x":-5.5,"y":4.193,"z":4.567,"v":0.313186,"pg":10,"lq":7,"S":0.084012,"L":0.409338,"k":2,"nx":7,"un":0,"u":[{"n":"Definition (proofs)","P":0.313186,"C":0.714286,"as_":5,"co":4,"W":7.0,"F":7,"T":3}]},{"i":"s7","t":"s","b":2,"n":"Properties","x":-5.5,"y":6.053,"z":1.34,"v":0.564065,"pg":10,"lq":14,"S":0.120854,"L":0.538294,"k":4,"nx":7,"un":0,"u":[{"n":"Properties (calculations)","P":0.322323,"C":0.2,"as_":3,"co":0,"W":13.0,"F":5,"T":3,"sp":[4,7]},{"n":"Properties (proofs)","P":0.241742,"C":0.714286,"as_":5,"co":4,"W":4.0,"F":4,"T":2,"sp":[3,7],"fixed":1}]},{"i":"s8","t":"s","b":2,"n":"Inverse Laplace","x":-5.5,"y":5.091,"z":-3.538,"v":0.87842,"pg":8,"lq":11,"S":0.095631,"L":0.452889,"k":7,"nx":7,"un":0,"u":[{"n":"Inverse Laplace","P":0.87842,"C":0.272727,"as_":9,"co":2,"W":15.0,"F":9,"T":9}]},{"i":"s9","t":"s","b":2,"n":"Convolution","x":-5.5,"y":2.636,"z":-5.612,"v":0.480867,"pg":4,"lq":2,"S":0.029394,"L":0.163902,"k":4,"nx":7,"un":0,"u":[{"n":"Convolution","P":0.480867,"C":0.666667,"as_":4,"co":3,"W":2.0,"F":3,"T":4}]},{"i":"s10","t":"s","b":2,"n":"Solving D.E.s by Laplace","x":-5.5,"y":0.934,"z":-6.129,"v":0.628396,"pg":8,"lq":5,"S":0.064052,"L":0.32778,"k":5,"nx":7,"un":0,"u":[{"n":"Solving D.E.s by Laplace","P":0.628396,"C":0.571429,"as_":5,"co":3,"W":7.0,"F":4,"T":5}]},{"i":"s11","t":"s","b":2,"n":"Simultaneous D.E.s","x":-5.5,"y":-0.845,"z":-6.142,"v":0.281124,"pg":8,"lq":3,"S":0.053525,"L":0.281124,"k":0,"nx":0,"un":1,"u":[{"n":"Simultaneous D.E.s","P":0.281124,"C":0.5,"as_":0,"co":0,"W":4.0,"F":1,"T":0}]},{"i":"s12","t":"s","b":3,"n":"Homogeneous","x":-5.5,"y":-2.06,"z":-5.848,"v":0.237046,"pg":6,"lq":3,"S":0.044091,"L":0.237046,"k":0,"nx":0,"un":1,"u":[{"n":"Homogeneous","P":0.237046,"C":0.5,"as_":0,"co":0,"W":3.0,"F":3,"T":0}]},{"i":"s13","t":"s","b":3,"n":"Undetermined coefficients","x":-5.5,"y":-3.527,"z":-5.099,"v":0.309605,"pg":6,"lq":6,"S":0.059881,"L":0.309605,"k":0,"nx":0,"un":1,"u":[{"n":"Undetermined coefficients","P":0.309605,"C":0.5,"as_":0,"co":0,"W":10.0,"F":4,"T":0}]},{"i":"s14","t":"s","b":3,"n":"D-operator","x":-5.5,"y":-5.487,"z":-2.887,"v":0.521459,"pg":10,"lq":13,"S":0.115591,"L":0.521459,"k":0,"nx":0,"un":1,"u":[{"n":"D-operator","P":0.521459,"C":0.5,"as_":0,"co":0,"W":13.0,"F":5,"T":0}]},{"i":"s15","t":"s","b":7,"n":"Basic integration","x":-5.5,"y":-6.162,"z":-0.683,"v":0.002222,"pg":0,"lq":0,"S":0.0,"L":0.01,"k":0,"nx":7,"un":0,"u":[{"n":"Basic integration","P":0.002222,"C":0.0,"as_":1,"co":0,"W":1,"F":1,"T":1}]},{"i":"q1","t":"q","b":1,"n":"eˣ y′ = 4,  y(0) = 3","x":0.4,"y":-10.2,"z":0.058,"v":0.005344,"w":1.0,"un":"Direct integration","src":"Lecture 1, p. 8","came":[],"m":"<math><mrow><msup><mi>e</mi><mi>x</mi></msup><msup><mi>y</mi><mi>′</mi></msup><mo>=</mo><mn>4</mn><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>3</mn></mrow></math>","no":1},{"i":"q2","t":"q","b":1,"n":"y′ = x²","x":0.4,"y":-10.188,"z":0.496,"v":0.005344,"w":1.0,"un":"Direct integration","src":"Lecture 1, p. 9","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>","no":2},{"i":"q3","t":"q","b":1,"n":"y′ = x,  y(1) = 2","x":0.4,"y":-10.157,"z":0.933,"v":0.005344,"w":1.0,"un":"Direct integration","src":"Lecture 1, p. 10","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>=</mo><mi>x</mi><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn></mrow></math>","no":3},{"i":"q4","t":"q","b":1,"n":"y′ = 3/(x³ + x),  y(1) = 0","x":0.4,"y":-10.108,"z":1.369,"v":0.005344,"w":1.0,"un":"Direct integration","src":"Lecture 1, p. 11","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>=</mo><mfrac><mn>3</mn><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mi>x</mi></mrow></mfrac><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>","no":4},{"i":"q5","t":"q","b":1,"n":"y′ = x² − π cos x,  y(0) = 1","x":0.4,"y":-10.04,"z":1.802,"v":0.005344,"w":1.0,"un":"Direct integration","src":"Lecture 1, p. 12","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>π</mi><mspace width=\"0.167em\"/><mi>cos</mi><mspace width=\".17em\"/><mi>x</mi><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></math>","no":5},{"i":"q6","t":"q","b":1,"n":"y′ = 7x² + sin x","x":0.4,"y":-9.953,"z":2.231,"v":0.005344,"w":1.0,"un":"Direct integration","src":"Lecture 1, p. 12","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>=</mo><mn>7</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>sin</mi><mspace width=\".17em\"/><mi>x</mi></mrow></math>","no":6},{"i":"q7","t":"q","b":1,"n":"y′ = x y²","x":0.4,"y":-9.628,"z":3.369,"v":0.052039,"w":1.0,"un":"Separable","src":"Lecture 1, p. 14","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>=</mo><mi>x</mi><msup><mi>y</mi><mn>2</mn></msup></mrow></math>","no":7},{"i":"q8","t":"q","b":1,"n":"sin x/(1 + y) · y′ = cos x","x":0.4,"y":-9.115,"z":4.579,"v":0.052039,"w":1.0,"un":"Separable","src":"Lecture 1, p. 15","came":["quiz IF and separable"],"m":"<math><mrow><mfrac><mrow><mi>sin</mi><mspace width=\".17em\"/><mi>x</mi></mrow><mrow><mn>1</mn><mo>+</mo><mi>y</mi></mrow></mfrac><mspace width=\"0.167em\"/><msup><mi>y</mi><mi>′</mi></msup><mo>=</mo><mi>cos</mi><mspace width=\".17em\"/><mi>x</mi></mrow></math>","no":8},{"i":"q9","t":"q","b":1,"n":"y′ = x²/y²,  y(1) = 2","x":2.1,"y":-9.474,"z":3.779,"v":0.002409,"w":0,"un":"Separable","src":"","came":["mid 4s+5"],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>=</mo><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow><mrow><msup><mi>y</mi><mn>2</mn></msup></mrow></mfrac><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn></mrow></math>","no":9,"nx":4},{"i":"q10","t":"q","b":1,"n":"y′ = y² + 1,  y(1) = 0","x":2.1,"y":-8.91,"z":4.966,"v":0.002409,"w":0,"un":"Separable","src":"","came":["mid s²+9s+6"],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>=</mo><msup><mi>y</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>","no":10,"nx":4},{"i":"q11","t":"q","b":1,"n":"y′ = −x/(y e^(x²)),  at (0, 1)","x":2.1,"y":-9.303,"z":4.183,"v":0.002409,"w":0,"un":"Separable","src":"","came":["Whiteboard mid"],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>=</mo><mo>−</mo><mfrac><mi>x</mi><mrow><mi>y</mi><msup><mi>e</mi><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></mrow></mfrac><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></math>","no":11,"nx":4},{"i":"q12","t":"q","b":1,"n":"y′ − y(y + 1)/(x(x − 1)) = 0","x":2.1,"y":-8.688,"z":5.344,"v":0.002409,"w":0,"un":"Separable","src":"","came":["printed quiz"],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>−</mo><mfrac><mrow><mi>y</mi><mrow><mo>(</mo><mi>y</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow><mrow><mi>x</mi><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mrow></mfrac><mo>=</mo><mn>0</mn></mrow></math>","no":12,"nx":4},{"i":"q13","t":"q","b":1,"n":"(2x + 3y)dx + (3x + 4y)dy = 0","x":0.4,"y":-8.011,"z":6.314,"v":0.010444,"w":1.0,"un":"Exact","src":"Lecture 1, p. 17","came":[],"m":"<math><mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>3</mn><mi>y</mi><mo>)</mo></mrow><mspace width=\"0.167em\"/><mi>d</mi><mi>x</mi><mo>+</mo><mrow><mo>(</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>4</mn><mi>y</mi><mo>)</mo></mrow><mspace width=\"0.167em\"/><mi>d</mi><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>","no":13},{"i":"q14","t":"q","b":1,"n":"(3x² + 2y)dx + 2x dy = 0","x":0.4,"y":-7.732,"z":6.652,"v":0.010444,"w":1.0,"un":"Exact","src":"Lecture 1, p. 19","came":[],"m":"<math><mrow><mrow><mo>(</mo><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>y</mi><mo>)</mo></mrow><mspace width=\"0.167em\"/><mi>d</mi><mi>x</mi><mo>+</mo><mn>2</mn><mi>x</mi><mspace width=\"0.167em\"/><mi>d</mi><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>","no":14},{"i":"q15","t":"q","b":1,"n":"cos x · y′ + sin x · y = 1,  y(π) = 2","x":0.4,"y":-6.91,"z":7.503,"v":0.011613,"w":1.0,"un":"Integrating factor (IF)","src":"Lecture 1, p. 23","came":[],"m":"<math><mrow><mrow><mo>(</mo><mi>cos</mi><mspace width=\".17em\"/><mi>x</mi><mo>)</mo></mrow><mspace width=\"0.167em\"/><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mrow><mo>(</mo><mi>sin</mi><mspace width=\".17em\"/><mi>x</mi><mo>)</mo></mrow><mspace width=\"0.167em\"/><mi>y</mi><mo>=</mo><mn>1</mn><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mi>π</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn></mrow></math>","no":15},{"i":"q16","t":"q","b":1,"n":"y′ + 3y = e^(−3x)","x":0.4,"y":-6.24,"z":8.068,"v":0.011613,"w":1.0,"un":"Integrating factor (IF)","src":"Lecture 1, p. 24","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>3</mn><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>3</mn><mi>x</mi></mrow></msup></mrow></math>","no":16},{"i":"q17","t":"q","b":1,"n":"y′ + y/x = sin x","x":0.4,"y":-4.768,"z":9.017,"v":0.011613,"w":1.0,"un":"Integrating factor (IF)","src":"Lecture 1, p. 25","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mfrac><mi>y</mi><mi>x</mi></mfrac><mo>=</mo><mi>sin</mi><mspace width=\".17em\"/><mi>x</mi></mrow></math>","no":17},{"i":"q18","t":"q","b":1,"n":"2y′ + 4y = 6x²,  y(0) = 6","x":0.4,"y":-5.888,"z":8.329,"v":0.011613,"w":1.0,"un":"Integrating factor (IF)","src":"Lecture 1, p. 26","came":[],"m":"<math><mrow><mn>2</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>4</mn><mi>y</mi><mo>=</mo><mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>6</mn></mrow></math>","no":18},{"i":"q19","t":"q","b":1,"n":"y′ + y = x,  y(0) = 2","x":1.2,"y":-5.525,"z":8.574,"v":0.023225,"w":2.0,"un":"Integrating factor (IF)","src":"Sheet 1, Ex. 1 (Lecture 1, p. 28)","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mi>y</mi><mo>=</mo><mi>x</mi><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn></mrow></math>","no":19,"hw":1},{"i":"q20","t":"q","b":1,"n":"y′ + y = e^(−x),  y(0) = 1","x":1.2,"y":-5.151,"z":8.804,"v":0.023225,"w":2.0,"un":"Integrating factor (IF)","src":"Sheet 1, Ex. 2 (Lecture 1, p. 28)","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></math>","no":20,"hw":1},{"i":"q21","t":"q","b":1,"n":"x y′ + 2y = 10x²,  y(1) = 3","x":1.2,"y":-4.376,"z":9.213,"v":0.023225,"w":2.0,"un":"Integrating factor (IF)","src":"Sheet 1, Ex. 3 (Lecture 1, p. 28)","came":[],"m":"<math><mrow><mi>x</mi><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>2</mn><mi>y</mi><mo>=</mo><mn>10</mn><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>3</mn></mrow></math>","no":21,"hw":1},{"i":"q22","t":"q","b":1,"n":"x y′ − y = x²,  y(1) = 3","x":1.2,"y":-3.976,"z":9.393,"v":0.023225,"w":2.0,"un":"Integrating factor (IF)","src":"Sheet 1, Ex. 4 (Lecture 1, p. 29)","came":[],"m":"<math><mrow><mi>x</mi><msup><mi>y</mi><mi>′</mi></msup><mo>−</mo><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>1</mn><mo>)</mo></mrow><mo>=</mo><mn>3</mn></mrow></math>","no":22,"hw":1},{"i":"q23","t":"q","b":1,"n":"x y′ − 2y = x⁴ sin x","x":1.2,"y":-3.569,"z":9.555,"v":0.023225,"w":2.0,"un":"Integrating factor (IF)","src":"Sheet 1, Ex. 5 (Lecture 1, p. 29)","came":["quiz on the handwritten page"],"m":"<math><mrow><mi>x</mi><msup><mi>y</mi><mi>′</mi></msup><mo>−</mo><mn>2</mn><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>4</mn></msup><mspace width=\"0.167em\"/><mi>sin</mi><mspace width=\".17em\"/><mi>x</mi></mrow></math>","no":23,"hw":1},{"i":"q24","t":"q","b":1,"n":"x y′ − 2y = x²","x":1.2,"y":-3.155,"z":9.7,"v":0.023225,"w":2.0,"un":"Integrating factor (IF)","src":"Sheet 1, Ex. 6 (Lecture 1, p. 29)","came":["mid 5s²+8s−1"],"m":"<math><mrow><mi>x</mi><msup><mi>y</mi><mi>′</mi></msup><mo>−</mo><mn>2</mn><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>","no":24,"hw":1},{"i":"q25","t":"q","b":1,"n":"(x² − 1) y′ + 2xy = x","x":2.1,"y":-2.736,"z":9.826,"v":0.003058,"w":0,"un":"Integrating factor (IF)","src":"","came":["mid 3s+1"],"m":"<math><mrow><mrow><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>2</mn><mi>x</mi><mi>y</mi><mo>=</mo><mi>x</mi></mrow></math>","no":25,"nx":3},{"i":"q26","t":"q","b":1,"n":"y′ = y tan x − sec x,  y(0) = 1","x":2.1,"y":-6.581,"z":7.793,"v":0.003058,"w":0,"un":"Integrating factor (IF)","src":"","came":["quiz IF and separable"],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>=</mo><mi>y</mi><mspace width=\"0.167em\"/><mi>tan</mi><mspace width=\".17em\"/><mi>x</mi><mo>−</mo><mi>sec</mi><mspace width=\".17em\"/><mi>x</mi><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></math>","no":26,"nx":3},{"i":"q27","t":"q","b":1,"n":"y′ − 2xy = x","x":2.1,"y":-2.311,"z":9.935,"v":0.003058,"w":0,"un":"Integrating factor (IF)","src":"","came":["mid 7/12/2022"],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>−</mo><mn>2</mn><mi>x</mi><mi>y</mi><mo>=</mo><mi>x</mi></mrow></math>","no":27,"nx":3},{"i":"q28","t":"q","b":1,"n":"y′ + 2y = 3y²","x":0.4,"y":-1.145,"z":10.135,"v":0.052504,"w":1.0,"un":"Bernoulli","src":"Lecture 1, p. 33","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>2</mn><mi>y</mi><mo>=</mo><mn>3</mn><msup><mi>y</mi><mn>2</mn></msup></mrow></math>","no":28},{"i":"q29","t":"q","b":1,"n":"y′ − (3/(2x))y = 2x y^(−1)","x":2.1,"y":-0.709,"z":10.175,"v":0.003889,"w":0,"un":"Bernoulli","src":"","came":["Handwritten page"],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>−</mo><mfrac><mn>3</mn><mrow><mn>2</mn><mi>x</mi></mrow></mfrac><mspace width=\"0.167em\"/><mi>y</mi><mo>=</mo><mn>2</mn><mi>x</mi><msup><mi>y</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>","no":29,"nx":1},{"i":"q30","t":"q","b":7,"n":"(x + 7)/(x² − x − 6)","x":0.4,"y":0.474,"z":10.189,"v":0.002199,"w":1.0,"un":"Partial fractions","src":"LEC 2, Example 1","came":[],"m":"<math><mrow><mfrac><mrow><mi>x</mi><mo>+</mo><mn>7</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mi>x</mi><mo>−</mo><mn>6</mn></mrow></mfrac></mrow></math>","no":30},{"i":"q31","t":"q","b":7,"n":"(3x + 1)/((x − 1)²(x + 2))","x":0.4,"y":1.347,"z":10.111,"v":0.002199,"w":1.0,"un":"Partial fractions","src":"LEC 2, Example 2","came":[],"m":"<math><mrow><mfrac><mrow><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mrow></mfrac></mrow></math>","no":31},{"i":"q32","t":"q","b":7,"n":"5x/((x² + x + 1)(x − 2))","x":0.4,"y":2.21,"z":9.958,"v":0.002199,"w":1.0,"un":"Partial fractions","src":"LEC 2, Example 3","came":[],"m":"<math><mrow><mfrac><mrow><mn>5</mn><mi>x</mi></mrow><mrow><mrow><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>2</mn><mo>)</mo></mrow></mrow></mfrac></mrow></math>","no":32},{"i":"q33","t":"q","b":7,"n":"(8x³ + 13x)/(x² + 2)²","x":0.4,"y":3.057,"z":9.731,"v":0.002199,"w":1.0,"un":"Partial fractions","src":"LEC 2, Example 4","came":[],"m":"<math><mrow><mfrac><mrow><mn>8</mn><msup><mi>x</mi><mn>3</mn></msup><mo>+</mo><mn>13</mn><mi>x</mi></mrow><mrow><msup><mrow><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac></mrow></math>","no":33},{"i":"q34","t":"q","b":7,"n":"(3x² + 2x)/(x + 1)","x":0.4,"y":3.472,"z":9.591,"v":0.002199,"w":1.0,"un":"Partial fractions","src":"LEC 2, Example 5 (Part 1)","came":[],"m":"<math><mrow><mfrac><mrow><mn>3</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi></mrow><mrow><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></math>","no":34},{"i":"q35","t":"q","b":7,"n":"(x² + 2x + 1)/(x² + x + 1)","x":0.4,"y":3.881,"z":9.433,"v":0.002199,"w":1.0,"un":"Partial fractions","src":"LEC 2, Example 5 (Part 2)","came":[],"m":"<math><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow></mfrac></mrow></math>","no":35},{"i":"q36","t":"q","b":7,"n":"(2x − 1)/((x + 2)(x − 3))","x":1.2,"y":0.911,"z":10.159,"v":0.004398,"w":2.0,"un":"Partial fractions","src":"LEC 2, Exercise 1","came":[],"m":"<math><mrow><mfrac><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mrow><mrow><mo>(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow></mfrac></mrow></math>","no":36,"hw":1},{"i":"q37","t":"q","b":7,"n":"x/((x − 3)²(2x + 1))","x":1.2,"y":1.78,"z":10.043,"v":0.004398,"w":2.0,"un":"Partial fractions","src":"LEC 2, Exercise 2","came":[],"m":"<math><mrow><mfrac><mi>x</mi><mrow><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mn>2</mn></msup><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow></mfrac></mrow></math>","no":37,"hw":1},{"i":"q38","t":"q","b":7,"n":"(x² − 3x − 7)/((x² + x + 2)(2x − 1))","x":1.2,"y":2.636,"z":9.854,"v":0.004398,"w":2.0,"un":"Partial fractions","src":"LEC 2, Exercise 3","came":[],"m":"<math><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>−</mo><mn>7</mn></mrow><mrow><mrow><mo>(</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow><mrow><mo>(</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow></mrow></mfrac></mrow></math>","no":38,"hw":1},{"i":"q39","t":"q","b":7,"n":"(x⁴ + 2x³ − 2x² + 4x − 1)/(x² + 2x − 3)","x":1.2,"y":4.282,"z":9.257,"v":0.004398,"w":2.0,"un":"Partial fractions","src":"LEC 2, Exercise 4","came":[],"m":"<math><mrow><mfrac><mrow><msup><mi>x</mi><mn>4</mn></msup><mo>+</mo><mn>2</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>2</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>x</mi><mo>−</mo><mn>1</mn></mrow><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>−</mo><mn>3</mn></mrow></mfrac></mrow></math>","no":39,"hw":1},{"i":"q40","t":"q","b":7,"n":"(x² + 1)/(x(x − 1)³)","x":2.1,"y":4.676,"z":9.065,"v":0.002281,"w":0,"un":"Partial fractions","src":"","came":["printed quiz"],"m":"<math><mrow><mfrac><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn></mrow><mrow><mi>x</mi><msup><mrow><mo>(</mo><mi>x</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>3</mn></msup></mrow></mfrac></mrow></math>","no":40,"nx":1},{"i":"q41","t":"q","b":2,"n":"Prove that L{1} = 1/s","x":0.4,"y":5.694,"z":8.463,"v":0.031958,"w":1.0,"un":"Definition (proofs)","src":"Lecture 2, p. 7","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mn>1</mn><mo>}</mo></mrow></mrow></math> <math><mrow><mo form=\"infix\">=</mo><mfrac><mn>1</mn><mi>s</mi></mfrac></mrow></math>","no":41},{"i":"q42","t":"q","b":2,"n":"Prove that L{t} = 1/s²","x":0.4,"y":6.053,"z":8.21,"v":0.031958,"w":1.0,"un":"Definition (proofs)","src":"Lecture 2, p. 8","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mi>t</mi><mo>}</mo></mrow></mrow></math> <math><mrow><mo form=\"infix\">=</mo><mfrac><mn>1</mn><mrow><msup><mi>s</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>","no":42},{"i":"q43","t":"q","b":2,"n":"Prove that L{e^(at)} = 1/(s − a)","x":0.4,"y":6.4,"z":7.942,"v":0.031958,"w":1.0,"un":"Definition (proofs)","src":"Lecture 2, p. 9","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>t</mi></mrow></msup><mo>}</mo></mrow></mrow></math> <math><mrow><mo form=\"infix\">=</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></math>","no":43},{"i":"q44","t":"q","b":2,"n":"Prove that L{sin at} = a/(s² + a²)","x":0.4,"y":7.058,"z":7.364,"v":0.031958,"w":1.0,"un":"Definition (proofs)","src":"Lecture 2, p. 10","came":["quiz sin at"],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mi>sin</mi><mspace width=\".17em\"/><mi>a</mi><mi>t</mi><mo>}</mo></mrow></mrow></math> <math><mrow><mo form=\"infix\">=</mo><mfrac><mi>a</mi><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>","no":44},{"i":"q45","t":"q","b":2,"n":"Prove that L{cos at} = s/(s² + a²)","x":0.4,"y":7.368,"z":7.054,"v":0.031958,"w":1.0,"un":"Definition (proofs)","src":"Lecture 2, p. 11","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mi>cos</mi><mspace width=\".17em\"/><mi>a</mi><mi>t</mi><mo>}</mo></mrow></mrow></math> <math><mrow><mo form=\"infix\">=</mo><mfrac><mi>s</mi><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>","no":45},{"i":"q46","t":"q","b":2,"n":"Prove that L{sinh at} = a/(s² − a²)","x":0.4,"y":7.664,"z":6.731,"v":0.031958,"w":1.0,"un":"Definition (proofs)","src":"Lecture 2, p. 12","came":["mid 5s²+8s−1"],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mi>sinh</mi><mspace width=\".17em\"/><mi>a</mi><mi>t</mi><mo>}</mo></mrow></mrow></math> <math><mrow><mo form=\"infix\">=</mo><mfrac><mi>a</mi><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>","no":46},{"i":"q47","t":"q","b":2,"n":"Prove that L{cosh at} = s/(s² − a²)","x":0.4,"y":7.946,"z":6.395,"v":0.031958,"w":1.0,"un":"Definition (proofs)","src":"Lecture 2, p. 13","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mi>cosh</mi><mspace width=\".17em\"/><mi>a</mi><mi>t</mi><mo>}</mo></mrow></mrow></math> <math><mrow><mo form=\"infix\">=</mo><mfrac><mi>s</mi><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>−</mo><msup><mi>a</mi><mn>2</mn></msup></mrow></mfrac></mrow></math>","no":47},{"i":"q48","t":"q","b":2,"n":"Prove that L{e^(−at)} = 1/(s + a)","x":2.1,"y":6.735,"z":7.66,"v":0.003314,"w":0,"un":"Definition (proofs)","src":"","came":["Handwritten page"],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>a</mi><mi>t</mi></mrow></msup><mo>}</mo></mrow></mrow></math> <math><mrow><mo form=\"infix\">=</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mo>+</mo><mi>a</mi></mrow></mfrac></mrow></math>","no":48,"nx":1},{"i":"q49","t":"q","b":2,"n":"Find L{5eᵗ}","x":0.4,"y":8.633,"z":5.432,"v":0.004959,"w":1.0,"un":"Properties (calculations)","src":"Lecture 3-4, p. 2","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mn>5</mn><msup><mi>e</mi><mi>t</mi></msup><mo>}</mo></mrow></mrow></math>","no":49},{"i":"q50","t":"q","b":2,"n":"Find L{t² + 5t}","x":0.4,"y":8.859,"z":5.056,"v":0.004959,"w":1.0,"un":"Properties (calculations)","src":"Lecture 3-4, p. 2","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><msup><mi>t</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>t</mi><mo>}</mo></mrow></mrow></math>","no":50},{"i":"q51","t":"q","b":2,"n":"Prove that L{a f(t) + b g(t)} = a F(s) + b G(s)","x":0.4,"y":9.068,"z":4.671,"v":0.043168,"w":1.0,"un":"Properties (proofs)","src":"Lecture 3-4, p. 3","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mi>a</mi><mi>f</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>+</mo><mi>b</mi><mi>g</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>}</mo></mrow></mrow></math> <math><mrow><mo form=\"infix\">=</mo><mi>a</mi><mi>F</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mo>+</mo><mi>b</mi><mi>G</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow></math>","no":51},{"i":"q52","t":"q","b":2,"n":"Find L{t³ eᵗ}","x":0.4,"y":9.26,"z":4.277,"v":0.004959,"w":1.0,"un":"Properties (calculations)","src":"Lecture 3-4, p. 4","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><msup><mi>t</mi><mn>3</mn></msup><msup><mi>e</mi><mi>t</mi></msup><mo>}</mo></mrow></mrow></math>","no":52},{"i":"q53","t":"q","b":2,"n":"Find L{e^(−3t) sin 2t}","x":0.4,"y":9.435,"z":3.875,"v":0.004959,"w":1.0,"un":"Properties (calculations)","src":"Lecture 3-4, p. 4","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>3</mn><mi>t</mi></mrow></msup><mspace width=\"0.167em\"/><mi>sin</mi><mspace width=\".17em\"/><mn>2</mn><mi>t</mi><mo>}</mo></mrow></mrow></math>","no":53},{"i":"q54","t":"q","b":2,"n":"Find L{sinh 2t · cos √3t}","x":0.4,"y":9.593,"z":3.466,"v":0.004959,"w":1.0,"un":"Properties (calculations)","src":"Lecture 3-4, p. 4","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mi>sinh</mi><mspace width=\".17em\"/><mn>2</mn><mi>t</mi><mspace width=\"0.167em\"/><mi>cos</mi><mspace width=\".17em\"/><msqrt><mn>3</mn></msqrt><mi>t</mi><mo>}</mo></mrow></mrow></math>","no":54},{"i":"q55","t":"q","b":2,"n":"Prove that L{e^(at) f(t)} = F(s − a)","x":0.4,"y":10.044,"z":1.774,"v":0.043168,"w":1.0,"un":"Properties (proofs)","src":"Lecture 3-4, p. 5","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>t</mi></mrow></msup><mi>f</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow><mo>}</mo></mrow></mrow></math> <math><mrow><mo form=\"infix\">=</mo><mi>F</mi><mrow><mo>(</mo><mi>s</mi><mo>−</mo><mi>a</mi><mo>)</mo></mrow></mrow></math>","no":55},{"i":"q56","t":"q","b":2,"n":"Find L{t sinh 2t}","x":0.4,"y":10.111,"z":1.341,"v":0.004959,"w":1.0,"un":"Properties (calculations)","src":"Lecture 3-4, p. 7","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mi>t</mi><mspace width=\"0.167em\"/><mi>sinh</mi><mspace width=\".17em\"/><mn>2</mn><mi>t</mi><mo>}</mo></mrow></mrow></math>","no":56},{"i":"q57","t":"q","b":2,"n":"Prove that L{tⁿ f(t)} = (−1)ⁿ F⁽ⁿ⁾(s)","x":0.4,"y":10.189,"z":0.468,"v":0.043168,"w":1.0,"un":"Properties (proofs)","src":"Lecture 3-4, p. 8","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><msup><mi>t</mi><mi>n</mi></msup><mi>f</mi><mo>(</mo><mi>t</mi><mo>)</mo><mo>}</mo></mrow></mrow></math> <math><mrow><mo form=\"infix\">=</mo><msup><mrow><mo>(</mo><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mi>n</mi></msup><msup><mi>F</mi><mrow><mo>(</mo><mi>n</mi><mo>)</mo></mrow></msup><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow></math>","no":57},{"i":"q58","t":"q","b":2,"n":"Find L{sin t / t}","x":0.4,"y":10.2,"z":0.03,"v":0.004959,"w":1.0,"un":"Properties (calculations)","src":"Lecture 3-4, p. 9","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mfrac><mrow><mi>sin</mi><mspace width=\".17em\"/><mi>t</mi></mrow><mi>t</mi></mfrac><mo>}</mo></mrow></mrow></math>","no":58},{"i":"q59","t":"q","b":2,"n":"Prove that L{f(t)/t} = ∫ F(s) ds, from s to ∞","x":0.4,"y":10.165,"z":-0.846,"v":0.043168,"w":1.0,"un":"Properties (proofs)","src":"Lecture 3-4, p. 10","came":["Handwritten page","mid 3s+1"],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mfrac><mrow><mi>f</mi><mrow><mo>(</mo><mi>t</mi><mo>)</mo></mrow></mrow><mi>t</mi></mfrac><mo>}</mo></mrow></mrow></math> <math><mrow><mo form=\"infix\">=</mo><msubsup><mo>∫</mo><mi>s</mi><mo>∞</mo></msubsup><mi>F</mi><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow><mspace width=\"0.167em\"/><mi>d</mi><mi>s</mi></mrow></math>","no":59},{"i":"q60","t":"q","b":2,"n":"Find L{t e^(4t)}","x":1.2,"y":9.733,"z":3.051,"v":0.009918,"w":2.0,"un":"Properties (calculations)","src":"Sheet 2 part A, Q1 (Lecture 3-4, p. 11)","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mi>t</mi><msup><mi>e</mi><mrow><mn>4</mn><mi>t</mi></mrow></msup><mo>}</mo></mrow></mrow></math>","no":60,"hw":1},{"i":"q61","t":"q","b":2,"n":"Find L{e^(−2t) sin 5t}","x":1.2,"y":9.855,"z":2.63,"v":0.009918,"w":2.0,"un":"Properties (calculations)","src":"Sheet 2 part A, Q2 (Lecture 3-4, p. 11)","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><msup><mi>e</mi><mrow><mo>−</mo><mn>2</mn><mi>t</mi></mrow></msup><mspace width=\"0.167em\"/><mi>sin</mi><mspace width=\".17em\"/><mn>5</mn><mi>t</mi><mo>}</mo></mrow></mrow></math>","no":61,"hw":1},{"i":"q62","t":"q","b":2,"n":"Find L{2t² e^(−t) cosh t}","x":1.2,"y":9.959,"z":2.204,"v":0.009918,"w":2.0,"un":"Properties (calculations)","src":"Sheet 2 part A, Q3 (Lecture 3-4, p. 11)","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mn>2</mn><msup><mi>t</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup><mspace width=\"0.167em\"/><mi>cosh</mi><mspace width=\".17em\"/><mi>t</mi><mo>}</mo></mrow></mrow></math>","no":62,"hw":1},{"i":"q63","t":"q","b":2,"n":"Find L{t cosh 2t}","x":2.1,"y":10.16,"z":0.905,"v":0.003183,"w":0,"un":"Properties (calculations)","src":"","came":["Whiteboard mid"],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mi>t</mi><mspace width=\"0.167em\"/><mi>cosh</mi><mspace width=\".17em\"/><mn>2</mn><mi>t</mi><mo>}</mo></mrow></mrow></math>","no":63,"nx":3},{"i":"q64","t":"q","b":2,"n":"Find L{sin 3x / x}","x":2.1,"y":10.192,"z":-0.408,"v":0.003183,"w":0,"un":"Properties (calculations)","src":"","came":["mid 7/12/2022"],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mfrac><mrow><mi>sin</mi><mspace width=\".17em\"/><mn>3</mn><mi>x</mi></mrow><mi>x</mi></mfrac><mo>}</mo></mrow></mrow></math>","no":64,"nx":3},{"i":"q65","t":"q","b":2,"n":"Find L{∫ sinh 2t}","x":2.1,"y":10.119,"z":-1.282,"v":0.003183,"w":0,"un":"Properties (calculations)","src":"","came":["mid 7/12/2022"],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mo>∫</mo><mi>sinh</mi><mspace width=\".17em\"/><mn>2</mn><mi>t</mi><mo>}</mo></mrow></mrow></math>","no":65,"nx":3},{"i":"q66","t":"q","b":2,"n":"L⁻¹{6/s⁴}","x":0.4,"y":9.656,"z":-3.286,"v":0.015971,"w":1.0,"un":"Inverse Laplace","src":"Lecture 5, p. 2","came":[],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mn>6</mn><mrow><msup><mi>s</mi><mn>4</mn></msup></mrow></mfrac><mo>}</mo></mrow></mrow></math>","no":66},{"i":"q67","t":"q","b":2,"n":"L⁻¹{s/(s² + 2)}","x":0.4,"y":9.506,"z":-3.698,"v":0.015971,"w":1.0,"un":"Inverse Laplace","src":"Lecture 5, p. 2","came":[],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mi>s</mi><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn></mrow></mfrac><mo>}</mo></mrow></mrow></math>","no":67},{"i":"q68","t":"q","b":2,"n":"L⁻¹{3s/(s² + 5s + 6)}","x":0.4,"y":9.339,"z":-4.103,"v":0.015971,"w":1.0,"un":"Inverse Laplace","src":"Lecture 5, p. 4","came":[],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mrow><mn>3</mn><mi>s</mi></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mi>s</mi><mo>+</mo><mn>6</mn></mrow></mfrac><mo>}</mo></mrow></mrow></math>","no":68},{"i":"q69","t":"q","b":2,"n":"L⁻¹{2s/(s + 1)³}","x":0.4,"y":8.734,"z":-5.269,"v":0.015971,"w":1.0,"un":"Inverse Laplace","src":"Lecture 5, p. 5","came":[],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mrow><mn>2</mn><mi>s</mi></mrow><mrow><msup><mrow><mo>(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>3</mn></msup></mrow></mfrac><mo>}</mo></mrow></mrow></math>","no":69},{"i":"q70","t":"q","b":2,"n":"L{∫₀ᵗ sin 2u du}","x":0.4,"y":9.903,"z":-2.445,"v":0.015971,"w":1.0,"un":"Inverse Laplace","src":"Lecture 5, p. 7","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><mi>sin</mi><mspace width=\".17em\"/><mn>2</mn><mi>u</mi><mspace width=\"0.167em\"/><mi>d</mi><mi>u</mi><mo>}</mo></mrow></mrow></math>","no":70},{"i":"q71","t":"q","b":2,"n":"L{∫₀ᵗ u³ du}","x":0.4,"y":9.789,"z":-2.868,"v":0.015971,"w":1.0,"un":"Inverse Laplace","src":"Lecture 5, p. 8","came":[],"m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><msubsup><mo>∫</mo><mn>0</mn><mi>t</mi></msubsup><msup><mi>u</mi><mn>3</mn></msup><mspace width=\"0.167em\"/><mi>d</mi><mi>u</mi><mo>}</mo></mrow></mrow></math>","no":71},{"i":"q72","t":"q","b":2,"n":"L⁻¹{1/(s(s + 3))} by the integral rule","x":0.4,"y":8.499,"z":-5.64,"v":0.015971,"w":1.0,"un":"Inverse Laplace","src":"Lecture 5, p. 9","came":[],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mrow><mo>(</mo><mi>s</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mrow></mfrac><mo>}</mo></mrow><mspace width=\".28em\"/><mtext>by the integral rule</mtext></mrow></math>","no":72},{"i":"q73","t":"q","b":2,"n":"L⁻¹{(s + 1)/(s² − 7s + 6)}","x":1.2,"y":9.154,"z":-4.5,"v":0.031943,"w":2.0,"un":"Inverse Laplace","src":"Sheet 2 part B, (a) (Lecture 5, p. 6)","came":[],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mrow><mi>s</mi><mo>+</mo><mn>1</mn></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>−</mo><mn>7</mn><mi>s</mi><mo>+</mo><mn>6</mn></mrow></mfrac><mo>}</mo></mrow></mrow></math>","no":73,"hw":1},{"i":"q74","t":"q","b":2,"n":"L⁻¹{1/(s³ + 3s²)}","x":1.2,"y":8.249,"z":-6.0,"v":0.031943,"w":2.0,"un":"Inverse Laplace","src":"Sheet 2 part B, (b) (Lecture 5, p. 6)","came":[],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mn>1</mn><mrow><msup><mi>s</mi><mn>3</mn></msup><mo>+</mo><mn>3</mn><msup><mi>s</mi><mn>2</mn></msup></mrow></mfrac><mo>}</mo></mrow></mrow></math>","no":74,"hw":1},{"i":"q75","t":"q","b":2,"n":"L⁻¹{1/(s² − 2s + 9)}","x":1.2,"y":7.101,"z":-7.322,"v":0.031943,"w":2.0,"un":"Inverse Laplace","src":"Sheet 2 part B, (c) (Lecture 5, p. 6)","came":["mid 7/12/2022"],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mn>1</mn><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>s</mi><mo>+</mo><mn>9</mn></mrow></mfrac><mo>}</mo></mrow></mrow></math>","no":75,"hw":1},{"i":"q76","t":"q","b":2,"n":"L⁻¹{(s + 4)/(s² + 4s + 8)}","x":1.2,"y":6.78,"z":-7.621,"v":0.031943,"w":2.0,"un":"Inverse Laplace","src":"Sheet 2 part B, (d) (Lecture 5, p. 6)","came":["quiz s+4"],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mrow><mi>s</mi><mo>+</mo><mn>4</mn></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn><mi>s</mi><mo>+</mo><mn>8</mn></mrow></mfrac><mo>}</mo></mrow></mrow></math>","no":76,"hw":1},{"i":"q77","t":"q","b":2,"n":"L⁻¹{(s + 2)/((s + 3)(s + 1)²)}","x":2.1,"y":7.984,"z":-6.348,"v":0.00338,"w":0,"un":"Inverse Laplace","src":"","came":["Handwritten page"],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mrow><mi>s</mi><mo>+</mo><mn>2</mn></mrow><mrow><mrow><mo>(</mo><mi>s</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><msup><mrow><mo>(</mo><mi>s</mi><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>}</mo></mrow></mrow></math>","no":77,"nx":7},{"i":"q78","t":"q","b":2,"n":"L⁻¹{(4s + 5)/((s − 1)²(s + 2))}","x":2.1,"y":7.703,"z":-6.686,"v":0.00338,"w":0,"un":"Inverse Laplace","src":"","came":["mid 4s+5"],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mrow><mn>4</mn><mi>s</mi><mo>+</mo><mn>5</mn></mrow><mrow><msup><mrow><mo>(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mrow><mo>(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mrow></mfrac><mo>}</mo></mrow></mrow></math>","no":78,"nx":7},{"i":"q79","t":"q","b":2,"n":"L⁻¹{(s² + 9s + 6)/(s³ + 4s² + 3s)}","x":2.1,"y":8.952,"z":-4.889,"v":0.00338,"w":0,"un":"Inverse Laplace","src":"","came":["mid s²+9s+6"],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>9</mn><mi>s</mi><mo>+</mo><mn>6</mn></mrow><mrow><msup><mi>s</mi><mn>3</mn></msup><mo>+</mo><mn>4</mn><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>3</mn><mi>s</mi></mrow></mfrac><mo>}</mo></mrow></mrow></math>","no":79,"nx":7},{"i":"q80","t":"q","b":2,"n":"L⁻¹{(5s² + 8s − 1)/((s + 3)(s² + 1))}","x":2.1,"y":6.101,"z":-8.174,"v":0.00338,"w":0,"un":"Inverse Laplace","src":"","came":["mid 5s²+8s−1"],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mrow><mn>5</mn><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>8</mn><mi>s</mi><mo>−</mo><mn>1</mn></mrow><mrow><mrow><mo>(</mo><mi>s</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow><mrow><mo>(</mo><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow></mfrac><mo>}</mo></mrow></mrow></math>","no":80,"nx":7},{"i":"q81","t":"q","b":2,"n":"L⁻¹{(3s + 1)/((s − 1)²(s + 2))}","x":2.1,"y":7.409,"z":-7.01,"v":0.00338,"w":0,"un":"Inverse Laplace","src":"","came":["mid 3s+1"],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mrow><mn>3</mn><mi>s</mi><mo>+</mo><mn>1</mn></mrow><mrow><msup><mrow><mo>(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mrow><mo>(</mo><mi>s</mi><mo>+</mo><mn>2</mn><mo>)</mo></mrow></mrow></mfrac><mo>}</mo></mrow></mrow></math>","no":81,"nx":7},{"i":"q82","t":"q","b":2,"n":"L⁻¹{(5s − 25)/(2s² − 4s + 12)}","x":2.1,"y":6.446,"z":-7.905,"v":0.00338,"w":0,"un":"Inverse Laplace","src":"","came":["Whiteboard mid"],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mrow><mn>5</mn><mi>s</mi><mo>−</mo><mn>25</mn></mrow><mrow><mn>2</mn><msup><mi>s</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>s</mi><mo>+</mo><mn>12</mn></mrow></mfrac><mo>}</mo></mrow></mrow></math>","no":82,"nx":7},{"i":"q83","t":"q","b":2,"n":"L⁻¹{2s/(s² + 1)²}","x":2.1,"y":5.744,"z":-8.429,"v":0.00338,"w":0,"un":"Inverse Laplace","src":"","came":["mid 7/12/2022"],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mrow><mn>2</mn><mi>s</mi></mrow><mrow><msup><mrow><mo>(</mo><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>}</mo></mrow></mrow></math>","no":83,"nx":7},{"i":"q84","t":"q","b":2,"n":"L⁻¹{1/(s²(s² + 1))} by convolution","x":0.4,"y":4.729,"z":-9.037,"v":0.160289,"w":1.0,"un":"Convolution","src":"Lecture 5, p. 11","came":["mid s²+9s+6","mid 3s+1"],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mn>1</mn><mrow><msup><mi>s</mi><mn>2</mn></msup><mrow><mo>(</mo><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow></mfrac><mo>}</mo></mrow><mspace width=\".28em\"/><mtext>by convolution</mtext></mrow></math>","no":84},{"i":"q85","t":"q","b":2,"n":"L⁻¹{1/(s(s + 3))} by convolution","x":0.4,"y":4.337,"z":-9.232,"v":0.160289,"w":1.0,"un":"Convolution","src":"Lecture 5, p. 12","came":["mid 4s+5"],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mrow><mo>(</mo><mi>s</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mrow></mfrac><mo>}</mo></mrow><mspace width=\".28em\"/><mtext>by convolution</mtext></mrow></math>","no":85},{"i":"q86","t":"q","b":2,"n":"L⁻¹{1/(s² + 1)²} by convolution","x":2.1,"y":3.936,"z":-9.41,"v":0.005937,"w":0,"un":"Convolution","src":"","came":["Whiteboard mid"],"m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mn>1</mn><mrow><msup><mrow><mo>(</mo><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup></mrow></mfrac><mo>}</mo></mrow><mspace width=\".28em\"/><mtext>by convolution</mtext></mrow></math>","no":86,"nx":1},{"i":"q87","t":"q","b":2,"n":"y″ + 3y′ − 4y = t²,  y(0) = 1, y′(0) = −1","x":0.4,"y":2.82,"z":-9.802,"v":0.051298,"w":1.0,"un":"Solving D.E.s by Laplace","src":"Lecture 6, p. 15","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>+</mo><mn>3</mn><msup><mi>y</mi><mi>′</mi></msup><mo>−</mo><mn>4</mn><mi>y</mi><mo>=</mo><msup><mi>t</mi><mn>2</mn></msup><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>,</mo></mrow></math> <math><mrow><msup><mi>y</mi><mi>′</mi></msup><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>","no":87},{"i":"q88","t":"q","b":2,"n":"y″ − 2y′ + 4y = 0,  y(0) = 1, y′(0) = 2","x":0.4,"y":1.968,"z":-10.008,"v":0.051298,"w":1.0,"un":"Solving D.E.s by Laplace","src":"Lecture 6, p. 17","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>−</mo><mn>2</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>4</mn><mi>y</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>,</mo></mrow></math> <math><mrow><msup><mi>y</mi><mi>′</mi></msup><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn></mrow></math>","no":88},{"i":"q89","t":"q","b":2,"n":"y″ + 3y′ + 2y = eᵗ,  y(0) = 1, y′(0) = 0","x":0.4,"y":1.102,"z":-10.14,"v":0.051298,"w":1.0,"un":"Solving D.E.s by Laplace","src":"Sheet 2, Q1 (Lecture 6, p. 19)","came":["mid s²+9s+6"],"m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>+</mo><mn>3</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>2</mn><mi>y</mi><mo>=</mo><msup><mi>e</mi><mi>t</mi></msup><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>,</mo></mrow></math> <math><mrow><msup><mi>y</mi><mi>′</mi></msup><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>","no":89},{"i":"q90","t":"q","b":2,"n":"y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2","x":1.2,"y":0.665,"z":-10.178,"v":0.102595,"w":2.0,"un":"Solving D.E.s by Laplace","src":"Sheet 2, Q2 (Lecture 6, p. 19)","came":["mid 4s+5"],"m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>−</mo><mn>5</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>6</mn><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>3</mn><mi>t</mi></mrow></msup><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo></mrow></math> <math><mrow><msup><mi>y</mi><mi>′</mi></msup><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>","no":90,"hw":1},{"i":"q91","t":"q","b":2,"n":"y′ − 5y = 0,  y(π) = 2","x":1.2,"y":0.227,"z":-10.197,"v":0.102595,"w":2.0,"un":"Solving D.E.s by Laplace","src":"Sheet 2, Q3 (Lecture 6, p. 19)","came":["Whiteboard mid"],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>−</mo><mn>5</mn><mi>y</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mi>π</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn></mrow></math>","no":91,"hw":1},{"i":"q92","t":"q","b":2,"n":"y″ + 5y′ + 6y = 0,  y(0) = 0, y′(0) = 1","x":2.1,"y":1.536,"z":-10.084,"v":0.004987,"w":0,"un":"Solving D.E.s by Laplace","src":"","came":["mid 5s²+8s−1"],"m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>+</mo><mn>5</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>6</mn><mi>y</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo></mrow></math> <math><mrow><msup><mi>y</mi><mi>′</mi></msup><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn></mrow></math>","no":92,"nx":2},{"i":"q93","t":"q","b":2,"n":"y″ − 3y′ + 2y = 4t + e^(3t),  y(0) = 1, y′(0) = −1","x":2.1,"y":2.396,"z":-9.914,"v":0.004987,"w":0,"un":"Solving D.E.s by Laplace","src":"","came":["mid 7/12/2022"],"m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>−</mo><mn>3</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>2</mn><mi>y</mi><mo>=</mo><mn>4</mn><mi>t</mi><mo>+</mo><msup><mi>e</mi><mrow><mn>3</mn><mi>t</mi></mrow></msup><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>,</mo></mrow></math> <math><mrow><msup><mi>y</mi><mi>′</mi></msup><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>","no":93,"nx":2},{"i":"q94","t":"q","b":2,"n":"x′ − 2y = cos 2t,  y′ + 2x = sin 2t,  x(0) = 1, y(0) = 0","x":0.4,"y":-0.955,"z":-10.155,"v":0.03514,"w":1.0,"un":"Simultaneous D.E.s","src":"Lecture 6, p. 23","came":[],"m":"<math><mrow><msup><mi>x</mi><mi>′</mi></msup><mo>−</mo><mn>2</mn><mi>y</mi><mo>=</mo><mi>cos</mi><mspace width=\".17em\"/><mn>2</mn><mi>t</mi><mo>,</mo></mrow></math> <math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>2</mn><mi>x</mi><mo>=</mo><mi>sin</mi><mspace width=\".17em\"/><mn>2</mn><mi>t</mi><mo>,</mo></mrow></math> <math><mrow><mi>x</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>","no":94},{"i":"q95","t":"q","b":2,"n":"y′ − x = eᵗ,  x′ + y = e^(−t),  x(0) = 0, y(0) = 0","x":0.4,"y":-1.39,"z":-10.105,"v":0.03514,"w":1.0,"un":"Simultaneous D.E.s","src":"Lecture 6, p. 27","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>−</mo><mi>x</mi><mo>=</mo><msup><mi>e</mi><mi>t</mi></msup><mo>,</mo></mrow></math> <math><mrow><msup><mi>x</mi><mi>′</mi></msup><mo>+</mo><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup><mo>,</mo></mrow></math> <math><mrow><mi>x</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn></mrow></math>","no":95},{"i":"q96","t":"q","b":2,"n":"y′ + z = t,  z′ + 4y = 0,  y(0) = 1, z(0) = −1","x":1.2,"y":-1.823,"z":-10.036,"v":0.070281,"w":2.0,"un":"Simultaneous D.E.s","src":"H.W (Lecture 6, p. 29)","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mi>z</mi><mo>=</mo><mi>t</mi><mo>,</mo></mrow></math> <math><mrow><msup><mi>z</mi><mi>′</mi></msup><mo>+</mo><mn>4</mn><mi>y</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>1</mn><mo>,</mo></mrow></math> <math><mrow><mi>z</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>1</mn></mrow></math>","no":96,"hw":1},{"i":"q97","t":"q","b":3,"n":"2y″ + 5y′ − 3y = 0","x":0.4,"y":-2.973,"z":-9.757,"v":0.039508,"w":1.0,"un":"Homogeneous","src":"Lecture 7, p. 5","came":[],"m":"<math><mrow><mn>2</mn><msup><mi>y</mi><mi>″</mi></msup><mo>+</mo><mn>5</mn><msup><mi>y</mi><mi>′</mi></msup><mo>−</mo><mn>3</mn><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>","no":97},{"i":"q98","t":"q","b":3,"n":"y″ − 6y′ + 9y = 0","x":0.4,"y":-3.389,"z":-9.62,"v":0.039508,"w":1.0,"un":"Homogeneous","src":"Lecture 7, p. 6","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>−</mo><mn>6</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>9</mn><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>","no":98},{"i":"q99","t":"q","b":3,"n":"y″ + y′ + y = 0","x":0.4,"y":-3.8,"z":-9.466,"v":0.039508,"w":1.0,"un":"Homogeneous","src":"Lecture 7, p. 7","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>+</mo><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>","no":99},{"i":"q100","t":"q","b":3,"n":"y″ − 5y′ + 6y = 24","x":0.4,"y":-4.87,"z":-8.962,"v":0.01548,"w":1.0,"un":"Undetermined coefficients","src":"Lecture 8, p. 10","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>−</mo><mn>5</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>6</mn><mi>y</mi><mo>=</mo><mn>24</mn></mrow></math>","no":100},{"i":"q101","t":"q","b":3,"n":"y″ + 14y′ + 49y = 4e^(5x)","x":0.4,"y":-5.25,"z":-8.745,"v":0.01548,"w":1.0,"un":"Undetermined coefficients","src":"Lecture 8, p. 11","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>+</mo><mn>14</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>49</mn><mi>y</mi><mo>=</mo><mn>4</mn><msup><mi>e</mi><mrow><mn>5</mn><mi>x</mi></mrow></msup></mrow></math>","no":101},{"i":"q102","t":"q","b":3,"n":"y″ − 5y′ + 6y = x²","x":1.2,"y":-5.982,"z":-8.262,"v":0.030961,"w":2.0,"un":"Undetermined coefficients","src":"Tutorial Sheet, Q1 (Lecture 8, p. 13)","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>−</mo><mn>5</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>6</mn><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>","no":102,"hw":1},{"i":"q103","t":"q","b":3,"n":"y″ − 5y′ + 6y = 2 sin 4x","x":1.2,"y":-6.669,"z":-7.718,"v":0.030961,"w":2.0,"un":"Undetermined coefficients","src":"Tutorial Sheet, Q2 (Lecture 8, p. 13)","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>−</mo><mn>5</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>6</mn><mi>y</mi><mo>=</mo><mn>2</mn><mspace width=\"0.167em\"/><mi>sin</mi><mspace width=\".17em\"/><mn>4</mn><mi>x</mi></mrow></math>","no":103,"hw":1},{"i":"q104","t":"q","b":3,"n":"y″ + 6y′ + 9y = 2e^(2x)","x":1.2,"y":-5.621,"z":-8.511,"v":0.030961,"w":2.0,"un":"Undetermined coefficients","src":"Tutorial Sheet, Q3 (Lecture 8, p. 13)","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>+</mo><mn>6</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>9</mn><mi>y</mi><mo>=</mo><mn>2</mn><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>","no":104,"hw":1},{"i":"q105","t":"q","b":3,"n":"y″ − 2y′ + 5y = 5x + 3","x":1.2,"y":-6.331,"z":-7.997,"v":0.030961,"w":2.0,"un":"Undetermined coefficients","src":"Tutorial Sheet, Q4 (Lecture 8, p. 13)","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>−</mo><mn>2</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>5</mn><mi>y</mi><mo>=</mo><mn>5</mn><mi>x</mi><mo>+</mo><mn>3</mn></mrow></math>","no":105,"hw":1},{"i":"q106","t":"q","b":3,"n":"(D + D²){e^(ax)}","x":0.4,"y":-7.518,"z":-6.894,"v":0.020056,"w":1.0,"un":"D-operator","src":"Lecture 8, p. 15","came":[],"m":"<math><mrow><mrow><mo>(</mo><mi>D</mi><mo>+</mo><msup><mi>D</mi><mn>2</mn></msup><mo>)</mo></mrow><mrow><mo>{</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>x</mi></mrow></msup><mo>}</mo></mrow></mrow></math>","no":106},{"i":"q107","t":"q","b":3,"n":"(D² + 2D − 3){e^(ax)}","x":0.4,"y":-7.807,"z":-6.564,"v":0.020056,"w":1.0,"un":"D-operator","src":"Lecture 8, p. 15","came":[],"m":"<math><mrow><mrow><mo>(</mo><msup><mi>D</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>D</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mo>{</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>x</mi></mrow></msup><mo>}</mo></mrow></mrow></math>","no":107},{"i":"q108","t":"q","b":3,"n":"(D² + D + 5){e^(ax) V}","x":0.4,"y":-8.082,"z":-6.223,"v":0.020056,"w":1.0,"un":"D-operator","src":"Lecture 8, p. 16","came":[],"m":"<math><mrow><mrow><mo>(</mo><msup><mi>D</mi><mn>2</mn></msup><mo>+</mo><mi>D</mi><mo>+</mo><mn>5</mn><mo>)</mo></mrow><mrow><mo>{</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>x</mi></mrow></msup><mi>V</mi><mo>}</mo></mrow></mrow></math>","no":108},{"i":"q109","t":"q","b":3,"n":"(D + 4){e^(3x) x²}","x":0.4,"y":-8.342,"z":-5.87,"v":0.020056,"w":1.0,"un":"D-operator","src":"Lecture 8, p. 17","came":[],"m":"<math><mrow><mrow><mo>(</mo><mi>D</mi><mo>+</mo><mn>4</mn><mo>)</mo></mrow><mrow><mo>{</mo><msup><mi>e</mi><mrow><mn>3</mn><mi>x</mi></mrow></msup><msup><mi>x</mi><mn>2</mn></msup><mo>}</mo></mrow></mrow></math>","no":109},{"i":"q110","t":"q","b":3,"n":"(D² + 2D − 3){e^(2x) sin x}","x":0.4,"y":-8.586,"z":-5.506,"v":0.020056,"w":1.0,"un":"D-operator","src":"Lecture 8, p. 17","came":[],"m":"<math><mrow><mrow><mo>(</mo><msup><mi>D</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>D</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mo>{</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mspace width=\"0.167em\"/><mi>sin</mi><mspace width=\".17em\"/><mi>x</mi><mo>}</mo></mrow></mrow></math>","no":110},{"i":"q111","t":"q","b":3,"n":"1/(D² − 8D + 16){e^(4x) x²}","x":0.4,"y":-8.815,"z":-5.132,"v":0.020056,"w":1.0,"un":"D-operator","src":"Lecture 8, p. 18","came":[],"m":"<math><mrow><mfrac><mn>1</mn><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>−</mo><mn>8</mn><mi>D</mi><mo>+</mo><mn>16</mn></mrow></mfrac><mrow><mo>{</mo><msup><mi>e</mi><mrow><mn>4</mn><mi>x</mi></mrow></msup><msup><mi>x</mi><mn>2</mn></msup><mo>}</mo></mrow></mrow></math>","no":111},{"i":"q112","t":"q","b":3,"n":"(D² + 5){sin 4x}","x":0.4,"y":-9.027,"z":-4.749,"v":0.020056,"w":1.0,"un":"D-operator","src":"Lecture 8, p. 19","came":[],"m":"<math><mrow><mrow><mo>(</mo><msup><mi>D</mi><mn>2</mn></msup><mo>+</mo><mn>5</mn><mo>)</mo></mrow><mrow><mo>{</mo><mi>sin</mi><mspace width=\".17em\"/><mn>4</mn><mi>x</mi><mo>}</mo></mrow></mrow></math>","no":112},{"i":"q113","t":"q","b":3,"n":"1/(D² − 3){cos 2x}","x":0.4,"y":-9.223,"z":-4.357,"v":0.020056,"w":1.0,"un":"D-operator","src":"Lecture 8, p. 19","came":[],"m":"<math><mrow><mfrac><mn>1</mn><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>−</mo><mn>3</mn></mrow></mfrac><mrow><mo>{</mo><mi>cos</mi><mspace width=\".17em\"/><mn>2</mn><mi>x</mi><mo>}</mo></mrow></mrow></math>","no":113},{"i":"q114","t":"q","b":3,"n":"1/(D² + 4){sin 3x + cos 3x}","x":0.4,"y":-9.401,"z":-3.956,"v":0.020056,"w":1.0,"un":"D-operator","src":"Lecture 8, p. 19","came":[],"m":"<math><mrow><mfrac><mn>1</mn><mrow><msup><mi>D</mi><mn>2</mn></msup><mo>+</mo><mn>4</mn></mrow></mfrac><mrow><mo>{</mo><mi>sin</mi><mspace width=\".17em\"/><mn>3</mn><mi>x</mi><mo>+</mo><mi>cos</mi><mspace width=\".17em\"/><mn>3</mn><mi>x</mi><mo>}</mo></mrow></mrow></math>","no":114},{"i":"q115","t":"q","b":3,"n":"(2D² − 1){sin x}","x":0.4,"y":-9.563,"z":-3.549,"v":0.020056,"w":1.0,"un":"D-operator","src":"Lecture 8, p. 19","came":[],"m":"<math><mrow><mrow><mo>(</mo><mn>2</mn><msup><mi>D</mi><mn>2</mn></msup><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mrow><mo>{</mo><mi>sin</mi><mspace width=\".17em\"/><mi>x</mi><mo>}</mo></mrow></mrow></math>","no":115},{"i":"q116","t":"q","b":3,"n":"y″ + 4y′ + 3y = e^(2x)","x":0.4,"y":-9.706,"z":-3.135,"v":0.020056,"w":1.0,"un":"D-operator","src":"Lecture 8, p. 21","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>+</mo><mn>4</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>3</mn><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>","no":116},{"i":"q117","t":"q","b":3,"n":"y″ + 6y′ + 9y = e^(2x)","x":0.4,"y":-9.832,"z":-2.715,"v":0.020056,"w":1.0,"un":"D-operator","src":"Lecture 8, p. 22","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>+</mo><mn>6</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>9</mn><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>","no":117},{"i":"q118","t":"q","b":3,"n":"y″ + 3y′ + 2y = sin 2x","x":0.4,"y":-9.94,"z":-2.29,"v":0.020056,"w":1.0,"un":"D-operator","src":"Lecture 8, p. 23","came":[],"m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>+</mo><mn>3</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>2</mn><mi>y</mi><mo>=</mo><mi>sin</mi><mspace width=\".17em\"/><mn>2</mn><mi>x</mi></mrow></math>","no":118},{"i":"q119","t":"q","b":7,"n":"∫ sin²x dx","x":2.1,"y":-10.138,"z":-1.124,"v":8.2e-05,"w":0,"un":"Basic integration","src":"","came":["printed quiz"],"m":"<math><mrow><mo>∫</mo><msup><mi>sin</mi><mn>2</mn></msup><mspace width=\".17em\"/><mi>x</mi><mspace width=\"0.167em\"/><mi>d</mi><mi>x</mi></mrow></math>","no":119,"nx":1},{"i":"m62","t":"m","b":7,"n":"∫ sin² or cos²","x":6.3,"y":-7.852,"z":-0.87,"v":0.001564,"X":8.2e-05,"parts":[{"un":"Basic integration","P":0.002222,"C":0.0,"kf":1,"T":1,"nf":1,"F":1.0,"D":0.001481}],"ex":119},{"i":"m61","t":"m","b":3,"n":"ay″ + by′ + cy = sin mx","x":7.22,"y":-7.698,"z":-1.773,"v":0.05482,"X":0.020056,"parts":[{"un":"D-operator","P":0.521459,"C":0.5,"kf":0,"T":0,"nf":5,"F":0.2,"D":0.034764}],"ex":118},{"i":"m60","t":"m","b":3,"n":"ay″ + by′ + cy = e^(mx)","x":6.3,"y":-7.568,"z":-2.266,"v":0.074876,"X":0.040112,"parts":[{"un":"D-operator","P":0.521459,"C":0.5,"kf":0,"T":0,"nf":5,"F":0.2,"D":0.034764}],"ex":116},{"i":"m59","t":"m","b":3,"n":"F(D²){sin ax or cos ax}","x":7.22,"y":-7.214,"z":-3.22,"v":0.114988,"X":0.080224,"parts":[{"un":"D-operator","P":0.521459,"C":0.5,"kf":0,"T":0,"nf":5,"F":0.2,"D":0.034764}],"ex":112},{"i":"m58","t":"m","b":3,"n":"F(D){e^(ax) V}","x":6.3,"y":-6.557,"z":-4.407,"v":0.114988,"X":0.080224,"parts":[{"un":"D-operator","P":0.521459,"C":0.5,"kf":0,"T":0,"nf":5,"F":0.2,"D":0.034764}],"ex":108},{"i":"m57","t":"m","b":3,"n":"F(D){e^(ax)}","x":7.22,"y":-5.936,"z":-5.213,"v":0.074876,"X":0.040112,"parts":[{"un":"D-operator","P":0.521459,"C":0.5,"kf":0,"T":0,"nf":5,"F":0.2,"D":0.034764}],"ex":106},{"i":"m56","t":"m","b":3,"n":"ay″ + by′ + cy = k sin mx","x":6.3,"y":-5.165,"z":-5.978,"v":0.056761,"X":0.030961,"parts":[{"un":"Undetermined coefficients","P":0.309605,"C":0.5,"kf":0,"T":0,"nf":4,"F":0.25,"D":0.0258}],"ex":103},{"i":"m55","t":"m","b":3,"n":"ay″ + by′ + cy = power of x","x":7.22,"y":-4.769,"z":-6.298,"v":0.087722,"X":0.061921,"parts":[{"un":"Undetermined coefficients","P":0.309605,"C":0.5,"kf":0,"T":0,"nf":4,"F":0.25,"D":0.0258}],"ex":102},{"i":"m54","t":"m","b":3,"n":"ay″ + by′ + cy = k e^(mx)","x":6.3,"y":-4.211,"z":-6.684,"v":0.072241,"X":0.046441,"parts":[{"un":"Undetermined coefficients","P":0.309605,"C":0.5,"kf":0,"T":0,"nf":4,"F":0.25,"D":0.0258}],"ex":104},{"i":"m53","t":"m","b":3,"n":"ay″ + by′ + cy = constant","x":7.22,"y":-3.772,"z":-6.941,"v":0.041281,"X":0.01548,"parts":[{"un":"Undetermined coefficients","P":0.309605,"C":0.5,"kf":0,"T":0,"nf":4,"F":0.25,"D":0.0258}],"ex":100},{"i":"m52","t":"m","b":3,"n":"ay″ + by′ + cy = 0, complex roots","x":6.3,"y":-2.943,"z":-7.331,"v":0.065846,"X":0.039508,"parts":[{"un":"Homogeneous","P":0.237046,"C":0.5,"kf":0,"T":0,"nf":3,"F":0.333333,"D":0.026338}],"ex":99},{"i":"m51","t":"m","b":3,"n":"ay″ + by′ + cy = 0, equal roots","x":7.22,"y":-2.625,"z":-7.451,"v":0.065846,"X":0.039508,"parts":[{"un":"Homogeneous","P":0.237046,"C":0.5,"kf":0,"T":0,"nf":3,"F":0.333333,"D":0.026338}],"ex":98},{"i":"m50","t":"m","b":3,"n":"ay″ + by′ + cy = 0, two real roots","x":6.3,"y":-2.303,"z":-7.557,"v":0.065846,"X":0.039508,"parts":[{"un":"Homogeneous","P":0.237046,"C":0.5,"kf":0,"T":0,"nf":3,"F":0.333333,"D":0.026338}],"ex":97},{"i":"m49","t":"m","b":2,"n":"x′ + ay = f(t),  y′ + bx = g(t)","x":7.22,"y":-1.077,"z":-7.826,"v":0.23427,"X":0.140562,"parts":[{"un":"Simultaneous D.E.s","P":0.281124,"C":0.5,"kf":0,"T":0,"nf":1,"F":1.0,"D":0.093708}],"ex":96},{"i":"m48","t":"m","b":2,"n":"y′ + ay = 0","x":6.3,"y":0.176,"z":-7.898,"v":0.144488,"X":0.102595,"parts":[{"un":"Solving D.E.s by Laplace","P":0.628396,"C":0.571429,"kf":1,"T":5,"nf":4,"F":0.233333,"D":0.041893}],"ex":91},{"i":"m47","t":"m","b":2,"n":"y″ + by′ + cy = e^(kt)","x":7.22,"y":0.684,"z":-7.87,"v":0.207755,"X":0.153893,"parts":[{"un":"Solving D.E.s by Laplace","P":0.628396,"C":0.571429,"kf":2,"T":5,"nf":4,"F":0.3,"D":0.053862}],"ex":90},{"i":"m46","t":"m","b":2,"n":"y″ + by′ + cy = 0","x":6.3,"y":1.358,"z":-7.782,"v":0.098178,"X":0.056285,"parts":[{"un":"Solving D.E.s by Laplace","P":0.628396,"C":0.571429,"kf":1,"T":5,"nf":4,"F":0.233333,"D":0.041893}],"ex":88},{"i":"m45","t":"m","b":2,"n":"y″ + by′ + cy = power of t (with or without e^(kt))","x":7.22,"y":2.021,"z":-7.637,"v":0.098178,"X":0.056285,"parts":[{"un":"Solving D.E.s by Laplace","P":0.628396,"C":0.571429,"kf":1,"T":5,"nf":4,"F":0.233333,"D":0.041893}],"ex":87},{"i":"m44","t":"m","b":2,"n":"1/(s² + a²)²","x":6.3,"y":3.049,"z":-7.288,"v":0.039012,"X":0.005937,"parts":[{"un":"Convolution","P":0.480867,"C":0.666667,"kf":1,"T":4,"nf":3,"F":0.309524,"D":0.033076}],"ex":86},{"i":"m43","t":"m","b":2,"n":"1/(s(s + a))","x":7.22,"y":3.359,"z":-7.15,"v":0.193365,"X":0.160289,"parts":[{"un":"Convolution","P":0.480867,"C":0.666667,"kf":1,"T":4,"nf":3,"F":0.309524,"D":0.033076}],"ex":85},{"i":"m42","t":"m","b":2,"n":"1/(s²(s² + a²))","x":6.3,"y":3.663,"z":-6.999,"v":0.200997,"X":0.160289,"parts":[{"un":"Convolution","P":0.480867,"C":0.666667,"kf":2,"T":4,"nf":3,"F":0.380952,"D":0.040708}],"ex":84},{"i":"m41","t":"m","b":2,"n":"2as/(s² + a²)²","x":7.22,"y":4.449,"z":-6.528,"v":0.050702,"X":0.00338,"parts":[{"un":"Inverse Laplace","P":0.87842,"C":0.272727,"kf":1,"T":9,"nf":9,"F":0.111111,"D":0.047322}],"ex":83},{"i":"m40","t":"m","b":2,"n":"N(s)/((s − a)(s² + b²))","x":6.3,"y":4.725,"z":-6.331,"v":0.050702,"X":0.00338,"parts":[{"un":"Inverse Laplace","P":0.87842,"C":0.272727,"kf":1,"T":9,"nf":9,"F":0.111111,"D":0.047322}],"ex":80},{"i":"m39","t":"m","b":2,"n":"(ps + q)/(s² + bs + c), completing the square","x":7.22,"y":5.251,"z":-5.902,"v":0.159419,"X":0.067265,"parts":[{"un":"Inverse Laplace","P":0.87842,"C":0.272727,"kf":3,"T":9,"nf":9,"F":0.216374,"D":0.092154}],"ex":75},{"i":"m38","t":"m","b":2,"n":"N(s)/((s − a)²(s − b)), squared factor","x":6.3,"y":6.076,"z":-5.049,"v":0.134237,"X":0.042083,"parts":[{"un":"Inverse Laplace","P":0.87842,"C":0.272727,"kf":3,"T":9,"nf":9,"F":0.216374,"D":0.092154}],"ex":74},{"i":"m37","t":"m","b":2,"n":"F(s)/s, integral rule","x":7.22,"y":6.583,"z":-4.368,"v":0.040878,"X":0.015971,"parts":[{"un":"Inverse Laplace","P":0.87842,"C":0.272727,"kf":0,"T":9,"nf":9,"F":0.05848,"D":0.024906}],"ex":72},{"i":"m36","t":"m","b":2,"n":"N(s)/(s − a)³","x":6.3,"y":6.764,"z":-4.081,"v":0.040878,"X":0.015971,"parts":[{"un":"Inverse Laplace","P":0.87842,"C":0.272727,"kf":0,"T":9,"nf":9,"F":0.05848,"D":0.024906}],"ex":69},{"i":"m35","t":"m","b":2,"n":"N(s)/((s − a)(s − b)…), different factors","x":7.22,"y":7.09,"z":-3.485,"v":0.098616,"X":0.051294,"parts":[{"un":"Inverse Laplace","P":0.87842,"C":0.272727,"kf":1,"T":9,"nf":9,"F":0.111111,"D":0.047322}],"ex":73},{"i":"m34","t":"m","b":2,"n":"Straight from the table","x":6.3,"y":7.422,"z":-2.705,"v":0.056849,"X":0.031943,"parts":[{"un":"Inverse Laplace","P":0.87842,"C":0.272727,"kf":0,"T":9,"nf":9,"F":0.05848,"D":0.024906}],"ex":66},{"i":"m33","t":"m","b":2,"n":"Integral: L{∫f}","x":7.22,"y":7.714,"z":-1.706,"v":0.099703,"X":0.035126,"parts":[{"un":"Properties (calculations)","P":0.322323,"C":0.2,"kf":1,"T":3,"nf":5,"F":0.230769,"D":0.039671},{"un":"Inverse Laplace","P":0.87842,"C":0.272727,"kf":0,"T":9,"nf":9,"F":0.05848,"D":0.024906}],"ex":70},{"i":"m32","t":"m","b":2,"n":"Proof: divide by t rule","x":6.3,"y":7.873,"z":-0.655,"v":0.060436,"X":0.043168,"parts":[{"un":"Properties (proofs)","P":0.241742,"C":0.714286,"kf":2,"T":2,"nf":4,"F":0.375,"D":0.017267}],"ex":59},{"i":"m31","t":"m","b":2,"n":"Divide by t: L{f(t)/t}","x":7.22,"y":7.899,"z":-0.147,"v":0.047813,"X":0.008142,"parts":[{"un":"Properties (calculations)","P":0.322323,"C":0.2,"kf":1,"T":3,"nf":5,"F":0.230769,"D":0.039671}],"ex":58},{"i":"m30","t":"m","b":2,"n":"Proof: multiply by tⁿ rule","x":6.3,"y":7.892,"z":0.363,"v":0.052761,"X":0.043168,"parts":[{"un":"Properties (proofs)","P":0.241742,"C":0.714286,"kf":0,"T":2,"nf":4,"F":0.208333,"D":0.009593}],"ex":57},{"i":"m29","t":"m","b":2,"n":"Multiply by t: L{tⁿ f(t)}","x":7.22,"y":7.852,"z":0.87,"v":0.047813,"X":0.008142,"parts":[{"un":"Properties (calculations)","P":0.322323,"C":0.2,"kf":1,"T":3,"nf":5,"F":0.230769,"D":0.039671}],"ex":56},{"i":"m28","t":"m","b":2,"n":"Proof: shifting rule","x":6.3,"y":7.78,"z":1.374,"v":0.052761,"X":0.043168,"parts":[{"un":"Properties (proofs)","P":0.241742,"C":0.714286,"kf":0,"T":2,"nf":4,"F":0.208333,"D":0.009593}],"ex":55},{"i":"m27","t":"m","b":2,"n":"Shifting: L{e^(at) f(t)}","x":7.22,"y":7.486,"z":2.524,"v":0.071076,"X":0.044629,"parts":[{"un":"Properties (calculations)","P":0.322323,"C":0.2,"kf":0,"T":3,"nf":5,"F":0.153846,"D":0.026447}],"ex":60},{"i":"m26","t":"m","b":2,"n":"Proof: linearity rule","x":6.3,"y":7.023,"z":3.618,"v":0.052761,"X":0.043168,"parts":[{"un":"Properties (proofs)","P":0.241742,"C":0.714286,"kf":0,"T":2,"nf":4,"F":0.208333,"D":0.009593}],"ex":51},{"i":"m25","t":"m","b":2,"n":"Linearity: L{a f + b g}","x":7.22,"y":6.775,"z":4.063,"v":0.036365,"X":0.009918,"parts":[{"un":"Properties (calculations)","P":0.322323,"C":0.2,"kf":0,"T":3,"nf":5,"F":0.153846,"D":0.026447}],"ex":49},{"i":"m24","t":"m","b":2,"n":"Proof: L{cosh at}","x":6.3,"y":6.154,"z":4.953,"v":0.038513,"X":0.031958,"parts":[{"un":"Definition (proofs)","P":0.313186,"C":0.714286,"kf":0,"T":3,"nf":7,"F":0.10989,"D":0.006555}],"ex":47},{"i":"m23","t":"m","b":2,"n":"Proof: L{sinh at}","x":7.22,"y":5.936,"z":5.213,"v":0.043102,"X":0.031958,"parts":[{"un":"Definition (proofs)","P":0.313186,"C":0.714286,"kf":1,"T":3,"nf":7,"F":0.186813,"D":0.011144}],"ex":46},{"i":"m22","t":"m","b":2,"n":"Proof: L{cos at}","x":6.3,"y":5.706,"z":5.463,"v":0.038513,"X":0.031958,"parts":[{"un":"Definition (proofs)","P":0.313186,"C":0.714286,"kf":0,"T":3,"nf":7,"F":0.10989,"D":0.006555}],"ex":45},{"i":"m21","t":"m","b":2,"n":"Proof: L{sin at}","x":7.22,"y":5.466,"z":5.703,"v":0.043102,"X":0.031958,"parts":[{"un":"Definition (proofs)","P":0.313186,"C":0.714286,"kf":1,"T":3,"nf":7,"F":0.186813,"D":0.011144}],"ex":44},{"i":"m20","t":"m","b":2,"n":"Proof: L{e^(±at)}","x":6.3,"y":5.088,"z":6.044,"v":0.046416,"X":0.035272,"parts":[{"un":"Definition (proofs)","P":0.313186,"C":0.714286,"kf":1,"T":3,"nf":7,"F":0.186813,"D":0.011144}],"ex":43},{"i":"m19","t":"m","b":2,"n":"Proof: L{t}","x":7.22,"y":4.688,"z":6.359,"v":0.038513,"X":0.031958,"parts":[{"un":"Definition (proofs)","P":0.313186,"C":0.714286,"kf":0,"T":3,"nf":7,"F":0.10989,"D":0.006555}],"ex":42},{"i":"m18","t":"m","b":2,"n":"Proof: L{1}","x":6.3,"y":4.41,"z":6.554,"v":0.038513,"X":0.031958,"parts":[{"un":"Definition (proofs)","P":0.313186,"C":0.714286,"kf":0,"T":3,"nf":7,"F":0.10989,"D":0.006555}],"ex":41},{"i":"m17","t":"m","b":7,"n":"N(x)/(x(x − a)³)","x":7.22,"y":3.622,"z":7.021,"v":0.012233,"X":0.002281,"parts":[{"un":"Partial fractions","P":0.092367,"C":0.333333,"kf":1,"T":1,"nf":6,"F":0.242424,"D":0.009952}],"ex":40},{"i":"m16","t":"m","b":7,"n":"Top degree ≥ bottom degree","x":6.3,"y":3.006,"z":7.306,"v":0.015017,"X":0.008797,"parts":[{"un":"Partial fractions","P":0.092367,"C":0.333333,"kf":0,"T":1,"nf":6,"F":0.151515,"D":0.00622}],"ex":39},{"i":"m15","t":"m","b":7,"n":"N(x)/(x² + a)²","x":7.22,"y":2.367,"z":7.537,"v":0.008419,"X":0.002199,"parts":[{"un":"Partial fractions","P":0.092367,"C":0.333333,"kf":0,"T":1,"nf":6,"F":0.151515,"D":0.00622}],"ex":33},{"i":"m14","t":"m","b":7,"n":"N(x)/((x² + bx + c)(x − a))","x":6.3,"y":1.877,"z":7.674,"v":0.012818,"X":0.006598,"parts":[{"un":"Partial fractions","P":0.092367,"C":0.333333,"kf":0,"T":1,"nf":6,"F":0.151515,"D":0.00622}],"ex":38},{"i":"m13","t":"m","b":7,"n":"N(x)/((x − a)²(x − b))","x":7.22,"y":1.211,"z":7.807,"v":0.012818,"X":0.006598,"parts":[{"un":"Partial fractions","P":0.092367,"C":0.333333,"kf":0,"T":1,"nf":6,"F":0.151515,"D":0.00622}],"ex":37},{"i":"m12","t":"m","b":7,"n":"(px + q)/((x − a)(x − b))","x":6.3,"y":0.537,"z":7.882,"v":0.012818,"X":0.006598,"parts":[{"un":"Partial fractions","P":0.092367,"C":0.333333,"kf":0,"T":1,"nf":6,"F":0.151515,"D":0.00622}],"ex":36},{"i":"m11","t":"m","b":1,"n":"y′ + P(x)y = Q(x)yⁿ","x":7.22,"y":-0.718,"z":7.867,"v":0.126398,"X":0.056393,"parts":[{"un":"Bernoulli","P":0.157511,"C":0.333333,"kf":1,"T":1,"nf":1,"F":1.0,"D":0.070005}],"ex":28},{"i":"m10","t":"m","b":1,"n":"P(x) y′ + 2axy = x","x":6.3,"y":-1.955,"z":7.654,"v":0.055664,"X":0.006117,"parts":[{"un":"Integrating factor (IF)","P":0.433534,"C":0.428571,"kf":2,"T":5,"nf":4,"F":0.3,"D":0.049547}],"ex":25},{"i":"m9","t":"m","b":1,"n":"x y′ + a y = f(x)","x":7.22,"y":-3.08,"z":7.275,"v":0.154059,"X":0.104513,"parts":[{"un":"Integrating factor (IF)","P":0.433534,"C":0.428571,"kf":2,"T":5,"nf":4,"F":0.3,"D":0.049547}],"ex":23},{"i":"m8","t":"m","b":1,"n":"a y′ + b y = f(x)","x":6.3,"y":-4.421,"z":6.547,"v":0.097201,"X":0.069675,"parts":[{"un":"Integrating factor (IF)","P":0.433534,"C":0.428571,"kf":0,"T":5,"nf":4,"F":0.166667,"D":0.027526}],"ex":19},{"i":"m7","t":"m","b":1,"n":"cos x · y′ ± sin x · y = ±1","x":7.22,"y":-5.226,"z":5.925,"v":0.053207,"X":0.014671,"parts":[{"un":"Integrating factor (IF)","P":0.433534,"C":0.428571,"kf":1,"T":5,"nf":4,"F":0.233333,"D":0.038536}],"ex":15},{"i":"m6","t":"m","b":1,"n":"M dx + N dy = 0","x":6.3,"y":-6.098,"z":5.022,"v":0.034812,"X":0.020887,"parts":[{"un":"Exact","P":0.041775,"C":0.5,"kf":0,"T":0,"nf":1,"F":1.0,"D":0.013925}],"ex":13},{"i":"m5","t":"m","b":1,"n":"y′ = y(y + a)/(x(x + b))","x":7.22,"y":-6.729,"z":4.139,"v":0.042884,"X":0.002409,"parts":[{"un":"Separable","P":0.364272,"C":0.285714,"kf":1,"T":5,"nf":4,"F":0.233333,"D":0.040475}],"ex":12},{"i":"m4","t":"m","b":1,"n":"y′ = y² + a²","x":6.3,"y":-6.901,"z":3.846,"v":0.042884,"X":0.002409,"parts":[{"un":"Separable","P":0.364272,"C":0.285714,"kf":1,"T":5,"nf":4,"F":0.233333,"D":0.040475}],"ex":10},{"i":"m3","t":"m","b":1,"n":"f(x)/(a + y) · y′ = g(x)","x":7.22,"y":-7.059,"z":3.546,"v":0.092514,"X":0.052039,"parts":[{"un":"Separable","P":0.364272,"C":0.285714,"kf":1,"T":5,"nf":4,"F":0.233333,"D":0.040475}],"ex":8},{"i":"m2","t":"m","b":1,"n":"y′ = f(x)·yⁿ","x":6.3,"y":-7.338,"z":2.927,"v":0.108896,"X":0.056857,"parts":[{"un":"Separable","P":0.364272,"C":0.285714,"kf":2,"T":5,"nf":4,"F":0.3,"D":0.052039}],"ex":7},{"i":"m1","t":"m","b":1,"n":"y′ = f(x)","x":7.22,"y":-7.85,"z":0.892,"v":0.053437,"X":0.032062,"parts":[{"un":"Direct integration","P":0.064124,"C":0.5,"kf":0,"T":0,"nf":1,"F":1.0,"D":0.021375}],"ex":1},{"i":"R1","t":"r","b":0,"n":"Places from the lectures","x":8.6,"y":2.561,"z":-0.451},{"i":"R2","t":"r","b":0,"n":"Size fits the marks","x":9.0,"y":-1.992,"z":1.15},{"i":"R3","t":"r","b":0,"n":"No repeats","x":9.6,"y":-0.308,"z":-0.846},{"i":"R4","t":"r","b":0,"n":"Exact or new numbers","x":12.4,"y":1.691,"z":0.616},{"i":"R5","t":"r","b":0,"n":"Never alone","x":9.0,"y":2.903,"z":5.704},{"i":"R6","t":"r","b":0,"n":"Recipes for new numbers","x":12.6,"y":-1.932,"z":-0.518},{"i":"final","t":"z","b":0,"n":"Most likely final exam","x":20,"y":0,"z":0}],"links":[["pages","S"],["lecq","S"],["S","L"],["tmpl","L"],["mids","k"],["k","P"],["L","P"],["mids","C"],["quiz","C"],["mids","split"],["home","w"],["lecq","w"],["w","E"],["mids","Z"],["quiz","Z"],["mids","K"],["quiz","K"],["mids","F"],["quiz","F"],["K","D"],["F","D"],["D","O"],["E","O"],["split","s7"],["P","s0"],["C","s0"],["P","s1"],["C","s1"],["P","s2"],["C","s2"],["P","s3"],["C","s3"],["P","s4"],["C","s4"],["P","s5"],["C","s5"],["P","s6"],["C","s6"],["P","s7"],["C","s7"],["P","s8"],["C","s8"],["P","s9"],["C","s9"],["P","s10"],["C","s10"],["P","s11"],["C","s11"],["P","s12"],["C","s12"],["P","s13"],["C","s13"],["P","s14"],["C","s14"],["P","s15"],["C","s15"],["s0","q1"],["E","q1"],["q1","m1"],["s0","q2"],["E","q2"],["q2","m1"],["s0","q3"],["E","q3"],["q3","m1"],["s0","q4"],["E","q4"],["q4","m1"],["s0","q5"],["E","q5"],["q5","m1"],["s0","q6"],["E","q6"],["q6","m1"],["s1","q7"],["E","q7"],["q7","m2"],["s1","q8"],["E","q8"],["q8","m3"],["s1","q9"],["Z","q9"],["q9","m2"],["s1","q10"],["Z","q10"],["q10","m4"],["s1","q11"],["Z","q11"],["q11","m2"],["s1","q12"],["Z","q12"],["q12","m5"],["s2","q13"],["E","q13"],["q13","m6"],["s2","q14"],["E","q14"],["q14","m6"],["s3","q15"],["E","q15"],["q15","m7"],["s3","q16"],["E","q16"],["q16","m8"],["s3","q17"],["E","q17"],["q17","m9"],["s3","q18"],["E","q18"],["q18","m8"],["s3","q19"],["E","q19"],["q19","m8"],["s3","q20"],["E","q20"],["q20","m8"],["s3","q21"],["E","q21"],["q21","m9"],["s3","q22"],["E","q22"],["q22","m9"],["s3","q23"],["E","q23"],["q23","m9"],["s3","q24"],["E","q24"],["q24","m9"],["s3","q25"],["Z","q25"],["q25","m10"],["s3","q26"],["Z","q26"],["q26","m7"],["s3","q27"],["Z","q27"],["q27","m10"],["s4","q28"],["E","q28"],["q28","m11"],["s4","q29"],["Z","q29"],["q29","m11"],["s5","q30"],["E","q30"],["q30","m12"],["s5","q31"],["E","q31"],["q31","m13"],["s5","q32"],["E","q32"],["q32","m14"],["s5","q33"],["E","q33"],["q33","m15"],["s5","q34"],["E","q34"],["q34","m16"],["s5","q35"],["E","q35"],["q35","m16"],["s5","q36"],["E","q36"],["q36","m12"],["s5","q37"],["E","q37"],["q37","m13"],["s5","q38"],["E","q38"],["q38","m14"],["s5","q39"],["E","q39"],["q39","m16"],["s5","q40"],["Z","q40"],["q40","m17"],["s6","q41"],["E","q41"],["q41","m18"],["s6","q42"],["E","q42"],["q42","m19"],["s6","q43"],["E","q43"],["q43","m20"],["s6","q44"],["E","q44"],["q44","m21"],["s6","q45"],["E","q45"],["q45","m22"],["s6","q46"],["E","q46"],["q46","m23"],["s6","q47"],["E","q47"],["q47","m24"],["s6","q48"],["Z","q48"],["q48","m20"],["s7","q49"],["E","q49"],["q49","m25"],["s7","q50"],["E","q50"],["q50","m25"],["s7","q51"],["E","q51"],["q51","m26"],["s7","q52"],["E","q52"],["q52","m27"],["s7","q53"],["E","q53"],["q53","m27"],["s7","q54"],["E","q54"],["q54","m27"],["s7","q55"],["E","q55"],["q55","m28"],["s7","q56"],["E","q56"],["q56","m29"],["s7","q57"],["E","q57"],["q57","m30"],["s7","q58"],["E","q58"],["q58","m31"],["s7","q59"],["E","q59"],["q59","m32"],["s7","q60"],["E","q60"],["q60","m27"],["s7","q61"],["E","q61"],["q61","m27"],["s7","q62"],["E","q62"],["q62","m27"],["s7","q63"],["Z","q63"],["q63","m29"],["s7","q64"],["Z","q64"],["q64","m31"],["s7","q65"],["Z","q65"],["q65","m33"],["s8","q66"],["E","q66"],["q66","m34"],["s8","q67"],["E","q67"],["q67","m34"],["s8","q68"],["E","q68"],["q68","m35"],["s8","q69"],["E","q69"],["q69","m36"],["s8","q70"],["E","q70"],["q70","m33"],["s8","q71"],["E","q71"],["q71","m33"],["s8","q72"],["E","q72"],["q72","m37"],["s8","q73"],["E","q73"],["q73","m35"],["s8","q74"],["E","q74"],["q74","m38"],["s8","q75"],["E","q75"],["q75","m39"],["s8","q76"],["E","q76"],["q76","m39"],["s8","q77"],["Z","q77"],["q77","m38"],["s8","q78"],["Z","q78"],["q78","m38"],["s8","q79"],["Z","q79"],["q79","m35"],["s8","q80"],["Z","q80"],["q80","m40"],["s8","q81"],["Z","q81"],["q81","m38"],["s8","q82"],["Z","q82"],["q82","m39"],["s8","q83"],["Z","q83"],["q83","m41"],["s9","q84"],["E","q84"],["q84","m42"],["s9","q85"],["E","q85"],["q85","m43"],["s9","q86"],["Z","q86"],["q86","m44"],["s10","q87"],["E","q87"],["q87","m45"],["s10","q88"],["E","q88"],["q88","m46"],["s10","q89"],["E","q89"],["q89","m47"],["s10","q90"],["E","q90"],["q90","m47"],["s10","q91"],["E","q91"],["q91","m48"],["s10","q92"],["Z","q92"],["q92","m46"],["s10","q93"],["Z","q93"],["q93","m45"],["s11","q94"],["E","q94"],["q94","m49"],["s11","q95"],["E","q95"],["q95","m49"],["s11","q96"],["E","q96"],["q96","m49"],["s12","q97"],["E","q97"],["q97","m50"],["s12","q98"],["E","q98"],["q98","m51"],["s12","q99"],["E","q99"],["q99","m52"],["s13","q100"],["E","q100"],["q100","m53"],["s13","q101"],["E","q101"],["q101","m54"],["s13","q102"],["E","q102"],["q102","m55"],["s13","q103"],["E","q103"],["q103","m56"],["s13","q104"],["E","q104"],["q104","m54"],["s13","q105"],["E","q105"],["q105","m55"],["s14","q106"],["E","q106"],["q106","m57"],["s14","q107"],["E","q107"],["q107","m57"],["s14","q108"],["E","q108"],["q108","m58"],["s14","q109"],["E","q109"],["q109","m58"],["s14","q110"],["E","q110"],["q110","m58"],["s14","q111"],["E","q111"],["q111","m58"],["s14","q112"],["E","q112"],["q112","m59"],["s14","q113"],["E","q113"],["q113","m59"],["s14","q114"],["E","q114"],["q114","m59"],["s14","q115"],["E","q115"],["q115","m59"],["s14","q116"],["E","q116"],["q116","m60"],["s14","q117"],["E","q117"],["q117","m60"],["s14","q118"],["E","q118"],["q118","m61"],["s15","q119"],["Z","q119"],["q119","m62"],["O","m62"],["O","m61"],["O","m60"],["O","m59"],["O","m58"],["O","m57"],["O","m56"],["O","m55"],["O","m54"],["O","m53"],["O","m52"],["O","m51"],["O","m50"],["O","m49"],["O","m48"],["O","m47"],["O","m46"],["O","m45"],["O","m44"],["O","m43"],["O","m42"],["O","m41"],["O","m40"],["O","m39"],["O","m38"],["O","m37"],["O","m36"],["O","m35"],["O","m34"],["O","m33"],["O","m32"],["O","m31"],["O","m30"],["O","m29"],["O","m28"],["O","m27"],["O","m26"],["O","m25"],["O","m24"],["O","m23"],["O","m22"],["O","m21"],["O","m20"],["O","m19"],["O","m18"],["O","m17"],["O","m16"],["O","m15"],["O","m14"],["O","m13"],["O","m12"],["O","m11"],["O","m10"],["O","m9"],["O","m8"],["O","m7"],["O","m6"],["O","m5"],["O","m4"],["O","m3"],["O","m2"],["O","m1"],["S","R1"],["tmpl","R1"],["tmpl","R2"],["C","R4"],["s5","R5"],["s15","R5"]],"t":[{"nodes":[{"i":"p0","t":"p","b":1,"n":"First order place","x":11,"y":-3.328,"z":3.176,"c":1,"picks":[{"no":1,"s":"s3","un":"Integrating factor (IF)","cand":[["s3","Integrating factor (IF)",0.433534,0],["s1","Separable",0.364272,0],["s4","Bernoulli",0.157511,0],["s0","Direct integration",0.064124,0],["s2","Exact",0.041775,0]]}]},{"i":"p1","t":"p","b":2,"n":"Laplace places","x":11,"y":3.699,"z":-2.735,"c":3,"picks":[{"no":2,"s":"s8","un":"Inverse Laplace","cand":[["s8","Inverse Laplace",0.87842,0],["s10","Solving D.E.s by Laplace",0.628396,0],["s9","Convolution",0.480867,0],["s11","Simultaneous D.E.s",0.281124,0],["s7","Properties (proofs)",0.241742,0]]},{"no":4,"s":"s10","un":"Solving D.E.s by Laplace","cand":[["s10","Solving D.E.s by Laplace",0.628396,0],["s9","Convolution",0.480867,0],["s8","Inverse Laplace",0.385811,1],["s11","Simultaneous D.E.s",0.281124,0],["s7","Properties (proofs)",0.241742,0]]},{"no":3,"s":"s9","un":"Convolution","cand":[["s9","Convolution",0.480867,0],["s8","Inverse Laplace",0.385811,1],["s11","Simultaneous D.E.s",0.281124,0],["s7","Properties (proofs)",0.241742,0],["s10","Solving D.E.s by Laplace",0.197441,1]]}]},{"i":"p2","t":"p","b":3,"n":"Second order place","x":11,"y":-2.881,"z":-3.586,"c":1,"picks":[{"no":5,"s":"s14","un":"D-operator","cand":[["s14","D-operator",0.521459,0],["s13","Undetermined coefficients",0.309605,0]]}]},{"i":"p3","t":"p","b":0,"n":"Open place","x":11,"y":-4.59,"z":-0.303,"c":1,"picks":[{"no":6,"s":"s1","un":"Separable","cand":[["s1","Separable",0.364272,0],["s13","Undetermined coefficients",0.309605,0],["s4","Bernoulli",0.157511,0],["s14","D-operator",0.13596,1],["s3","Integrating factor (IF)",0.093976,1],["s0","Direct integration",0.064124,0],["s2","Exact",0.041775,0]]}]},{"i":"e1","t":"e","b":1,"n":"x y′ − y = x³ sin x","x":15.4,"y":1.239,"z":4.741,"no":1,"un":"Integrating factor (IF)","sb":"s3","p":"p0","kind":"new","m":"<math><mrow><mi>x</mi><msup><mi>y</mi><mi>′</mi></msup><mo>−</mo><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup><mspace width=\"0.167em\"/><mi>sin</mi><mspace width=\".17em\"/><mi>x</mi></mrow></math>","c":0.428571,"cand":[["s3","Integrating factor (IF)",0.433534,0],["s1","Separable",0.364272,0],["s4","Bernoulli",0.157511,0],["s0","Direct integration",0.064124,0]],"f":"m9","like":23,"next":["m8",0.097201]},{"i":"e2","t":"e","b":2,"n":"L⁻¹{(4s − 12)/(s² − 2s + 17)}","x":15.4,"y":4.725,"z":1.297,"no":2,"un":"Inverse Laplace","sb":"s8","p":"p1","kind":"new","m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mrow><mn>4</mn><mi>s</mi><mo>−</mo><mn>12</mn></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>s</mi><mo>+</mo><mn>17</mn></mrow></mfrac><mo>}</mo></mrow></mrow></math>","c":0.272727,"cand":[["s8","Inverse Laplace",0.87842,0],["s10","Solving D.E.s by Laplace",0.628396,0],["s9","Convolution",0.480867,0],["s11","Simultaneous D.E.s",0.281124,0]],"f":"m39","like":82,"next":["m38",0.134237]},{"i":"e4","t":"e","b":2,"n":"y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2","x":15.4,"y":-1.239,"z":-4.741,"no":4,"un":"Solving D.E.s by Laplace","sb":"s10","p":"p1","kind":"exact","m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>−</mo><mn>5</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>6</mn><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>3</mn><mi>t</mi></mrow></msup><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>0</mn><mo>,</mo></mrow></math> <math><mrow><msup><mi>y</mi><mi>′</mi></msup><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mo>−</mo><mn>2</mn></mrow></math>","c":0.571429,"cand":[["s10","Solving D.E.s by Laplace",0.628396,0],["s9","Convolution",0.480867,0],["s8","Inverse Laplace",0.385811,1],["s11","Simultaneous D.E.s",0.281124,0]],"q":"q90","tie":1,"f":"m47"},{"i":"e3","t":"e","b":2,"n":"L⁻¹{1/(s²(s² + 1))} by convolution","x":15.4,"y":3.486,"z":-3.443,"no":3,"un":"Convolution","sb":"s9","p":"p1","kind":"exact","m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mn>1</mn><mrow><msup><mi>s</mi><mn>2</mn></msup><mrow><mo>(</mo><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>)</mo></mrow></mrow></mfrac><mo>}</mo></mrow><mspace width=\".28em\"/><mtext>by convolution</mtext></mrow></math>","c":0.666667,"cand":[["s9","Convolution",0.480867,0],["s8","Inverse Laplace",0.385811,1],["s11","Simultaneous D.E.s",0.281124,0],["s7","Properties (proofs)",0.241742,0]],"q":"q84","tie":1,"f":"m42"},{"i":"e5","t":"e","b":3,"n":"y″ + 4y′ + 3y = e^(2x)","x":15.4,"y":-4.725,"z":-1.297,"no":5,"un":"D-operator","sb":"s14","p":"p2","kind":"exact","m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>+</mo><mn>4</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>3</mn><mi>y</mi><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup></mrow></math>","c":0.5,"cand":[["s14","D-operator",0.521459,0],["s13","Undetermined coefficients",0.309605,0]],"q":"q116","tie":2,"f":"m60"},{"i":"e6","t":"e","b":1,"n":"y′ = −4x/(y e^(x²)),  y(0) = 2","x":15.4,"y":-3.486,"z":3.443,"no":6,"un":"Separable","sb":"s1","p":"p3","kind":"new","m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>=</mo><mo>−</mo><mfrac><mrow><mn>4</mn><mi>x</mi></mrow><mrow><mi>y</mi><msup><mi>e</mi><mrow><msup><mi>x</mi><mn>2</mn></msup></mrow></msup></mrow></mfrac><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mn>2</mn></mrow></math>","c":0.285714,"cand":[["s1","Separable",0.364272,0],["s13","Undetermined coefficients",0.309605,0],["s4","Bernoulli",0.157511,0],["s14","D-operator",0.13596,1]],"f":"m2","like":11,"next":["m3",0.092514]}],"links":[["s0","p0",1],["s1","p0",1],["s2","p0",1],["s3","p0"],["s4","p0",1],["R1","p0"],["R2","p0"],["R3","p0"],["s6","p1",1],["s7","p1",1],["s8","p1"],["s9","p1"],["s10","p1"],["s11","p1",1],["R1","p1"],["R2","p1"],["R3","p1"],["s12","p2",1],["s13","p2",1],["s14","p2"],["R1","p2"],["R2","p2"],["R3","p2"],["s0","p3",1],["s1","p3"],["s2","p3",1],["s3","p3",1],["s4","p3",1],["s12","p3",1],["s13","p3",1],["s14","p3",1],["R1","p3"],["R2","p3"],["R3","p3"],["p0","e1"],["R4","e1"],["m9","e1"],["e1","final"],["R6","e1"],["p1","e2"],["R4","e2"],["m39","e2"],["e2","final"],["R6","e2"],["p1","e4"],["R4","e4"],["q90","e4"],["e4","final"],["p1","e3"],["R4","e3"],["q84","e3"],["e3","final"],["p2","e5"],["R4","e5"],["q116","e5"],["e5","final"],["p3","e6"],["R4","e6"],["m2","e6"],["e6","final"],["R6","e6"]]},{"nodes":[{"i":"p0","t":"p","b":1,"n":"First order places","x":11,"y":-3.328,"z":3.176,"c":3,"picks":[{"no":9,"s":"s3","un":"Integrating factor (IF)","cand":[["s3","Integrating factor (IF)",0.679116,0],["s1","Separable",0.59585,0],["s4","Bernoulli",0.290212,0],["s0","Direct integration",0.124136,0],["s2","Exact",0.081805,0]]},{"no":4,"s":"s1","un":"Separable","cand":[["s1","Separable",0.59585,0],["s4","Bernoulli",0.290212,0],["s3","Integrating factor (IF)",0.187952,1],["s0","Direct integration",0.124136,0],["s2","Exact",0.081805,0]]},{"no":6,"s":"s4","un":"Bernoulli","cand":[["s4","Bernoulli",0.290212,0],["s3","Integrating factor (IF)",0.187952,1],["s1","Separable",0.132694,1],["s0","Direct integration",0.124136,0],["s2","Exact",0.081805,0]]}]},{"i":"p1","t":"p","b":2,"n":"Laplace places","x":11,"y":3.699,"z":-2.735,"c":6,"picks":[{"no":11,"s":"s8","un":"Inverse Laplace","cand":[["s8","Inverse Laplace",0.985218,0],["s10","Solving D.E.s by Laplace",0.86191,0],["s9","Convolution",0.730501,0],["s7","Properties (calculations)",0.540754,0],["s6","Definition (proofs)",0.528287,0],["s11","Simultaneous D.E.s",0.483217,0],["s7","Properties (proofs)",0.425045,0]]},{"no":5,"s":"s10","un":"Solving D.E.s by Laplace","cand":[["s10","Solving D.E.s by Laplace",0.86191,0],["s8","Inverse Laplace",0.771621,1],["s9","Convolution",0.730501,0],["s7","Properties (calculations)",0.540754,0],["s6","Definition (proofs)",0.528287,0],["s11","Simultaneous D.E.s",0.483217,0],["s7","Properties (proofs)",0.425045,0]]},{"no":3,"s":"s8","un":"Inverse Laplace","cand":[["s8","Inverse Laplace",0.771621,1],["s9","Convolution",0.730501,0],["s7","Properties (calculations)",0.540754,0],["s6","Definition (proofs)",0.528287,0],["s11","Simultaneous D.E.s",0.483217,0],["s7","Properties (proofs)",0.425045,0],["s10","Solving D.E.s by Laplace",0.394881,1]]},{"no":10,"s":"s9","un":"Convolution","cand":[["s9","Convolution",0.730501,0],["s7","Properties (calculations)",0.540754,0],["s6","Definition (proofs)",0.528287,0],["s11","Simultaneous D.E.s",0.483217,0],["s7","Properties (proofs)",0.425045,0],["s10","Solving D.E.s by Laplace",0.394881,1]]},{"no":8,"s":"s7","un":"Properties (calculations)","cand":[["s7","Properties (calculations)",0.540754,0],["s6","Definition (proofs)",0.528287,0],["s11","Simultaneous D.E.s",0.483217,0],["s7","Properties (proofs)",0.425045,0],["s10","Solving D.E.s by Laplace",0.394881,1],["s9","Convolution",0.231233,1]]},{"no":12,"s":"s6","un":"Definition (proofs)","cand":[["s6","Definition (proofs)",0.528287,0],["s11","Simultaneous D.E.s",0.483217,0],["s10","Solving D.E.s by Laplace",0.394881,1],["s9","Convolution",0.231233,1],["s7","Properties (calculations)",0.103892,1],["s7","Properties (proofs)",0.058439,1]]}]},{"i":"p2","t":"p","b":3,"n":"Second order places","x":11,"y":-2.881,"z":-3.586,"c":3,"picks":[{"no":7,"s":"s14","un":"D-operator","cand":[["s14","D-operator",0.770998,0],["s13","Undetermined coefficients",0.523355,0],["s12","Homogeneous",0.417901,0]]},{"no":2,"s":"s13","un":"Undetermined coefficients","cand":[["s13","Undetermined coefficients",0.523355,0],["s12","Homogeneous",0.417901,0],["s14","D-operator",0.271919,1]]},{"no":1,"s":"s12","un":"Homogeneous","cand":[["s12","Homogeneous",0.417901,0],["s14","D-operator",0.271919,1],["s13","Undetermined coefficients",0.095855,1]]}]},{"i":"e9","t":"e","b":1,"n":"x y′ − 3y = x³","x":15.4,"y":-3.115,"z":5.591,"no":9,"un":"Integrating factor (IF)","sb":"s3","p":"p0","kind":"new","m":"<math><mrow><mi>x</mi><msup><mi>y</mi><mi>′</mi></msup><mo>−</mo><mn>3</mn><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>3</mn></msup></mrow></math>","c":0.428571,"cand":[["s3","Integrating factor (IF)",0.679116,0],["s1","Separable",0.59585,0],["s4","Bernoulli",0.290212,0],["s0","Direct integration",0.124136,0]],"f":"m9","like":24,"next":["m8",0.097201]},{"i":"e4","t":"e","b":1,"n":"y′ = 4x y²,  y(0) = 1/4","x":15.4,"y":-5.493,"z":3.285,"no":4,"un":"Separable","sb":"s1","p":"p0","kind":"new","m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>=</mo><mn>4</mn><mi>x</mi><msup><mi>y</mi><mn>2</mn></msup><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mn>0</mn><mo>)</mo></mrow><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow></math>","c":0.285714,"cand":[["s1","Separable",0.59585,0],["s4","Bernoulli",0.290212,0],["s3","Integrating factor (IF)",0.187952,1],["s0","Direct integration",0.124136,0]],"f":"m2","like":7,"next":["m3",0.092514]},{"i":"e6","t":"e","b":1,"n":"y′ − (5/(2x))y = 6x y^(−1)","x":15.4,"y":0.098,"z":6.399,"no":6,"un":"Bernoulli","sb":"s4","p":"p0","kind":"new","m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>−</mo><mfrac><mn>5</mn><mrow><mn>2</mn><mi>x</mi></mrow></mfrac><mspace width=\"0.167em\"/><mi>y</mi><mo>=</mo><mn>6</mn><mi>x</mi><msup><mi>y</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></mrow></math>","c":0.333333,"cand":[["s4","Bernoulli",0.290212,0],["s3","Integrating factor (IF)",0.187952,1],["s1","Separable",0.132694,1],["s0","Direct integration",0.124136,0]],"f":"m11","like":29},{"i":"e11","t":"e","b":2,"n":"L⁻¹{(s + 2)/(s² − 4s + 20)}","x":15.4,"y":5.493,"z":-3.285,"no":11,"un":"Inverse Laplace","sb":"s8","p":"p1","kind":"new","m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mrow><mi>s</mi><mo>+</mo><mn>2</mn></mrow><mrow><msup><mi>s</mi><mn>2</mn></msup><mo>−</mo><mn>4</mn><mi>s</mi><mo>+</mo><mn>20</mn></mrow></mfrac><mo>}</mo></mrow></mrow></math>","c":0.272727,"cand":[["s8","Inverse Laplace",0.985218,0],["s10","Solving D.E.s by Laplace",0.86191,0],["s9","Convolution",0.730501,0],["s7","Properties (calculations)",0.540754,0]],"f":"m39","like":76,"next":["m38",0.134237]},{"i":"e5","t":"e","b":2,"n":"y′ − 5y = 0,  y(π) = 2","x":15.4,"y":-0.098,"z":-6.399,"no":5,"un":"Solving D.E.s by Laplace","sb":"s10","p":"p1","kind":"exact","m":"<math><mrow><msup><mi>y</mi><mi>′</mi></msup><mo>−</mo><mn>5</mn><mi>y</mi><mo>=</mo><mn>0</mn><mo>,</mo></mrow></math> <math><mrow><mi>y</mi><mrow><mo>(</mo><mi>π</mi><mo>)</mo></mrow><mo>=</mo><mn>2</mn></mrow></math>","c":0.571429,"cand":[["s10","Solving D.E.s by Laplace",0.86191,0],["s8","Inverse Laplace",0.771621,1],["s9","Convolution",0.730501,0],["s7","Properties (calculations)",0.540754,0]],"q":"q91","tie":1,"taken":90,"f":"m48"},{"i":"e3","t":"e","b":2,"n":"L⁻¹{(3s − 5)/((s − 1)²(s − 3))}","x":15.4,"y":6.399,"z":-0.098,"no":3,"un":"Inverse Laplace","sb":"s8","p":"p1","kind":"new","m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mrow><mn>3</mn><mi>s</mi><mo>−</mo><mn>5</mn></mrow><mrow><msup><mrow><mo>(</mo><mi>s</mi><mo>−</mo><mn>1</mn><mo>)</mo></mrow><mn>2</mn></msup><mrow><mo>(</mo><mi>s</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow></mrow></mfrac><mo>}</mo></mrow></mrow></math>","c":0.272727,"cand":[["s8","Inverse Laplace",0.771621,1],["s9","Convolution",0.730501,0],["s7","Properties (calculations)",0.540754,0],["s6","Definition (proofs)",0.528287,0]],"f":"m38","like":78,"next":["m35",0.098616]},{"i":"e10","t":"e","b":2,"n":"L⁻¹{1/(s(s + 3))} by convolution","x":15.4,"y":3.115,"z":-5.591,"no":10,"un":"Convolution","sb":"s9","p":"p1","kind":"exact","m":"<math><mrow><msup><mi>ℒ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo>{</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mrow><mo>(</mo><mi>s</mi><mo>+</mo><mn>3</mn><mo>)</mo></mrow></mrow></mfrac><mo>}</mo></mrow><mspace width=\".28em\"/><mtext>by convolution</mtext></mrow></math>","c":0.666667,"cand":[["s9","Convolution",0.730501,0],["s7","Properties (calculations)",0.540754,0],["s6","Definition (proofs)",0.528287,0],["s11","Simultaneous D.E.s",0.483217,0]],"q":"q85","tie":1,"taken":84,"f":"m43"},{"i":"e8","t":"e","b":2,"n":"Find L{6t² e^(−3t) cosh 3t}","x":15.4,"y":5.591,"z":3.115,"no":8,"un":"Properties (calculations)","sb":"s7","p":"p1","kind":"new","m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><mn>6</mn><msup><mi>t</mi><mn>2</mn></msup><msup><mi>e</mi><mrow><mo>−</mo><mn>3</mn><mi>t</mi></mrow></msup><mspace width=\"0.167em\"/><mi>cosh</mi><mspace width=\".17em\"/><mn>3</mn><mi>t</mi><mo>}</mo></mrow></mrow></math>","c":0.2,"cand":[["s7","Properties (calculations)",0.540754,0],["s6","Definition (proofs)",0.528287,0],["s11","Simultaneous D.E.s",0.483217,0],["s7","Properties (proofs)",0.425045,0]],"f":"m27","like":62,"next":["m31",0.047813]},{"i":"e12","t":"e","b":2,"n":"Prove that L{e^(at)} = 1/(s − a)","x":15.4,"y":3.285,"z":5.493,"no":12,"un":"Definition (proofs)","sb":"s6","p":"p1","kind":"exact","m":"<math><mrow><mi>ℒ</mi><mrow><mo>{</mo><msup><mi>e</mi><mrow><mi>a</mi><mi>t</mi></mrow></msup><mo>}</mo></mrow></mrow></math> <math><mrow><mo form=\"infix\">=</mo><mfrac><mn>1</mn><mrow><mi>s</mi><mo>−</mo><mi>a</mi></mrow></mfrac></mrow></math>","c":0.714286,"cand":[["s6","Definition (proofs)",0.528287,0],["s11","Simultaneous D.E.s",0.483217,0],["s10","Solving D.E.s by Laplace",0.394881,1],["s9","Convolution",0.231233,1]],"q":"q43","tie":1,"f":"m20"},{"i":"e7","t":"e","b":3,"n":"(D² + 2D − 3){e^(2x) sin x}","x":15.4,"y":-6.399,"z":0.098,"no":7,"un":"D-operator","sb":"s14","p":"p2","kind":"exact","m":"<math><mrow><mrow><mo>(</mo><msup><mi>D</mi><mn>2</mn></msup><mo>+</mo><mn>2</mn><mi>D</mi><mo>−</mo><mn>3</mn><mo>)</mo></mrow><mrow><mo>{</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi></mrow></msup><mspace width=\"0.167em\"/><mi>sin</mi><mspace width=\".17em\"/><mi>x</mi><mo>}</mo></mrow></mrow></math>","c":0.5,"cand":[["s14","D-operator",0.770998,0],["s13","Undetermined coefficients",0.523355,0],["s12","Homogeneous",0.417901,0]],"q":"q110","tie":3,"f":"m58"},{"i":"e2","t":"e","b":3,"n":"y″ − 5y′ + 6y = x²","x":15.4,"y":-5.591,"z":-3.115,"no":2,"un":"Undetermined coefficients","sb":"s13","p":"p2","kind":"exact","m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>−</mo><mn>5</mn><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mn>6</mn><mi>y</mi><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup></mrow></math>","c":0.5,"cand":[["s13","Undetermined coefficients",0.523355,0],["s12","Homogeneous",0.417901,0],["s14","D-operator",0.271919,1]],"q":"q102","tie":2,"f":"m55"},{"i":"e1","t":"e","b":3,"n":"y″ + y′ + y = 0","x":15.4,"y":-3.285,"z":-5.493,"no":1,"un":"Homogeneous","sb":"s12","p":"p2","kind":"exact","m":"<math><mrow><msup><mi>y</mi><mi>″</mi></msup><mo>+</mo><msup><mi>y</mi><mi>′</mi></msup><mo>+</mo><mi>y</mi><mo>=</mo><mn>0</mn></mrow></math>","c":0.5,"cand":[["s12","Homogeneous",0.417901,0],["s14","D-operator",0.271919,1],["s13","Undetermined coefficients",0.095855,1]],"q":"q99","tie":3,"f":"m52"},{"i":"T2","t":"f","b":0,"n":"A and B: two chances","x":8.0,"y":0.779,"z":-0.45}],"links":[["s0","p0",1],["s1","p0"],["s2","p0",1],["s3","p0"],["s4","p0"],["R1","p0"],["R2","p0"],["R3","p0"],["s6","p1"],["s7","p1"],["s8","p1"],["s9","p1"],["s10","p1"],["s11","p1",1],["R1","p1"],["R2","p1"],["R3","p1"],["s12","p2"],["s13","p2"],["s14","p2"],["R1","p2"],["R2","p2"],["R3","p2"],["p0","e9"],["R4","e9"],["m9","e9"],["e9","final"],["R6","e9"],["p0","e4"],["R4","e4"],["m2","e4"],["e4","final"],["R6","e4"],["p0","e6"],["R4","e6"],["m11","e6"],["e6","final"],["R6","e6"],["p1","e11"],["R4","e11"],["m39","e11"],["e11","final"],["R6","e11"],["p1","e5"],["R4","e5"],["q91","e5"],["e5","final"],["p1","e3"],["R4","e3"],["m38","e3"],["e3","final"],["R6","e3"],["p1","e10"],["R4","e10"],["q85","e10"],["e10","final"],["p1","e8"],["R4","e8"],["m27","e8"],["e8","final"],["R6","e8"],["p1","e12"],["R4","e12"],["q43","e12"],["e12","final"],["p2","e7"],["R4","e7"],["q110","e7"],["e7","final"],["p2","e2"],["R4","e2"],["q102","e2"],["e2","final"],["p2","e1"],["R4","e1"],["q99","e1"],["e1","final"],["O","T2"],["P","T2"],["tmpl","T2"],["T2","p0"],["T2","p1"],["T2","p2"]]}],"K":0.6666666666666666,"Z":0.037037037037037035}</script>
+    <script>
+      /*
+  Exam Predictor, a 3D graph drawn on a plain canvas. No library, nothing to install.
+
+  The data (the script above) holds
+    nodes    every point: i = id, t = type (data, f formula, s subject, q question, m form, r rule, p place, e exam question, z final exam),
+             b = main group, x y z = place in space, v = chance in the first template, and the counts that the chance is made from
+    links    from one point to the next; a 1 at the end = a subject that wanted a place in the exam and did not get it
+    t        for every template: the points and links that belong only to it
+    f        the general formulas, as MathML
+    info     the names, texts and totals of this course
+*/
+      {
+        const D = JSON.parse(document.getElementById('data').textContent),
+          I = D.info,
+          $ = (i) => document.getElementById(i);
+        const list = getComputedStyle(document.documentElement),
+          look = (k) => list.getPropertyValue('--' + k).trim(); /* the colors stand in one list at the top of this file */
+        const BACK = look('back'),
+          PANEL = look('panel'),
+          INK = look('ink'),
+          DIM = look('dim'),
+          COL = ['neutral', 'group1', 'group2', 'group3', 'group4', 'group5', 'group6', 'steps'].map(look),
+          STEP = 7,
+          BLOCK = (b) => (b === STEP ? 'Step inside other questions' : I.groups[b - 1] || '');
+        const KIND = {
+          data: 'Data',
+          f: 'Formula',
+          s: 'Subject',
+          q: 'Question',
+          m: 'Form',
+          r: 'Rule',
+          p: 'Place',
+          e: 'Exam question',
+          z: 'Final exam',
+        };
+        const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+        /* ---------- words ---------- */
+        const LABEL = I.label,
+          SAY = I.say,
+          STEPS = () => [...I.steps, ['Final exam', I.tpl[T - 1].won]];
+        const STAGE = { data: 0, s: 2, q: 3, m: 4, r: 5, p: 5, e: 6, z: 6 },
+          FST = { S: 1, L: 1, k: 1, P: 1, C: 1, split: 1, w: 3, E: 3, Z: 3, K: 4, F: 4, D: 4, O: 4, T2: 5 };
+        const RINGS = [
+          [-16, 3.4],
+          [-11, 2.6],
+          [-5.5, 6.2],
+          [1.1, 10.2],
+          [6.75, 7.9],
+          [11, 4],
+          [15.4, 4.9],
+        ];
+        const CAP = ['Data', 'Chance', 'Subjects', 'Questions', 'Forms', 'Places', 'Final exam'];
+
+        /* ---------- numbers and maths ---------- */
+        const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+        const pc = (x, d = 1) => (x > 0 && x < 0.001 ? 'under 0.1%' : (100 * x).toFixed(d) + '%');
+        const now = (x) => 1 - (1 - x) ** I.tpl[T - 1].chances,
+          val = (n) => now(n.v),
+          more = () => I.tpl[T - 1].chances !== 1; /* a template with twice as many places has two chances */
+        const mn = (v) => `<mn>${v}</mn>`,
+          mo = (v) => `<mo>${v}</mo>`,
+          mt = (v) => `<mtext>${v}</mtext>`,
+          mi = (v) => `<mi>${v}</mi>`,
+          fr = (a, b) => `<mfrac><mrow>${a}</mrow><mrow>${b}</mrow></mfrac>`,
+          up = (a, b) => `<msup><mrow>${a}</mrow>${b}</msup>`;
+        const br = (s) => `<mrow><mo>(</mo>${s}<mo>)</mo></mrow>`; /* its own group, so that the brackets grow with what is inside */
+        const f3 = (x) => x.toFixed(3),
+          f4 = (x) => x.toFixed(4),
+          X = mo('×'),
+          EQ = mo('='),
+          PL = mo('+'),
+          MI = mo('−'),
+          L_ = mo('('),
+          R_ = mo(')'),
+          P_ = (x) => mn((100 * x).toFixed(1) + '%');
+        const M = (s) => `<div class="math"><math>${s}</math></div>`,
+          eq = (name, s) => `<div class="eq"><span>${name}</span>${M(s)}</div>`;
+        const times = () => +I.tpl[T - 1].chances.toFixed(2),
+          again = (x) => mn(1) + MI + up(L_ + mn(1) + MI + mn(f3(x)) + R_, mn(times())) + EQ + P_(now(x)),
+          twice = (x) => eq(`${esc(I.tpl[T - 1].name)} has ${times() === 2 ? 'two' : times()} chances`, again(x));
+
+        /* ---------- the network ---------- */
+        let T = 1,
+          nodes = [],
+          links = [],
+          N = {},
+          path = new Set(),
+          sel = null,
+          hov = null,
+          mode = 'path',
+          timer = 0;
+        function load(t) {
+          T = t;
+          nodes = [...D.nodes, ...D.t[t - 1].nodes].map((n) => ({
+            ...n,
+            st: n.t === 'f' ? FST[n.i] : STAGE[n.t],
+            h: 0,
+            h1: 0,
+            la: 0,
+            side: 0,
+            on: false,
+            bad: 0,
+            gone: -9e9,
+          }));
+          N = {};
+          nodes.forEach((n) => {
+            N[n.i] = n;
+            n.in = [];
+            n.out = [];
+            n.tint = COL[n.b];
+            n.sz = size(n);
+          });
+          links = [...D.links, ...D.t[t - 1].links].map(([a, b, lost], k) => {
+            const l = { a: N[a], b: N[b], lost: !!lost, h: 0, h1: 0, ph: (k * 0.381966) % 1 };
+            l.c = COL[l.b.b || l.a.b];
+            N[b].in.push(l);
+            N[a].out.push(l);
+            return l;
+          });
+          path = back('final');
+          $('names').innerHTML = nodes
+            .filter((n) => n.t !== 'e')
+            .map((n) => `<option value="${esc(name(n))}">`)
+            .join('');
+          document.querySelectorAll('#seg button').forEach((b, k) => b.setAttribute('aria-pressed', k === t - 1));
+        }
+        function size(n) {
+          const v = n.v === undefined ? 0 : val(n);
+          return (
+            { data: 0.62, f: 0.66, r: 0.56, p: 0.72, e: I.tpl[T - 1].size, z: 1.36 }[n.t] ||
+            (n.t === 's' ? 0.36 + 0.72 * Math.sqrt(v) : n.t === 'q' ? 0.12 + 0.52 * Math.sqrt(v) : 0.17 + 0.74 * Math.sqrt(v))
+          );
+        }
+        function back(i) {
+          const s = new Set([i]),
+            q = [i];
+          while (q.length)
+            for (const l of N[q.pop()].in)
+              if (!l.lost && !s.has(l.a.i)) {
+                s.add(l.a.i);
+                q.push(l.a.i);
+              }
+          return s;
+        }
+        const qn = (n) => {
+          const p = I.tpl[T - 1].parts;
+          return p === 1 ? 'Q' + n.no : 'Q' + Math.ceil(n.no / p) + 'ABCDEFGH'[(n.no - 1) % p];
+        };
+        const plain = (n) => (n.sb ? N[n.sb].n : n.un); /* the subject without (proofs) or (calculations) */
+        const name = (n) => (n.t === 'q' ? `${n.no}. ${n.n}` : n.t === 'm' ? `${n.n} (${formUnit(n)})` : n.t === 'e' ? `${qn(n)} ${n.un}` : n.n);
+        const formUnit = (n) => n.parts.map((p) => p.un).join(' and ');
+        function aim() {
+          /* which points and lines are bright */
+          fresh = true;
+          if (sel) {
+            const n = N[sel],
+              up = back(sel),
+              near = new Set([sel, ...n.in.map((l) => l.a.i), ...n.out.map((l) => l.b.i)]);
+            nodes.forEach((m) => (m.h1 = near.has(m.i) ? 1 : up.has(m.i) ? 0.42 : 0));
+            links.forEach((l) => (l.h1 = l.a === n || l.b === n ? (l.lost ? 0.5 : 1) : !l.lost && up.has(l.a.i) && up.has(l.b.i) ? 0.36 : 0));
+          } else if (mode === 'all') {
+            nodes.forEach((m) => (m.h1 = 0.9));
+            links.forEach((l) => (l.h1 = 0.34));
+          } else {
+            const k = mode === 'path' ? 9 : mode;
+            nodes.forEach((m) => (m.h1 = path.has(m.i) && m.st <= k ? 1 : m.st === k ? 0.75 : 0));
+            links.forEach((l) => (l.h1 = !l.lost && path.has(l.a.i) && path.has(l.b.i) && l.b.st <= k ? 1 : 0));
+          }
+        }
+
+        /* ---------- camera ---------- */
+        const qa = (x, y, z, t) => {
+          const s = Math.sin(t / 2);
+          return [x * s, y * s, z * s, Math.cos(t / 2)];
+        };
+        const qm = (a, b) => [
+          a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],
+          a[3] * b[1] - a[0] * b[2] + a[1] * b[3] + a[2] * b[0],
+          a[3] * b[2] + a[0] * b[1] - a[1] * b[0] + a[2] * b[3],
+          a[3] * b[3] - a[0] * b[0] - a[1] * b[1] - a[2] * b[2],
+        ];
+        const unit = (q) => {
+          const l = Math.hypot(...q);
+          return q.map((v) => v / l);
+        };
+        const mix = (a, b, t) => {
+          const s = a[0] * b[0] + a[1] * b[1] + a[2] * b[2] + a[3] * b[3] < 0 ? -1 : 1;
+          return unit(a.map((v, i) => v + (s * b[i] - v) * t));
+        };
+        const rot = ([x, y, z, w]) => [
+          1 - 2 * (y * y + z * z),
+          2 * (x * y - z * w),
+          2 * (x * z + y * w),
+          2 * (x * y + z * w),
+          1 - 2 * (x * x + z * z),
+          2 * (y * z - x * w),
+          2 * (x * z - y * w),
+          2 * (y * z + x * w),
+          1 - 2 * (x * x + y * y),
+        ];
+        const DIST = 46,
+          MIDX = 2,
+          cv = $('web'),
+          g = cv.getContext('2d');
+        if (!g.roundRect)
+          CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) {
+            this.rect(x, y, w, h);
+          }; /* older browsers */
+        let W = 0,
+          H = 0,
+          dpr = 1,
+          tall = false,
+          home = [0, 0, 0, 1],
+          base = 1,
+          offX = 0,
+          offY = 0,
+          cam = { q: home, z: 1, x: 0, y: 0 },
+          goal = { q: home, z: 1, x: 0, y: 0 },
+          touched = false,
+          R = rot(home);
+        let long = 1,
+          roll = 0,
+          spin = false; /* roll: how far the graph has turned by itself */
+        function put(x, y, z, o) {
+          x = (x - MIDX) * long;
+          const a = R[0] * x + R[1] * y + R[2] * z,
+            b = R[3] * x + R[4] * y + R[5] * z,
+            c = R[6] * x + R[7] * y + R[8] * z,
+            s = (base * cam.z) / (DIST - c);
+          o.px = W / 2 + offX * cam.z + cam.x + a * s;
+          o.py = H / 2 + offY * cam.z + cam.y - b * s;
+          o.s = s;
+          o.d = c;
+          return o;
+        }
+        function fit() {
+          const r = cv.parentElement.getBoundingClientRect();
+          W = r.width;
+          H = r.height;
+          dpr = Math.min(2, devicePixelRatio || 1);
+          cv.width = W * dpr;
+          cv.height = H * dpr;
+          tall = W < H * 0.92;
+          home = tall
+            ? unit(qm(qa(1, 0, 0, -0.42), qm(qa(0, 1, 0, 0.5), qa(0, 0, 1, -Math.PI / 2))))
+            : unit(qm(qa(1, 0, 0, 0.27), qa(0, 1, 0, -0.52)));
+          R = rot(home);
+          const z = cam.z,
+            x = cam.x,
+            y = cam.y,
+            o = {},
+            top = W < 980 ? 66 : 84,
+            bot = W < 561 ? 72 : 104,
+            left = tall ? 14 : W < 980 ? 70 : 66,
+            right = tall ? 66 : W < 980 ? 84 : 78;
+          cam.z = 1;
+          cam.x = cam.y = 0;
+          let best = 0;
+          for (let k = 1.3; k > 0.71; k -= 0.04) {
+            long = k;
+            base = 1;
+            offX = offY = 0;
+            let a = 1e9,
+              b = -1e9,
+              c = 1e9,
+              e = -1e9;
+            for (const n of nodes) {
+              put(n.x, n.y, n.z, o);
+              a = Math.min(a, o.px - W / 2 - n.sz * o.s);
+              b = Math.max(b, o.px - W / 2 + n.sz * o.s);
+              c = Math.min(c, o.py - H / 2 - n.sz * o.s);
+              e = Math.max(e, o.py - H / 2 + n.sz * o.s);
+            }
+            const s = Math.min((W - left - right) / (b - a), (H - top - bot) / (e - c));
+            if (s > best * 1.004)
+              best = {
+                s,
+                k,
+                x: (-(a + b) / 2) * s + (left - right) / 2,
+                y: (-(c + e) / 2) * s + (top - bot) / 2,
+                valueOf() {
+                  return this.s;
+                },
+              };
+            else if (best) break;
+          }
+          fresh = true;
+          long = best.k;
+          base = best.s;
+          offX = best.x;
+          offY = best.y;
+          cam.z = z;
+          cam.x = x;
+          cam.y = y;
+          if (!touched) cam.q = goal.q = unit(qm(home, qa(1, 0, 0, roll)));
+        }
+        function face(n) {
+          /* turn the web around its own axis until the point is in front */
+          const r = Math.hypot(n.y, n.z);
+          if (r < 3) return;
+          const m = rot(goal.q),
+            want = Math.atan2(m[8] * 0.8 + m[5] * 0.6, m[7] * 0.8 + m[4] * 0.6);
+          let d = want - Math.atan2(n.z, n.y);
+          d = Math.atan2(Math.sin(d), Math.cos(d));
+          goal.q = unit(qm(goal.q, qa(1, 0, 0, d)));
+          touched = true;
+        }
+
+        /* ---------- drawing ---------- */
+        const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)),
+          blend = (c, w, t) => {
+            const a = hex(c),
+              b = hex(w);
+            return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t))})`;
+          };
+        const light = (c) =>
+            hex(c)
+              .map((v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
+              .reduce((t, v, i) => t + v * [0.2126, 0.7152, 0.0722][i], 0),
+          onBall = (c) =>
+            1.05 / (light(c) + 0.05) > (light(c) + 0.05) / (light(INK) + 0.05) ? '#ffffff' : INK; /* white or dark numbers, whichever reads better */
+        const SHAPE = {};
+        function shape(c, k) {
+          const id = c + k;
+          if (SHAPE[id]) return SHAPE[id];
+          const s = document.createElement('canvas');
+          s.width = s.height = 128;
+          const x = s.getContext('2d'),
+            poly = (p, f) => {
+              x.fillStyle = f;
+              x.strokeStyle = f;
+              x.lineWidth = 1;
+              x.beginPath();
+              p.forEach(([a, b], i) => (i ? x.lineTo(a, b) : x.moveTo(a, b)));
+              x.closePath();
+              x.fill();
+              x.stroke();
+            };
+          if (k === 'ball') {
+            const r = x.createRadialGradient(46, 40, 4, 64, 64, 62);
+            r.addColorStop(0, blend(c, '#ffffff', 0.6));
+            r.addColorStop(0.32, blend(c, '#ffffff', 0.14));
+            r.addColorStop(0.7, c);
+            r.addColorStop(1, blend(c, '#000000', 0.34));
+            x.fillStyle = r;
+            x.beginPath();
+            x.arc(64, 64, 61, 0, 7);
+            x.fill();
+          }
+          if (k === 'gem') {
+            const t = [64, 3],
+              b = [64, 125],
+              l = [6, 62],
+              r = [122, 62],
+              m = [56, 74];
+            poly([t, l, m], blend(c, '#ffffff', 0.42));
+            poly([t, r, m], blend(c, '#ffffff', 0.08));
+            poly([b, l, m], blend(c, '#000000', 0.16));
+            poly([b, r, m], blend(c, '#000000', 0.38));
+          }
+          if (k === 'cube') {
+            poly(
+              [
+                [64, 8],
+                [114, 36],
+                [64, 64],
+                [14, 36],
+              ],
+              blend(c, '#ffffff', 0.42),
+            );
+            poly(
+              [
+                [14, 36],
+                [64, 64],
+                [64, 120],
+                [14, 92],
+              ],
+              blend(c, '#ffffff', 0.06),
+            );
+            poly(
+              [
+                [114, 36],
+                [64, 64],
+                [64, 120],
+                [114, 92],
+              ],
+              blend(c, '#000000', 0.32),
+            );
+          }
+          return (SHAPE[id] = s);
+        }
+        const UPS = {
+            ...Object.fromEntries([...'0123456789'].map((c, i) => [c, '⁰¹²³⁴⁵⁶⁷⁸⁹'[i]])),
+            '−': '⁻',
+            '+': '⁺',
+            t: 'ᵗ',
+            x: 'ˣ',
+            a: 'ᵃ',
+            k: 'ᵏ',
+            m: 'ᵐ',
+            n: 'ⁿ',
+            b: 'ᵇ',
+          },
+          raise = (s) => s.replace(/\^\(([^()]+)\)/g, (w, v) => ([...v].every((c) => UPS[c]) ? [...v].map((c) => UPS[c]).join('') : w));
+        const form = (n) => (n.t === 'f' ? 'gem' : n.t === 'data' || n.t === 'r' ? 'cube' : 'ball');
+        const SANS = '"Red Hat Text",system-ui,sans-serif',
+          SERIF = '"STIX Two Text","Cambria Math",Georgia,serif';
+        const fog = (d) => Math.max(0.42, Math.min(1, 0.78 + d / 34)),
+          A = {},
+          B = {},
+          P3 = {},
+          P4 = {};
+        function curve(l) {
+          const k = (l.b.x - l.a.x) * 0.46;
+          put(l.a.x + k, l.a.y, l.a.z, P3);
+          put(l.b.x - k, l.b.y, l.b.z, P4);
+          l.q = [l.a.px, l.a.py, P3.px, P3.py, P4.px, P4.py, l.b.px, l.b.py];
+        }
+        const at = (q, t) => {
+          const u = 1 - t,
+            a = u * u * u,
+            b = 3 * u * u * t,
+            c = 3 * u * t * t,
+            d = t * t * t;
+          return [a * q[0] + b * q[2] + c * q[4] + d * q[6], a * q[1] + b * q[3] + c * q[5] + d * q[7]];
+        };
+        const line = (q) => {
+          g.moveTo(q[0], q[1]);
+          g.bezierCurveTo(q[2], q[3], q[4], q[5], q[6], q[7]);
+        };
+        function draw(time) {
+          g.setTransform(dpr, 0, 0, dpr, 0, 0);
+          g.clearRect(0, 0, W, H);
+          g.lineCap = 'round';
+          R = rot(cam.q);
+          nodes.forEach((n) => put(n.x, n.y, n.z, n));
+          links.forEach(curve);
+          /* one faint ring for each stage */
+          const caps = [];
+          g.lineWidth = 1;
+          g.strokeStyle = DIM;
+          RINGS.forEach(([x, r], k) => {
+            const rr = k === 6 ? I.tpl[T - 1].ring : r;
+            let lo = -1e9,
+              lx = 0,
+              hi = -1e9,
+              hy = 0;
+            g.globalAlpha = 0.2;
+            g.beginPath();
+            for (let i = 0; i <= 72; i++) {
+              const a = (i / 72) * Math.PI * 2;
+              put(x, rr * Math.cos(a), rr * Math.sin(a), A);
+              i ? g.lineTo(A.px, A.py) : g.moveTo(A.px, A.py);
+              if (A.py > lo) {
+                lo = A.py;
+                lx = A.px;
+              }
+              if (A.px > hi) {
+                hi = A.px;
+                hy = A.py;
+              }
+            }
+            g.stroke();
+            put(k === 6 ? 18 : x, 0, 0, A);
+            caps.push([k, A.px, lo, A.py, hi]);
+          });
+          /* quiet lines first, in groups of the same color and depth */
+          const quiet = {};
+          links.forEach((l) => {
+            if (l.h < 0.12) {
+              const k = l.c + Math.round(2 * fog((l.a.d + l.b.d) / 2) * 2);
+              (quiet[k] = quiet[k] || []).push(l);
+            }
+          });
+          for (const k in quiet) {
+            g.strokeStyle = k.slice(0, 7);
+            g.globalAlpha = 0.115 * k.slice(7);
+            g.lineWidth = 0.9;
+            g.beginPath();
+            quiet[k].forEach((l) => line(l.q));
+            g.stroke();
+          }
+          /* bright lines, far ones first; lines of the same depth, light and color are drawn in one go, which is much faster */
+          const loud = links.filter((l) => l.h >= 0.12),
+            packs = new Map();
+          for (const l of loud) {
+            const k = Math.round((l.a.d + l.b.d) / 5) * 1000 + Math.round(l.h * 8) * 10 + (l.lost ? 1 : 0);
+            packs.has(k) ? packs.get(k).push(l) : packs.set(k, [l]);
+          }
+          for (const k of [...packs.keys()].sort((a, b) => a - b)) {
+            const L = packs.get(k),
+              mean = (f) => L.reduce((t, l) => t + f(l), 0) / L.length,
+              h = mean((l) => l.h),
+              s = Math.min(1.5, Math.max(0.55, mean((l) => l.a.s + l.b.s) / 38)),
+              f = fog(mean((l) => l.a.d + l.b.d) / 2);
+            if (h > 0.6) {
+              g.globalAlpha = 0.8 * h;
+              g.strokeStyle = BACK;
+              g.lineWidth = (1.9 * h + 3) * s;
+              g.beginPath();
+              L.forEach((l) => line(l.q));
+              g.stroke();
+            }
+            g.setLineDash(L[0].lost ? [4, 5] : []);
+            for (const c of COL) {
+              const P = L.filter((l) => l.c === c);
+              if (!P.length) continue;
+              const m = c === COL[0] ? 0.62 : 1;
+              g.globalAlpha = (0.1 + 0.8 * h) * f * m;
+              g.strokeStyle = c;
+              g.lineWidth = (0.8 + 1.3 * h) * s * (m < 1 ? 0.8 : 1);
+              g.beginPath();
+              P.forEach((l) => line(l.q));
+              g.stroke();
+            }
+            g.setLineDash([]);
+          }
+          if (!calm)
+            for (const l of loud)
+              if (l.h > 0.7 && !l.lost) {
+                const t = (time / 2600 + l.ph) % 1,
+                  [x, y] = at(l.q, t);
+                g.globalAlpha = Math.sin(Math.PI * t) * l.h * 0.9;
+                g.fillStyle = INK;
+                g.beginPath();
+                g.arc(x, y, Math.max(1.3, 0.055 * (l.a.s * (1 - t) + l.b.s * t)), 0, 7);
+                g.fill();
+              }
+          /* points, far ones first */
+          const order = [...nodes].sort((a, b) => a.d - b.d);
+          for (const n of order) {
+            const big = n.i === sel || n === hov ? 1.18 : 1,
+              r = Math.max(2, n.sz * n.s * big);
+            n.r = r;
+            const f = fog(n.d);
+            if (n.h > 0.8 && form(n) === 'ball' && r > 5) {
+              g.globalAlpha = n.h;
+              g.fillStyle = BACK;
+              g.beginPath();
+              g.arc(n.px, n.py, r + 1.6, 0, 7);
+              g.fill();
+            } /* a thin rim keeps balls apart that lie over each other */
+            g.globalAlpha = (0.3 + 0.7 * n.h) * (n.h > 0.5 ? Math.max(0.95, f) : f);
+            g.drawImage(shape(n.tint, form(n)), n.px - r, n.py - r, 2 * r, 2 * r);
+            if (n.t === 'e' && n.h > 0.3) {
+              g.globalAlpha = n.h;
+              g.fillStyle = onBall(n.tint);
+              g.font = `700 ${Math.max(12, Math.min(21, r * 0.74))}px ${SANS}`;
+              g.textAlign = 'center';
+              g.textBaseline = 'middle';
+              g.fillText(qn(n), n.px, n.py + 1);
+              g.textAlign = 'left';
+            }
+            if (n.i === sel) {
+              g.globalAlpha = 1;
+              g.strokeStyle = INK;
+              g.lineWidth = 2;
+              g.beginPath();
+              g.arc(n.px, n.py, r + 5, 0, 7);
+              g.stroke();
+            }
+          }
+          g.globalAlpha = 1;
+          labels(caps, time);
+        }
+        /* ---------- labels: the most important first, never on top of each other ---------- */
+        const wide = {};
+        function text(n) {
+          if (n.t === 'f') return [LABEL[n.i], `italic 500 16px ${SERIF}`];
+          if (n.t === 's') return [`${n.n}  ${pc(val(n), 0)}`, `500 15px ${SANS}`];
+          if (n.t === 'z') return [n.n, `700 19px ${SANS}`];
+          if (n.t === 'e') return [plain(n), `700 15px ${SANS}`];
+          if (n.t === 'q') return [raise(n.n.split(',  ')[0]), `500 15px ${SERIF}`];
+          if (n.t === 'm') return [raise(n.n), `500 15px ${SERIF}`];
+          return [n.n, `500 14px ${SANS}`];
+        }
+        function rank(n, many) {
+          if (n === hov) return 200;
+          if (n.i === sel) return 190;
+          const near = n.sz + n.d * 0.2 + (n.on ? 28 : 0); /* the front ones first, and a name that is there stays there */
+          if (n.h < 0.6) return cam.z > 2.1 && n.d > 2 ? 5 + near : 0;
+          if (sel) {
+            const tied = N[sel].in.some((l) => l.a === n) || N[sel].out.some((l) => l.b === n);
+            if (tied) return (many < 16 || (n.t !== 'q' && n.t !== 'm') ? 120 : 60) + near;
+          }
+          if (((n.t === 'q' || n.t === 'm') && mode === 'all') || (n.t === 'q' && mode === 'path' && !n.out.some((l) => l.b.t === 'e'))) return 0;
+          if (spin && typeof mode !== 'number' && 'prmq'.includes(n.t)) return 0; /* fewer names while it turns by itself */
+          return { z: 140, e: 90, f: 80, s: 74, p: 62, data: 56, r: 48, m: 40, q: 36 }[n.t] + near;
+        }
+        let clock = 0,
+          fresh = true,
+          lastNew = 0; /* fresh: find every place again, after a click or another template */
+        function places(n, w, far) {
+          /* where a name can stand: next to its point, or a bit away with a thin line */
+          const h = 19,
+            a = n.r + 6,
+            c = n.r * 0.72 + 4,
+            p = [
+              [a, -h / 2],
+              [-a - w, -h / 2],
+              [-w / 2, -a - h + 3],
+              [-w / 2, a - 3],
+              [c, -c - h],
+              [c, c],
+              [-c - w, -c - h],
+              [-c - w, c],
+            ];
+          if (far)
+            for (const k of [24, 46])
+              p.push(
+                [a + k * 0.6, -h / 2 - k],
+                [a + k * 0.6, -h / 2 + k],
+                [-a - w - k * 0.6, -h / 2 - k],
+                [-a - w - k * 0.6, -h / 2 + k],
+                [-w / 2, -a - h - k],
+                [-w / 2, a + k],
+              );
+          if (n.t === 'z') p.push([Math.min(W - w - 20, n.px - w / 2) - n.px, -a - h], [Math.min(W - w - 20, n.px - w / 2) - n.px, a]);
+          return p;
+        }
+        function labels(caps, time) {
+          const dt = Math.max(0, Math.min(100, time - clock)),
+            many = sel ? N[sel].in.length + N[sel].out.length : 0,
+            balls = [],
+            marks = [],
+            used = [
+              [0, 0, W < 980 ? 190 : 510, W < 980 ? 54 : 104],
+              [W - (W < 980 ? 166 : 178), 0, 178, W < 980 ? 58 : 68],
+              [0, H - 64, W < 561 ? 212 : 440, 64],
+            ];
+          clock = time;
+          if (!$('hint').className) used.push([W - (W < 561 ? 130 : 350), H - 64, 350, 64]);
+          const meets = (b, l) => l.some((u) => b[0] < u[0] + u[2] && b[0] + b[2] > u[0] && b[1] < u[1] + u[3] && b[1] + b[3] > u[1]),
+            out = (b) => b[0] < 5 || b[1] < 5 || b[0] + b[2] > W - 5 || b[1] + b[3] > H - 5;
+          /* the names of the stages, while the graph lies the usual way */
+          const show = Math.max(0, Math.min(1, ((tall ? -R[3] : R[0]) - 0.72) / 0.12)),
+            row = [],
+            y0 = Math.min(H - (W < 561 ? 86 : 92), Math.max(...caps.map((c) => c[2])) + 12);
+          if (show > 0) {
+            g.font = `500 14px ${SANS}`;
+            for (const [k, cx, , cy] of caps) {
+              const t = CAP[k],
+                w = g.measureText(t).width,
+                x = tall ? W - w - 12 : cx - w / 2,
+                y = tall ? cy - 10 : y0,
+                b = [x - 5, y, w + 10, 19];
+              if (!out(b) && !meets(b, used)) {
+                used.push(b);
+                row.push([t, x, y + 10, mode === k]);
+              }
+            }
+          }
+          nodes.forEach((n) => {
+            if (n.h > 0.6 && n.r > 6) {
+              const b = [n.px - n.r * 0.74, n.py - n.r * 0.74, n.r * 1.48, n.r * 1.48];
+              balls.push(b);
+              if (n.t === 'e') marks.push(b);
+            }
+          }); /* never write over the numbers Q1, Q2 and so on */
+          const list = nodes
+            .map((n) => [rank(n, many), n])
+            .filter((a) => a[0] > 0 || (a[1].on = false))
+            .sort((a, b) => b[0] - a[0]);
+          for (const [top, n] of list) {
+            const [t, f] = text(n),
+              id = f + t,
+              must = n === hov || n.i === sel;
+            g.font = f;
+            const w = wide[id] || (wide[id] = g.measureText(t).width),
+              p = places(n, w, top >= 56 && W > 560),
+              box = (k, m) => [n.px + p[k][0] - 4 - m, n.py + p[k][1] - 1 - m, w + 8 + 2 * m, 21 + 2 * m];
+            let k = -1;
+            if (n.on && !fresh && n.side < p.length) {
+              const b = box(n.side, -7);
+              if (!out(b) && !meets(b, used) && !meets(b, marks)) {
+                n.bad = 0;
+                k = n.side;
+              } else if ((n.bad += dt) < 700) k = n.side;
+            } /* it stays where it is, also through a short meeting */ else if (
+              !n.on &&
+              !fresh &&
+              !must &&
+              (time - n.gone < 1500 || time - lastNew < 120)
+            )
+              continue; /* no blinking */
+            for (let i = 0; k < 0 && i < p.length; i++) {
+              const b = box(i, n.on || fresh ? 0 : 7);
+              if (!out(b) && !meets(b, used) && !meets(b, balls)) k = i;
+            }
+            if (k < 0 && must) {
+              k = n.px > W / 2 ? 1 : 0;
+              p[k] = [Math.max(8, Math.min(W - w - 8, n.px + p[k][0])) - n.px, Math.max(8, Math.min(H - 27, n.py + p[k][1])) - n.py];
+            }
+            if (k < 0) {
+              if (n.on) n.gone = time;
+              n.on = false;
+              continue;
+            }
+            if (!n.on) lastNew = time;
+            if (n.side !== k) n.bad = 0;
+            n.on = true;
+            n.side = k;
+            n.to = p[k];
+            n.far = k > 7 && k < 20;
+            used.push(box(k, 0));
+          }
+          fresh = false;
+          g.textBaseline = 'middle';
+          for (const n of nodes) {
+            n.la += ((n.on ? 1 : 0) - n.la) * (calm ? 1 : 0.16);
+            if (n.la < 0.03 || !n.to) continue;
+            n.at = n.at && n.la > 0.25 ? n.at.map((v, i) => v + (n.to[i] - v) * (calm ? 1 : 0.2)) : n.to;
+            const [t, f] = text(n);
+            g.font = f;
+            const w = wide[f + t] || g.measureText(t).width,
+              x = n.px + n.at[0],
+              y = n.py + n.at[1] + 10,
+              strong = n === hov || n.i === sel;
+            if (n.far) {
+              const lx = Math.max(x, Math.min(x + w, n.px)),
+                ly = y + (n.py > y ? 9 : -9),
+                d = Math.hypot(lx - n.px, ly - n.py) || 1;
+              if (d > n.r + 4) {
+                g.globalAlpha = n.la * 0.6;
+                g.strokeStyle = DIM;
+                g.lineWidth = 1;
+                g.beginPath();
+                g.moveTo(n.px + ((lx - n.px) * n.r) / d, n.py + ((ly - n.py) * n.r) / d);
+                g.lineTo(lx, ly);
+                g.stroke();
+              }
+            }
+            g.globalAlpha = n.la * (strong ? 1 : 0.8);
+            g.fillStyle = strong ? PANEL : BACK;
+            g.beginPath();
+            g.roundRect(x - 6, y - (strong ? 13 : 11), w + 12, strong ? 26 : 22, 7);
+            g.fill();
+            if (strong) {
+              g.strokeStyle = INK;
+              g.lineWidth = 1;
+              g.stroke();
+            }
+            g.globalAlpha = n.la;
+            g.fillStyle = INK;
+            g.fillText(t, x, y);
+          }
+          g.font = `500 14px ${SANS}`;
+          for (const [t, x, y, lit] of row) {
+            if (tall) {
+              g.globalAlpha = show * 0.8;
+              g.fillStyle = BACK;
+              g.beginPath();
+              g.roundRect(x - 6, y - 11, g.measureText(t).width + 12, 22, 7);
+              g.fill();
+            }
+            g.globalAlpha = show;
+            g.fillStyle = lit ? INK : DIM;
+            g.fillText(t, x, y);
+          }
+          g.globalAlpha = 1;
+        }
+        let last = 0,
+          skip = 0;
+        function tick(time) {
+          requestAnimationFrame(tick);
+          if (document.hidden) return;
+          const dt = Math.min(60, time - last) || 16;
+          const k = calm ? 1 : 1 - Math.exp(-dt / 110);
+          let move =
+            Math.abs(cam.z - goal.z) +
+              Math.abs(cam.x - goal.x) / 99 +
+              Math.abs(cam.y - goal.y) / 99 +
+              cam.q.reduce((s, v, i) => s + Math.abs(v - goal.q[i]), 0) >
+            0.0006;
+          if (spin && !hov && !pts.size) {
+            const a = -dt * 0.0001,
+              d = qa(1, 0, 0, a);
+            roll += a;
+            cam.q = unit(qm(cam.q, d));
+            goal.q = unit(qm(goal.q, d));
+            dirty = true;
+          }
+          if (calm && !move && !dirty) return;
+          if (!calm && !move && !dirty && (skip ^= 1)) return;
+          last = time;
+          cam.q = mix(cam.q, goal.q, k);
+          cam.z += (goal.z - cam.z) * k;
+          cam.x += (goal.x - cam.x) * k;
+          cam.y += (goal.y - cam.y) * k;
+          let warm = 0;
+          for (const o of [nodes, links])
+            for (const n of o) {
+              const d = n.h1 - n.h;
+              n.h += d * (calm ? 1 : 0.12);
+              warm = Math.max(warm, Math.abs(d));
+            }
+          dirty = warm > 0.01 || move || nodes.some((n) => n.la > 0.03 && n.la < 0.97);
+          draw(time);
+        }
+        let dirty = true;
+        function setSpin(v) {
+          if (spin !== v) fresh = true;
+          spin = v;
+          const b = $('spin'),
+            t = v ? 'Stop turning' : 'Turn by itself';
+          b.classList.toggle('on', v);
+          b.setAttribute('aria-label', t);
+          b.querySelector('b').textContent = t;
+        }
+        function used() {
+          setSpin(false);
+          $('hint').classList.add('off');
+        } /* somebody took over */
+
+        /* ---------- mouse, touch and keys ---------- */
+        const pts = new Map();
+        let moved = 0,
+          gap0 = 0;
+        const spot = (e) => {
+          const r = cv.getBoundingClientRect();
+          return [e.clientX - r.left, e.clientY - r.top];
+        };
+        const find = (x, y, m = 9) => {
+          let b = null,
+            s = 1e9;
+          for (const n of nodes) {
+            const d = Math.hypot(n.px - x, n.py - y) - n.r;
+            if (d < m) {
+              const v = d - n.d * 0.25 - n.h * 9;
+              if (v < s) {
+                s = v;
+                b = n;
+              }
+            }
+          }
+          return b;
+        };
+        const zoom = (k, x = W / 2, y = H / 2) => {
+          const z = Math.max(0.6, Math.min(7, goal.z * k)),
+            r = z / goal.z,
+            cx = W / 2 + offX * goal.z + goal.x,
+            cy = H / 2 + offY * goal.z + goal.y;
+          goal.x += (x - cx) * (1 - r) - offX * (z - goal.z);
+          goal.y += (y - cy) * (1 - r) - offY * (z - goal.z);
+          goal.z = z;
+          touched = true;
+          dirty = true;
+        };
+        const turn = (dx, dy) => {
+          goal.q = unit(qm(qm(qa(0, 1, 0, dx * 0.0062), qa(1, 0, 0, dy * 0.0062)), goal.q));
+          touched = true;
+          dirty = true;
+        };
+        cv.addEventListener('pointerdown', (e) => {
+          used();
+          cv.setPointerCapture(e.pointerId);
+          pts.set(e.pointerId, spot(e));
+          moved = 0;
+          gap0 = 0;
+          cv.classList.add('drag');
+        });
+        cv.addEventListener('pointermove', (e) => {
+          const p = spot(e),
+            o = pts.get(e.pointerId);
+          if (!o) {
+            const n = find(...p);
+            if (n !== hov) {
+              hov = n;
+              dirty = true;
+              cv.classList.toggle('over', !!n);
+            }
+            return;
+          }
+          const dx = p[0] - o[0],
+            dy = p[1] - o[1];
+          pts.set(e.pointerId, p);
+          moved += Math.abs(dx) + Math.abs(dy);
+          if (pts.size === 2) {
+            const [a, b] = [...pts.values()],
+              d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+            if (gap0) zoom(d / gap0, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2);
+            gap0 = d;
+            goal.x += dx / 2;
+            goal.y += dy / 2;
+            cam.x = goal.x;
+            cam.y = goal.y;
+            cam.z = goal.z;
+          } else if (moved > 4) {
+            if (e.shiftKey || e.buttons === 2) {
+              goal.x += dx;
+              goal.y += dy;
+              touched = true;
+              dirty = true;
+            } else turn(dx, dy);
+          }
+        });
+        const lift = (e) => {
+          if (!pts.delete(e.pointerId)) return;
+          gap0 = 0;
+          if (pts.size) return;
+          cv.classList.remove('drag');
+          if (moved <= 4 && e.type === 'pointerup') {
+            const n = find(...spot(e), e.pointerType === 'touch' ? 18 : 9);
+            choose(n ? n.i : null, false);
+          }
+        };
+        cv.addEventListener('pointerup', lift);
+        cv.addEventListener('pointercancel', lift);
+        cv.addEventListener('contextmenu', (e) => e.preventDefault());
+        cv.addEventListener('pointerleave', () => {
+          if (hov) {
+            hov = null;
+            dirty = true;
+          }
+        });
+        cv.addEventListener(
+          'wheel',
+          (e) => {
+            e.preventDefault();
+            used();
+            zoom(Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0016)), ...spot(e));
+          },
+          { passive: false },
+        );
+        cv.addEventListener('keydown', (e) => {
+          const k = { ArrowLeft: [-26, 0], ArrowRight: [26, 0], ArrowUp: [0, -26], ArrowDown: [0, 26] }[e.key];
+          if (k) {
+            used();
+            turn(...k);
+            e.preventDefault();
+          } else if (e.key === '+' || e.key === '=') {
+            used();
+            zoom(1.25);
+          } else if (e.key === '-') {
+            used();
+            zoom(0.8);
+          } else if (e.key === 'Escape') choose(null);
+        });
+
+        /* ---------- panel ---------- */
+        const dot = (n) => `<i class="dot ${form(n) === 'ball' ? '' : form(n)}" style="background:${n.tint}"></i>`;
+        const title = (n) => (n.m ? `<div class="math">${n.m}</div>` : esc(n.t === 'm' ? n.n : n.n));
+        const num = (n) => (n.v !== undefined ? pc(val(n)) : n.t === 'f' && n.i === 'K' ? pc(D.K) : '');
+        const row = (l, n, lost) =>
+          `<button data-go="${n.i}"${lost ? ' class="lost"' : ''}>${dot(n)}<span>${n.t === 'e' ? `<b>${qn(n)}</b> ${esc(n.un)}` : title(n)}</span><b>${lost ? 'not picked' : num(n)}</b></button>`;
+        function rows(ls, k) {
+          const a = ls.map((l) => [l, l[k]]).sort((p, q) => p[0].lost - q[0].lost || (q[1].v || 9) - (p[1].v || 9)),
+            h = a.map(([l, n]) => row(l, n, l.lost));
+          return (
+            `<div class="list">${h.slice(0, 7).join('')}</div>` +
+            (h.length > 7 ? `<details><summary>and ${h.length - 7} more</summary><div class="list">${h.slice(7).join('')}</div></details>` : '')
+          );
+        }
+        const ties = (n) =>
+          (n.in.length ? `<h3>Comes from</h3>${rows(n.in, 'a')}` : '') +
+          (n.out.length
+            ? `<h3>Goes into</h3>${rows(n.out, 'b')}`
+            : n.t === 'm'
+              ? `<h3>Goes into</h3><p class="note">Nothing in this exam. Another form had a bigger chance.</p>`
+              : '');
+        const big = (x, t) => `<p class="big">${pc(x)}<small>${t}</small></p>`;
+        const bars = (c, w) =>
+          `<div class="bars">${c.map(([s, u, v, m], i) => `<div${i ? ' class="no"' : ''}><span>${esc(u)}${m ? ' again' : ''}</span><b>${pc(v)}</b><i style="--w:${100 * v}%;--c:${N[s].tint}"></i></div>`).join('')}</div>`;
+        const show = {
+          data: (n) => `<p style="margin-top:12px">${n.i === 'tmpl' ? I.tpl[T - 1].text : SAY[n.i]}</p>`,
+          r: (n) => `<p style="margin-top:12px">${SAY[n.i]}</p>`,
+          f(n) {
+            const s = N[I.ex.s],
+              u = s.u[0],
+              m = N[I.ex.m],
+              p = m.parts[0],
+              q = N[I.ex.q],
+              du = q && q.in[0].a.u.find((v) => v.n === q.un),
+              z = N[I.ex.z],
+              zu = z && z.in[0].a.u.find((v) => v.n === z.un),
+              b = N[I.ex.split],
+              bu = b && b.u.find((v) => v.fixed),
+              homework = q && `Question ${q.no}${q.w === I.hw && I.hw > 1 ? ', homework' : ''}`,
+              shape = esc(raise(m.n)),
+              ex = {
+                S: () => [s.n, fr(mn(1), mn(2)) + br(fr(mn(s.pg), mn(I.pages)) + PL + fr(mn(s.lq), mn(I.lecq))) + EQ + P_(s.S)],
+                L: () => [s.n, mn(1) + MI + up(L_ + mn(1) + MI + mn(f4(s.S)) + R_, mn(I.base)) + EQ + P_(s.L)],
+                k: () => [s.n, mi('k') + EQ + mn(s.k)],
+                P: () => [s.n, fr(mn(s.k) + PL + mn(I.w) + X + mn(f3(s.L)), mn(s.nx) + PL + mn(I.w)) + EQ + P_(s.v)],
+                C: () => [u.n, fr(mn(u.co) + PL + mn(1), mn(u.as_) + PL + mn(2)) + EQ + P_(u.C)],
+                split: () => [bu.n, P_(b.v) + X + fr(mn(bu.sp[0]), mn(bu.sp[1])) + EQ + P_(bu.P)],
+                w: () => [homework, fr(mn(q.w), mn(du.W)) + EQ + P_(q.w / du.W)],
+                E: () => [`Question ${q.no}`, P_(du.P) + X + P_(du.C) + X + P_(q.w / du.W) + EQ + P_(q.v)],
+                Z: () => [`Question ${z.no}, ${z.un}`, P_(zu.P) + X + P_(1 - zu.C) + X + fr(P_(D.Z), mn(z.nx)) + EQ + P_(z.v)],
+                K: () => ['All exam questions that were not copies', fr(mn(I.known[0]), mn(I.known[1])) + EQ + P_(D.K)],
+                F: () => [shape, fr(mn(p.kf) + PL + fr(mn(I.start), mn(p.nf)), mn(p.T) + PL + mn(I.start)) + EQ + P_(p.F)],
+                D: () => [shape, P_(p.P) + X + P_(1 - p.C) + X + P_(D.K) + X + P_(p.F) + EQ + P_(p.D)],
+                O: () => [shape, P_(m.X) + m.parts.map((v) => PL + P_(v.D)).join('') + EQ + P_(m.v)],
+                T2: () => [shape, again(m.v)],
+              }[n.i]();
+            return `<div class="math" style="font-size:19px;margin-top:10px">${D.f[n.i]}</div><p>${SAY[n.i]}</p><h3>With real numbers</h3>${eq(ex[0], ex[1])}`;
+          },
+          s(n) {
+            const only = !n.pg && !n.lq,
+              u = n.u;
+            let h = big(val(n), 'chance to come' + (I.tpl.length > 1 ? ' in ' + esc(I.tpl[T - 1].name) : '')) + '<h3>How this chance is made</h3>';
+            h += only
+              ? `<p class="note">It is not in the lectures, so its lecture estimate starts at ${pc(n.L, 0)}.</p>`
+              : eq('Lecture share', mi('S') + EQ + fr(mn(1), mn(2)) + br(fr(mn(n.pg), mn(I.pages)) + PL + fr(mn(n.lq), mn(I.lecq))) + EQ + P_(n.S)) +
+                eq('Lecture estimate', mi('L') + EQ + mn(1) + MI + up(L_ + mn(1) + MI + mn(f4(n.S)) + R_, mn(I.base)) + EQ + P_(n.L));
+            h += n.un
+              ? `<div class="eq"><span>Subject chance</span>No old exam could ask it yet, so P = L = ${pc(n.v)}</div>`
+              : eq(
+                  `Subject chance, asked in ${n.k} of ${n.nx} ${I.full}`,
+                  mi('P') + EQ + fr(mn(n.k) + PL + mn(I.w) + X + mn(f3(n.L)), mn(n.nx) + PL + mn(I.w)) + EQ + P_(n.v),
+                );
+            if (u.length > 1) h += u.map((v) => eq(v.n, P_(n.v) + X + fr(mn(v.sp[0]), mn(v.sp[1])) + EQ + P_(v.P))).join('');
+            if (more()) h += twice(n.v);
+            if (n.b !== STEP && u.length)
+              h +=
+                '<h3>Exact or new numbers</h3>' +
+                u
+                  .map(
+                    (v) =>
+                      eq(
+                        `Copy rate${u.length > 1 ? ', ' + v.n.slice(v.n.lastIndexOf('(') + 1, -1) : ''}`,
+                        mi('C') + EQ + fr(mn(v.co) + PL + mn(1), mn(v.as_) + PL + mn(2)) + EQ + P_(v.C),
+                      ) +
+                      `<p class="note">${v.C >= 0.5 ? '50% or more: an exact question is used.' : 'Under 50%: the form stays and the numbers change.'}</p>`,
+                  )
+                  .join('');
+            return h;
+          },
+          q(n) {
+            const s = n.in[0].a,
+              u = s.u.find((v) => v.n === n.un),
+              used = nodes.find((e) => e.q === n.i);
+            let h = big(val(n), 'chance to come word for word');
+            h += `<p>${n.src ? `${esc(n.src)}, ${n.w === I.hw && n.hw ? 'homework' : 'solved'}.` : 'Only from an exam.'} ${n.came.length ? 'It came in: ' + esc(n.came.join(', ')) + '.' : 'It never came so far.'}${used ? ` <b>It is ${qn(used)} of the most likely exam.</b>` : ''}</p><h3>How this chance is made</h3>`;
+            h += n.src
+              ? eq('Exact = P × C × s', P_(u.P) + X + P_(u.C) + X + fr(mn(n.w), mn(u.W)) + EQ + P_(n.v))
+              : eq('Exact = P × (1 − C) × Z / n', P_(u.P) + X + P_(1 - u.C) + X + fr(P_(D.Z), mn(n.nx)) + EQ + mn(pc(n.v)));
+            return h + (more() ? twice(n.v) : '');
+          },
+          m(n) {
+            const e = N['q' + n.ex];
+            let h = big(val(n), 'chance to come in any way') + `<h3>Example</h3><div class="math">${e.m}</div><h3>How this chance is made</h3>`;
+            h +=
+              eq('Exact, all its questions together', P_(n.X)) +
+              n.parts
+                .map(
+                  (p) =>
+                    eq(
+                      'Form share' + (n.parts.length > 1 ? ', ' + p.un : ''),
+                      mi('F') + EQ + fr(mn(p.kf) + PL + fr(mn(I.start), mn(p.nf)), mn(p.T) + PL + mn(I.start)) + EQ + P_(p.F),
+                    ) + eq('Changed = P × (1 − C) × K × F', P_(p.P) + X + P_(1 - p.C) + X + P_(D.K) + X + P_(p.F) + EQ + P_(p.D)),
+                )
+                .join('');
+            h += eq('Overall = Exact + Changed', P_(n.X) + n.parts.map((p) => PL + P_(p.D)).join('') + EQ + P_(n.v));
+            return h + (more() ? twice(n.v) : '');
+          },
+          p: (n) =>
+            `<p style="margin-top:12px">${n.c === 1 ? '1 question' : n.c + ' questions'} of the ${I.tpl[T - 1].places}. The subject with the top chance wins the place.</p>` +
+            n.picks
+              .map(
+                (k, i) =>
+                  `<h3>${n.c > 1 ? ['First', 'Second', 'Third', 'Fourth', 'Fifth', 'Sixth', 'Seventh', 'Eighth'][i] + ' pick: ' : ''}${qn(k)} ${esc(k.un)}</h3>${bars(k.cand.slice(0, 5))}`,
+              )
+              .join(''),
+          e(n) {
+            const f = N[n.f],
+              q = n.q && N[n.q],
+              w = n.cand[0],
+              b = n.cand[1],
+              pl = N[n.p];
+            return `<div class="math" style="font-size:19px;margin-top:10px">${n.m}</div><p>${I.tpl[T - 1].marks}, ${n.kind === 'exact' ? 'exactly question ' + q.no + ' from the lectures' : 'a known form with new numbers'}.</p><h3>Why this question</h3><ol class="why">
+  <li><b>The place.</b> ${esc(pl.n)}: ${esc(w[1])} had the top chance.${w[3] ? ' It was already used once, so it counted less this time.' : ''}${bars(n.cand)}</li>
+  <li><b>Exact or new.</b> The copy rate of ${esc(n.un)} is ${pc(n.c)}. That is ${n.c >= 0.5 ? '50% or more, so an exact question is used.' : 'under 50%, so the form stays and the numbers change.'}</li>
+  ${q ? `<li><b>The question.</b> Question ${q.no} had the top Exact chance: ${pc(val(q))}.${n.tie > 1 ? ` ${n.tie} questions were equal, so one was drawn.` : ''}${n.taken ? ` Question ${n.taken} was first, but it is already in the exam of another template.` : ''}</li>` : `<li><b>The form.</b> “${esc(f.n)}” had the top Overall chance: ${pc(val(f))}.${n.next ? ` Next was “${esc(N[n.next[0]].n)}” with ${pc(now(n.next[1]))}.` : ''}</li><li><b>The numbers.</b> A recipe made new ones, in the style of question ${n.like}:<div class="math">${N['q' + n.like].m}</div></li>`}</ol>`;
+          },
+          z: () =>
+            `<p style="margin-top:12px">${I.tpl[T - 1].text}</p><h3>The ${I.tpl[T - 1].what}</h3><div class="list">${nodes
+              .filter((n) => n.t === 'e')
+              .sort((a, b) => a.no - b.no)
+              .map((n) => `<button data-go="${n.i}">${dot(n)}<span><b>${qn(n)}</b> ${esc(n.un)}<div class="math">${n.m}</div></span><b></b></button>`)
+              .join('')}</div><h3>How much to trust it</h3><p class="note">${I.trust}</p>`,
+        };
+        function panel() {
+          if (!sel) {
+            $('info').innerHTML =
+              `<h2>From the lectures to the final</h2><p class="note" style="margin-top:8px">The thick lines are the path to the most likely exam. Click any point to see its formula, its numbers and its links.</p>
+   <div class="two"><button class="go" id="play">Light up the path step by step</button><button id="all" aria-pressed="${mode === 'all'}">Show every link</button></div>
+   <div class="steps">${STEPS()
+     .map(([a, b], i) => `<button data-step="${i}" aria-pressed="${mode === i}"><div><b>${a}</b><span>${b}</span></div></button>`)
+     .join('')}</div>
+   <h3>What you see</h3><div class="keys">${[...I.groups.keys()]
+     .map((i) => [i + 1, esc(I.groups[i])])
+     .concat(I.steps_ ? [[STEP, 'Steps inside other questions']] : [])
+     .map(([i, t]) => `<div><i class="dot" style="background:${COL[i]}"></i>${t}</div>`)
+     .join(
+       '',
+     )}<div><i class="dot gem" style="background:${COL[0]}"></i>Formula</div><div><i class="dot cube" style="background:${COL[0]}"></i>Data or rule</div></div>`;
+            return;
+          }
+          const n = N[sel],
+            k =
+              n.t === 'q'
+                ? `Question ${n.no}, ${n.un}`
+                : n.t === 'm'
+                  ? `Form, ${formUnit(n)}`
+                  : n.t === 'e'
+                    ? `${qn(n)}, ${n.un}`
+                    : n.t === 's'
+                      ? `Subject, ${esc(BLOCK(n.b))}`
+                      : KIND[n.t];
+          const h =
+            n.t === 'q'
+              ? title(n)
+              : n.t === 'e'
+                ? `${qn(n)} of the most likely exam`
+                : esc(n.t === 'z' && I.tpl.length > 1 ? `${n.n}, ${I.tpl[T - 1].name}` : n.n);
+          $('info').innerHTML =
+            `<button class="back" data-go="">← All steps</button><div class="kind">${dot(n)}${esc(k)}</div><h2>${h}</h2>${show[n.t](n)}${n.t === 'z' ? '' : ties(n)}`;
+        }
+        function choose(i, turnTo = true) {
+          clearInterval(timer);
+          if (i && !N[i]) i = null;
+          if (i) used();
+          sel = i;
+          if (!i && typeof mode === 'number') mode = 'path';
+          if (i && turnTo) face(N[i]);
+          aim();
+          panel();
+          $('panel').scrollTop = 0;
+          dirty = true;
+        }
+        function stage(i) {
+          sel = null;
+          mode = mode === i ? 'path' : i;
+          aim();
+          panel();
+          dirty = true;
+        }
+        $('panel').addEventListener('click', (e) => {
+          const b = e.target.closest('button');
+          if (!b) return;
+          clearInterval(timer);
+          if (b.id === 'play') {
+            let i = 0;
+            mode = -1;
+            stage(0);
+            timer = setInterval(() => {
+              i++;
+              if (i > 6) {
+                clearInterval(timer);
+                mode = 'path';
+                aim();
+                panel();
+                dirty = true;
+              } else stage(i);
+            }, 1700);
+          } else if (b.id === 'all') {
+            mode = mode === 'all' ? 'path' : 'all';
+            aim();
+            panel();
+            dirty = true;
+          } else if (b.dataset.step) stage(+b.dataset.step);
+          else if ('go' in b.dataset) choose(b.dataset.go || null);
+        });
+        $('find').addEventListener('input', (e) => {
+          const v = e.target.value.trim().toLowerCase();
+          if (!v) return;
+          const n = nodes.find((n) => name(n).toLowerCase() === v);
+          if (n) {
+            choose(n.i);
+            e.target.value = '';
+          }
+        });
+        $('find').addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter') return;
+          const v = e.target.value.trim().toLowerCase(),
+            n = v && (nodes.find((n) => n.t === 's' && name(n).toLowerCase().includes(v)) || nodes.find((n) => name(n).toLowerCase().includes(v)));
+          if (n) {
+            choose(n.i);
+            e.target.value = '';
+          }
+        });
+        const swap = (t) => {
+          const s = sel;
+          clearInterval(timer);
+          load(t);
+          sel = s && N[s] && N[s].t !== 'e' && N[s].t !== 'p' ? s : s ? 'final' : null;
+          fit();
+          aim();
+          panel();
+          dirty = true;
+        };
+        $('in').onclick = () => {
+          used();
+          zoom(1.35);
+        };
+        $('out').onclick = () => {
+          used();
+          zoom(1 / 1.35);
+        };
+        $('spin').onclick = () => setSpin(!spin);
+        $('reset').onclick = () => {
+          touched = false;
+          roll = 0;
+          goal = { q: home, z: 1, x: 0, y: 0 };
+          choose(null);
+          setSpin(!calm);
+        };
+        const ro = new ResizeObserver(() => {
+          fit();
+          dirty = true;
+        });
+        if (I.tpl.length > 1) {
+          $('seg').innerHTML =
+            '<span>Template</span>' + I.tpl.map((t, k) => `<button id="t${k + 1}" aria-label="${esc(t.name)}">${k + 1}</button>`).join('');
+          $('seg').addEventListener('click', (e) => {
+            const b = e.target.closest('button');
+            if (b) swap(+b.id.slice(1));
+          });
+        } else $('seg').remove();
+        load(1);
+        aim();
+        panel();
+        setSpin(!calm);
+        ro.observe($('stage'));
+        if (document.fonts) {
+          /* measure the names again when their fonts have come */
+          const again = () => {
+            for (const k in wide) delete wide[k];
+            fresh = dirty = true;
+          };
+          Promise.all(
+            [`500 15px ${SANS}`, `700 15px ${SANS}`, `500 15px ${SERIF}`, `italic 500 16px ${SERIF}`].map((f) => document.fonts.load(f)),
+          ).then(again, again);
+        }
+        requestAnimationFrame(tick);
+      }
+    </script>
+  </body>
+</html>
