@@ -97,7 +97,7 @@ In a hurry? Read pages 1, 7, 9 and 12.
 |---|---|
 | [mathematical-foundation-and-steps/](mathematical-foundation-and-steps/) | the 17 pages above and the formula sheet |
 | [data/](data/) | all numbers as CSV tables: subjects, questions, forms, exams, tests |
-| [exams/](exams/) | **the best two exams**, 3 and 5, with their answers. Start with them if you have little time |
+| [exams/](exams/) | **the best two exams** with their answers: the most likely one (exam 3), and the most likely one with the fixed template (exam 5). Start with them if you have little time |
 | [results/](results/) | the finished files: 5 Excel files, the practice exams and their answers as PDF |
 | [tests/](tests/) | the experiments behind every number inside the formulas, and the whole [test with 20 Haikus](tests/haiku-test/) |
 | [index.html](index.html) | the 3D graph |
