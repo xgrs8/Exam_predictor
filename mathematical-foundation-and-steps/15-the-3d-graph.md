@@ -4,7 +4,9 @@
 
 The whole calculation is one picture: [index.html](../index.html). You can turn it, zoom, and click on everything.
 
-Download [index.html](../index.html) and open it in a browser.
+[![The 3D graph turns, and the path to the most likely exam lights up](../preview.webp)](../index.html)
+
+To turn it yourself, download [index.html](../index.html) and open it in a browser.
 
 ## How to read it
 

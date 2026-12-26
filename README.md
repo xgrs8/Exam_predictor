@@ -2,7 +2,27 @@
 
 **It reads the lectures and the old exams of a course, calculates the chance of every question, and writes the most likely final exam.**
 
-The whole calculation is also a **3D graph**: every ball is a number, every line means "goes into", and everything ends at the most likely exam. Download [index.html](index.html) and open it in a browser to turn it and click on it. [Page 15](mathematical-foundation-and-steps/15-the-3d-graph.md) explains how to read it.
+## The 3D graph
+
+[![The 3D graph of the whole calculation. It turns, and the path to the most likely exam lights up](preview.webp)](index.html)
+
+This is the whole calculation in one picture. Every ball is a number, and every line means "**goes into**". Read it from left to right:
+
+| Part | What it shows |
+|---|---|
+| **Data** | the lectures and the old exams that we counted |
+| **Chance** | the formulas that make a chance from the counts |
+| **Subjects** | 16 balls. A bigger ball has a bigger chance to come |
+| **Questions** | 119 small balls, one for each question |
+| **Forms** | 62 types of questions, with the chance of new numbers |
+| **Places** | the rules of the exam: how many questions every main group gets |
+| **Final exam** | the questions that won. This is the most likely exam |
+
+Gold is first order equations, blue is Laplace, red is second order equations, and grey is data, formulas and rules.
+
+**An example:** Q2 is *Inverse Laplace*. Its subject ball is the biggest one, because it has the highest chance: 88%. So it wins a place in the exam.
+
+To turn the graph and click on every number, download [index.html](index.html) and open it in a browser. [Page 15](mathematical-foundation-and-steps/15-the-3d-graph.md) explains more.
 
 ## Does it work?
 
