@@ -12,47 +12,47 @@ Exam 1, question 4. It is the exact lecture question number 90, a homework quest
 
 **Solve y″ − 5y′ + 6y = e³ᵗ with y(0) = 0, y′(0) = −2, using the Laplace transform.**
 
-1. Laplace of both sides:
+**1.** Laplace of both sides:
 
-   ```math
-   s^2Y - s\,y(0) - y'(0) - 5\,[\,sY - y(0)\,] + 6Y = \frac{1}{s-3}
-   ```
+```math
+s^2Y - s\,y(0) - y'(0) - 5\,[\,sY - y(0)\,] + 6Y = \frac{1}{s-3}
+```
 
-2. Put $`y(0) = 0`$ and $`y'(0) = -2`$:
+**2.** Put $`y(0) = 0`$ and $`y'(0) = -2`$:
 
-   ```math
-   s^{2} Y + 2 - 5 s Y + 6 Y = \frac{1}{s - 3}
-   ```
+```math
+s^{2} Y + 2 - 5 s Y + 6 Y = \frac{1}{s - 3}
+```
 
-3. Collect $`Y`$:
+**3.** Collect $`Y`$:
 
-   ```math
-   (s^{2} - 5 s + 6) Y = \frac{1}{s - 3} - 2 = \frac{7 - 2 s}{s - 3}
-   ```
+```math
+(s^{2} - 5 s + 6) Y = \frac{1}{s - 3} - 2 = \frac{7 - 2 s}{s - 3}
+```
 
-4. Partial fractions:
+**4.** Partial fractions:
 
-   ```math
-   Y = \frac{7 - 2 s}{(s - 2)(s - 3)^{2}} = \frac{A}{s - 2} + \frac{B}{s - 3} + \frac{C}{(s - 3)^{2}}
-   ```
+```math
+Y = \frac{7 - 2 s}{(s - 2)(s - 3)^{2}} = \frac{A}{s - 2} + \frac{B}{s - 3} + \frac{C}{(s - 3)^{2}}
+```
 
-5. Multiply by the bottom:
+**5.** Multiply by the bottom:
 
-   ```math
-   7 - 2 s = A(s - 3)^{2} + B(s - 2)(s - 3) + C(s - 2)
-   ```
+```math
+7 - 2 s = A(s - 3)^{2} + B(s - 2)(s - 3) + C(s - 2)
+```
 
-6. Find the constants:
+**6.** Find the constants:
 
-   ```math
-   \begin{aligned}s = 2:&\quad 3 = A\\ s = 3:&\quad 1 = C\\ s^{2}:&\quad 0 = A + B\;\Rightarrow\; B = -3\end{aligned}
-   ```
+```math
+\begin{aligned}s = 2:&\quad 3 = A\\ s = 3:&\quad 1 = C\\ s^{2}:&\quad 0 = A + B\;\Rightarrow\; B = -3\end{aligned}
+```
 
-7. Inverse Laplace:
+**7.** Inverse Laplace:
 
-   ```math
-   \boxed{y = 3 e^{2 t} - 3 e^{3 t} + t e^{3 t}}
-   ```
+```math
+\boxed{y = 3 e^{2 t} - 3 e^{3 t} + t e^{3 t}}
+```
 
 ## How every line is checked
 
