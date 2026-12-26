@@ -2,9 +2,7 @@
 
 **It reads the lectures and the old exams of a course, calculates the chance of every question, and writes the most likely final exam.**
 
-[![The 3D graph of the whole calculation. It turns, and the path to the most likely exam lights up](preview.webp)](index.html)
-
-This is the whole calculation as a 3D graph: every ball is a number, every line means "goes into", and everything ends at the most likely exam. Download [index.html](index.html) and open it in a browser to turn it and click on it. With GitHub Pages switched on, it also lives at <https://xgrs8.github.io/Exam_predictor/>.
+The whole calculation is also a **3D graph**: every ball is a number, every line means "goes into", and everything ends at the most likely exam. Download [index.html](index.html) and open it in a browser to turn it and click on it. [Page 15](mathematical-foundation-and-steps/15-the-3d-graph.md) explains how to read it.
 
 ## Does it work?
 
@@ -65,7 +63,7 @@ Start here if you want to understand everything. You need only school maths. The
 | 12 | [How good is it?](mathematical-foundation-and-steps/12-how-good-is-it.md) | every old exam hidden once |
 | 13 | [The test with 20 Haikus](mathematical-foundation-and-steps/13-the-haiku-test.md) | 20 small AI agents and 42 secret exams |
 | 14 | [What we found](mathematical-foundation-and-steps/14-what-we-found.md) | what works, what does not, and the limits |
-| 15 | [The 3D graph](mathematical-foundation-and-steps/15-the-3d-graph.md) | how to read it and how to publish it |
+| 15 | [The 3D graph](mathematical-foundation-and-steps/15-the-3d-graph.md) | how to read it |
 | 16 | [Use it for your own course](mathematical-foundation-and-steps/16-your-own-course.md) | the same steps with your own numbers |
 
 In a hurry? Read pages 1, 7, 9 and 12.

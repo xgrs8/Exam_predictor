@@ -4,12 +4,7 @@
 
 The whole calculation is one picture: [index.html](../index.html). You can turn it, zoom, and click on everything.
 
-[![The 3D graph turns, and the path to the most likely exam lights up](../preview.webp)](../index.html)
-
-## How to open it
-
-- **On your computer:** download [index.html](../index.html) and open it with a browser. It is one file, without any installation. It also works without internet, then only the letters look different.
-- **As a web page:** switch on GitHub Pages for this repository (*Settings*, then *Pages*, then *Deploy from a branch*, `main` and `/ (root)`). Then it opens at <https://xgrs8.github.io/Exam_predictor/>. GitHub itself shows only the code of an HTML file.
+Download [index.html](../index.html) and open it in a browser.
 
 ## How to read it
 
@@ -34,12 +29,6 @@ The colors are the main groups: gold for first order equations, blue for Laplace
 - **"Light up the path step by step"** shows how the exam grows, from the data to the last question.
 - **Template 1 or 2** changes the exam at the end.
 - **Search** for a subject, a form or a question.
-
-## How it is made
-
-The graph has 223 points and 481 lines. It is drawn on a normal canvas of the browser, without any library. The formulas are MathML, which every new browser can show. Before it was finished, a computer opened every point and calculated **every shown formula again** (952 of them), on a big screen and on a phone.
-
-The whole code and all its data are inside [index.html](../index.html).
 
 > **In short:** the graph is the whole repository in one picture. Click on Q1 and go backwards, and you see every number that brought it there.
 
