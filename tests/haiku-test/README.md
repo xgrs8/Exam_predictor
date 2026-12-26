@@ -59,34 +59,34 @@ Every question can be used only once. If an agent wrote the same form two times,
 
 *T1* and *T2* are its most likely exams against our most likely secret exams. The last three columns are about all its 36 questions.
 
-| Haiku | Team | T1 right (of 6) | T1 exactly | T2 right (of 12) | T2 exactly | Real mids right (of 31) | Copied from the lectures (of 36) | Different forms |
-|---|---|---:|---:|---:|---:|---:|---:|---:|
-| [Haiku 1](answers/haiku-01.json) | lectures only | 3 | 0 | 5 | 0 | 14 | 1 | 18 |
-| [Haiku 2](answers/haiku-02.json) | lectures only | 2 | 0 | 5 | 1 | 11 | 2 | 20 |
-| [Haiku 3](answers/haiku-03.json) | lectures only | 1 | 0 | 2 | 0 | 10 | 1 | 19 |
-| [Haiku 4](answers/haiku-04.json) | lectures only | 3 | 0 | 4 | 0 | 11 | 0 | 18 |
-| [Haiku 5](answers/haiku-05.json) | lectures only | 3 | 0 | 3 | 0 | 15 | 0 | 20 |
-| [Haiku 6](answers/haiku-06.json) | lectures only | 2 | 0 | 4 | 1 | 14 | 13 | 22 |
-| [Haiku 7](answers/haiku-07.json) | lectures only | 2 | 0 | 2 | 0 | 12 | 0 | 24 |
-| [Haiku 8](answers/haiku-08.json) | lectures only | 2 | 0 | 3 | 0 | 13 | 0 | 20 |
-| [Haiku 9](answers/haiku-09.json) | lectures only | 2 | 0 | 3 | 0 | 12 | 0 | 17 |
-| [Haiku 10](answers/haiku-10.json) | lectures only | 2 | 0 | 4 | 0 | 12 | 1 | 19 |
-| [Haiku 11](answers/haiku-11.json) | with our method | 5 | 2 | 8 | 4 | 20 | 18 | 26 |
-| [Haiku 12](answers/haiku-12.json) | with our method | 5 | 2 | 7 | 2 | 19 | 18 | 26 |
-| [Haiku 13](answers/haiku-13.json) | with our method | 3 | 1 | 7 | 3 | 20 | 14 | 26 |
-| [Haiku 14](answers/haiku-14.json) | with our method | 3 | 0 | 6 | 0 | 20 | 3 | 26 |
-| [Haiku 15](answers/haiku-15.json) | with our method | 4 | 2 | 6 | 1 | 22 | 17 | 25 |
-| [Haiku 16](answers/haiku-16.json) | with our method | 5 | 2 | 7 | 3 | 19 | 8 | 22 |
-| [Haiku 17](answers/haiku-17.json) | with our method | 3 | 1 | 8 | 3 | 23 | 10 | 27 |
-| [Haiku 18](answers/haiku-18.json) | with our method | 3 | 1 | 8 | 4 | 20 | 17 | 23 |
-| [Haiku 19](answers/haiku-19.json) | with our method | 5 | 2 | 8 | 4 | 23 | 20 | 24 |
-| [Haiku 20](answers/haiku-20.json) | with our method | 4 | 2 | 7 | 3 | 19 | 19 | 24 |
+| Haiku | In Excel | Team | T1 right (of 6) | T1 exactly | T2 right (of 12) | T2 exactly | Real mids right (of 31) | Copied from the lectures (of 36) | Different forms |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [Haiku 1](answers/haiku-01.json) | A5 | lectures only | 3 | 0 | 5 | 0 | 14 | 1 | 18 |
+| [Haiku 2](answers/haiku-02.json) | A6 | lectures only | 2 | 0 | 5 | 1 | 11 | 2 | 20 |
+| [Haiku 3](answers/haiku-03.json) | A9 | lectures only | 1 | 0 | 2 | 0 | 10 | 1 | 19 |
+| [Haiku 4](answers/haiku-04.json) | A2 | lectures only | 3 | 0 | 4 | 0 | 11 | 0 | 18 |
+| [Haiku 5](answers/haiku-05.json) | A1 | lectures only | 3 | 0 | 3 | 0 | 15 | 0 | 20 |
+| [Haiku 6](answers/haiku-06.json) | A10 | lectures only | 2 | 0 | 4 | 1 | 14 | 13 | 22 |
+| [Haiku 7](answers/haiku-07.json) | A3 | lectures only | 2 | 0 | 2 | 0 | 12 | 0 | 24 |
+| [Haiku 8](answers/haiku-08.json) | A8 | lectures only | 2 | 0 | 3 | 0 | 13 | 0 | 20 |
+| [Haiku 9](answers/haiku-09.json) | A4 | lectures only | 2 | 0 | 3 | 0 | 12 | 0 | 17 |
+| [Haiku 10](answers/haiku-10.json) | A7 | lectures only | 2 | 0 | 4 | 0 | 12 | 1 | 19 |
+| [Haiku 11](answers/haiku-11.json) | B5 | with our method | 5 | 2 | 8 | 4 | 20 | 18 | 26 |
+| [Haiku 12](answers/haiku-12.json) | B2 | with our method | 5 | 2 | 7 | 2 | 19 | 18 | 26 |
+| [Haiku 13](answers/haiku-13.json) | B9 | with our method | 3 | 1 | 7 | 3 | 20 | 14 | 26 |
+| [Haiku 14](answers/haiku-14.json) | B6 | with our method | 3 | 0 | 6 | 0 | 20 | 3 | 26 |
+| [Haiku 15](answers/haiku-15.json) | B4 | with our method | 4 | 2 | 6 | 1 | 22 | 17 | 25 |
+| [Haiku 16](answers/haiku-16.json) | B10 | with our method | 5 | 2 | 7 | 3 | 19 | 8 | 22 |
+| [Haiku 17](answers/haiku-17.json) | B8 | with our method | 3 | 1 | 8 | 3 | 23 | 10 | 27 |
+| [Haiku 18](answers/haiku-18.json) | B7 | with our method | 3 | 1 | 8 | 4 | 20 | 17 | 23 |
+| [Haiku 19](answers/haiku-19.json) | B3 | with our method | 5 | 2 | 8 | 4 | 23 | 20 | 24 |
+| [Haiku 20](answers/haiku-20.json) | B1 | with our method | 4 | 2 | 7 | 3 | 19 | 19 | 24 |
 
 - **The method makes them copy more.** The Haikus with our method took 14.4 of 36 questions word for word from the lectures. The others took 1.8.
 - **Two did not do like their team.** Haiku 6 copied 13 questions without our method, and Haiku 14 copied only 3 with it.
 - **The real mids are not fair for Haikus 11 to 20**, because the chances in their file were made from these mids. Their number is here only to be complete.
 
-All other results are in the two tables of [page 13](../../mathematical-foundation-and-steps/13-the-haiku-test.md), and in [7-haiku-test.xlsx](../../results/7-haiku-test.xlsx). There, A1 to A10 are Haikus 1 to 10, and B1 to B10 are Haikus 11 to 20.
+All other results are in the two tables of [page 13](../../mathematical-foundation-and-steps/13-the-haiku-test.md), and in [7-haiku-test.xlsx](../../results/7-haiku-test.xlsx). The Haikus have other names there: see the column *In Excel*.
 
 ## What to keep in mind
 
