@@ -1,6 +1,6 @@
 # 16. Use it for your own course
 
-<sub>[Back: The 3D graph](15-the-3d-graph.md) | Page 16 of 16 | [Next: all formulas on one page](formulas-on-one-page.md)</sub>
+<sub>[Back: The 3D graph](15-the-3d-graph.md) | Page 16 of 17 | [Next: The fixed template](17-the-fixed-template.md)</sub>
 
 You need the lectures of a course and some old exams (finals, mids, quizzes). Photos are fine. The work is the same as on the pages before, only with your own numbers.
 
@@ -52,6 +52,6 @@ It prints the chance P of every subject. `result.exact` holds the Exact chance o
 
 ---
 
-[Back: The 3D graph](15-the-3d-graph.md) | Page 16 of 16 | [Next: all formulas on one page](formulas-on-one-page.md)
+[Back: The 3D graph](15-the-3d-graph.md) | Page 16 of 17 | [Next: The fixed template](17-the-fixed-template.md)
 
 <sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

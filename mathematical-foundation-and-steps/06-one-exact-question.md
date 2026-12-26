@@ -1,6 +1,6 @@
 # 6. One exact question
 
-<sub>[Back: The copy rate](05-the-copy-rate.md) | Page 6 of 16 | [Next: Forms and new numbers](07-forms-and-new-numbers.md)</sub>
+<sub>[Back: The copy rate](05-the-copy-rate.md) | Page 6 of 17 | [Next: Forms and new numbers](07-forms-and-new-numbers.md)</sub>
 
 Now we can answer the first big question: how likely is it that **this one question** comes, word for word?
 
@@ -85,6 +85,6 @@ It is alone, so s = 1. Exact = 15.8% × 33.3% × 1 = **5.3%**
 
 ---
 
-[Back: The copy rate](05-the-copy-rate.md) | Page 6 of 16 | [Next: Forms and new numbers](07-forms-and-new-numbers.md)
+[Back: The copy rate](05-the-copy-rate.md) | Page 6 of 17 | [Next: Forms and new numbers](07-forms-and-new-numbers.md)
 
 <sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

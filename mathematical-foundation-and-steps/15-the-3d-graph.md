@@ -1,6 +1,6 @@
 # 15. The 3D graph
 
-<sub>[Back: What we found](14-what-we-found.md) | Page 15 of 16 | [Next: Use it for your own course](16-your-own-course.md)</sub>
+<sub>[Back: What we found](14-what-we-found.md) | Page 15 of 17 | [Next: Use it for your own course](16-your-own-course.md)</sub>
 
 The whole calculation is one picture: [index.html](../index.html). You can turn it, zoom, and click on everything.
 
@@ -36,6 +36,6 @@ The colors are the main groups: gold for first order equations, blue for Laplace
 
 ---
 
-[Back: What we found](14-what-we-found.md) | Page 15 of 16 | [Next: Use it for your own course](16-your-own-course.md)
+[Back: What we found](14-what-we-found.md) | Page 15 of 17 | [Next: Use it for your own course](16-your-own-course.md)
 
 <sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

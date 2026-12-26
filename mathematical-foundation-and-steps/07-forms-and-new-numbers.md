@@ -1,6 +1,6 @@
 # 7. Forms and new numbers
 
-<sub>[Back: One exact question](06-one-exact-question.md) | Page 7 of 16 | [Next: Two templates](08-two-templates.md)</sub>
+<sub>[Back: One exact question](06-one-exact-question.md) | Page 7 of 17 | [Next: Two templates](08-two-templates.md)</sub>
 
 Most exam questions are not copies. They look like a lecture question, but the numbers are new. So we don't only want the chance of a question. We want the chance of its **form**.
 
@@ -116,6 +116,6 @@ Its lecture question, number 84, has Exact 16.0%, so Overall = **20.1%**. That i
 
 ---
 
-[Back: One exact question](06-one-exact-question.md) | Page 7 of 16 | [Next: Two templates](08-two-templates.md)
+[Back: One exact question](06-one-exact-question.md) | Page 7 of 17 | [Next: Two templates](08-two-templates.md)
 
 <sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

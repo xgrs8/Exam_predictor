@@ -1,6 +1,6 @@
 # 3. Probability from zero
 
-<sub>[Back: Counting the questions](02-counting-the-questions.md) | Page 3 of 16 | [Next: The chance of a subject](04-the-chance-of-a-subject.md)</sub>
+<sub>[Back: Counting the questions](02-counting-the-questions.md) | Page 3 of 17 | [Next: The chance of a subject](04-the-chance-of-a-subject.md)</sub>
 
 Five small rules are enough for the whole project. If you know them already, go to the next page.
 
@@ -78,6 +78,6 @@ A subject has a chance of 10% at each place of an exam with 6 places. What is th
 
 ---
 
-[Back: Counting the questions](02-counting-the-questions.md) | Page 3 of 16 | [Next: The chance of a subject](04-the-chance-of-a-subject.md)
+[Back: Counting the questions](02-counting-the-questions.md) | Page 3 of 17 | [Next: The chance of a subject](04-the-chance-of-a-subject.md)
 
 <sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

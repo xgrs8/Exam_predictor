@@ -1,6 +1,6 @@
 # 8. Two templates
 
-<sub>[Back: Forms and new numbers](07-forms-and-new-numbers.md) | Page 8 of 16 | [Next: Building the most likely exam](09-building-the-exam.md)</sub>
+<sub>[Back: Forms and new numbers](07-forms-and-new-numbers.md) | Page 8 of 17 | [Next: Building the most likely exam](09-building-the-exam.md)</sub>
 
 The final has 50 marks, and it can have two shapes. Nobody knows which one comes, so we calculate everything for both.
 
@@ -65,6 +65,6 @@ A question with 10 marks must be longer than a question with 5 marks. So every q
 
 ---
 
-[Back: Forms and new numbers](07-forms-and-new-numbers.md) | Page 8 of 16 | [Next: Building the most likely exam](09-building-the-exam.md)
+[Back: Forms and new numbers](07-forms-and-new-numbers.md) | Page 8 of 17 | [Next: Building the most likely exam](09-building-the-exam.md)
 
 <sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

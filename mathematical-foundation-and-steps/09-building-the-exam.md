@@ -1,6 +1,6 @@
 # 9. Building the most likely exam
 
-<sub>[Back: Two templates](08-two-templates.md) | Page 9 of 16 | [Next: New questions with clean answers](10-new-questions.md)</sub>
+<sub>[Back: Two templates](08-two-templates.md) | Page 9 of 17 | [Next: New questions with clean answers](10-new-questions.md)</sub>
 
 Every subject, question and form has its chance. Now we choose the questions, place by place.
 
@@ -139,12 +139,12 @@ The chance next to an exact question is its Exact chance. Next to a question wit
 | Q6&nbsp;A | y″ + 4y′ + 3y = 0, y(0) = −3, y′(0) = 7 | Solving D.E.s by Laplace | new numbers, like no. 88 | 18.7% |
 | Q6&nbsp;B | y″ + 6y′ + 9y = 2e^(2x) | Undetermined coefficients | exact, no. 104 | 6.1% |
 
-You can print them: [results/5-practice-exams.pdf](../results/5-practice-exams.pdf).
+You can print them: [results/5-practice-exams.pdf](../results/5-practice-exams.pdf). Three more exams, where every place has its own subject, are on [page 17](17-the-fixed-template.md).
 
 > **In short:** the lectures give the places, the chances choose the subjects, the copy rate says "exact or new numbers", and the best question of the subject wins.
 
 ---
 
-[Back: Two templates](08-two-templates.md) | Page 9 of 16 | [Next: New questions with clean answers](10-new-questions.md)
+[Back: Two templates](08-two-templates.md) | Page 9 of 17 | [Next: New questions with clean answers](10-new-questions.md)
 
 <sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

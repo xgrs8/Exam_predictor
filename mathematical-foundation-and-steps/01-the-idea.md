@@ -1,6 +1,6 @@
 # 1. The idea, and what we have
 
-<sub>[Back: start](../README.md) | Page 1 of 16 | [Next: Counting the questions](02-counting-the-questions.md)</sub>
+<sub>[Back: start](../README.md) | Page 1 of 17 | [Next: Counting the questions](02-counting-the-questions.md)</sub>
 
 A teacher has about 100 questions in his lectures. He puts 6 of them into the final, or 12 small ones. Nobody can know which ones.
 
@@ -60,6 +60,6 @@ The other 15 pages are titles, contents, a general introduction, references and 
 
 ---
 
-[Back: start](../README.md) | Page 1 of 16 | [Next: Counting the questions](02-counting-the-questions.md)
+[Back: start](../README.md) | Page 1 of 17 | [Next: Counting the questions](02-counting-the-questions.md)
 
 <sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

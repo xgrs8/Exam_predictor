@@ -9,6 +9,7 @@ Everything here is made by the program, nothing is typed by hand. The files are 
 | [forms.csv](forms.csv) | one of the 62 forms | see which types of questions are likely, and how to make new ones |
 | [old-exams.csv](old-exams.csv) | one of the 12 old exams | see which questions and subjects it asked |
 | [practice-exams.csv](practice-exams.csv) | one of the 36 questions of our 4 exams | the exams with their answers and chances |
+| [fixed-template-exams.csv](fixed-template-exams.csv) | one question of exams 5, 6 and 7 | the 3 exams of [page 17](../mathematical-foundation-and-steps/17-the-fixed-template.md) |
 | [hidden-mids.csv](hidden-mids.csv) | one hidden mid | the test of [page 12](../mathematical-foundation-and-steps/12-how-good-is-it.md) |
 | [haiku-results.csv](haiku-results.csv) | one line of the result | the test of [page 13](../mathematical-foundation-and-steps/13-the-haiku-test.md) |
 | [secret-exams.csv](secret-exams.csv) | one question of the 42 secret exams | what the agents had to guess |
@@ -46,6 +47,8 @@ Everything here is made by the program, nothing is typed by hand. The files are 
 **forms.csv:** `F` is the share of the form in its subject, `exact_all_questions` is the sum of Exact over its questions, `changed` is P × (1 − C) × K × F, and `overall_template_1` is the sum of both.
 
 **practice-exams.csv** and **secret-exams.csv:** `bank_no` is the question itself if it is *exact*, or the question that it imitates if it has *new numbers*.
+
+**fixed-template-exams.csv:** `new_type` says if exams 1 to 4 don't have this type, and `chosen` if it is the most likely question or a random one. Two short questions in one place have a line each, (i) and (ii).
 
 **haiku-questions.csv:** `form_no` is the form that the marker gave to the question. *no known form* means that the shape is not in the bank. A question with two parts has two forms.
 

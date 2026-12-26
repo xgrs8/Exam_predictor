@@ -1,6 +1,6 @@
 # 4. The chance of a subject
 
-<sub>[Back: Probability from zero](03-probability-from-zero.md) | Page 4 of 16 | [Next: The copy rate](05-the-copy-rate.md)</sub>
+<sub>[Back: Probability from zero](03-probability-from-zero.md) | Page 4 of 17 | [Next: The copy rate](05-the-copy-rate.md)</sub>
 
 We want **P**, the chance that a subject comes in the final. It has two sources: what the **lectures** teach, and what the **old exams** asked. We go through it with one example, *Inverse Laplace*.
 
@@ -108,6 +108,6 @@ P = (4 + 2 × 0.164)/(7 + 2) = 4.328/9 = **48.1%**
 
 ---
 
-[Back: Probability from zero](03-probability-from-zero.md) | Page 4 of 16 | [Next: The copy rate](05-the-copy-rate.md)
+[Back: Probability from zero](03-probability-from-zero.md) | Page 4 of 17 | [Next: The copy rate](05-the-copy-rate.md)
 
 <sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

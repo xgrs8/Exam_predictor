@@ -1,6 +1,6 @@
 # 2. Counting the questions
 
-<sub>[Back: The idea, and what we have](01-the-idea.md) | Page 2 of 16 | [Next: Probability from zero](03-probability-from-zero.md)</sub>
+<sub>[Back: The idea, and what we have](01-the-idea.md) | Page 2 of 17 | [Next: Probability from zero](03-probability-from-zero.md)</sub>
 
 This step looks boring, and it is the most important one. Every number on the later pages comes from this count. One missed example changes the chances.
 
@@ -99,6 +99,6 @@ Homework questions came **2.3 times as often**. That is why a homework question 
 
 ---
 
-[Back: The idea, and what we have](01-the-idea.md) | Page 2 of 16 | [Next: Probability from zero](03-probability-from-zero.md)
+[Back: The idea, and what we have](01-the-idea.md) | Page 2 of 17 | [Next: Probability from zero](03-probability-from-zero.md)
 
 <sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

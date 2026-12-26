@@ -1,6 +1,6 @@
 # 12. How good is it?
 
-<sub>[Back: The answers, the lecture way](11-the-answers.md) | Page 12 of 16 | [Next: The test with 20 Haikus](13-the-haiku-test.md)</sub>
+<sub>[Back: The answers, the lecture way](11-the-answers.md) | Page 12 of 17 | [Next: The test with 20 Haikus](13-the-haiku-test.md)</sub>
 
 A formula can look clever and still be worth nothing. So we test it like this: **hide one old mid, predict it from everything else, and then look at it.** The formula never sees the exam that it is tested on. We do this 7 times, once for each mid.
 
@@ -78,6 +78,6 @@ After 15 forms in our order you know **half** of the real questions. If you star
 
 ---
 
-[Back: The answers, the lecture way](11-the-answers.md) | Page 12 of 16 | [Next: The test with 20 Haikus](13-the-haiku-test.md)
+[Back: The answers, the lecture way](11-the-answers.md) | Page 12 of 17 | [Next: The test with 20 Haikus](13-the-haiku-test.md)
 
 <sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

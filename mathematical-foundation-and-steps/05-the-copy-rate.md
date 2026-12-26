@@ -1,6 +1,6 @@
 # 5. The copy rate
 
-<sub>[Back: The chance of a subject](04-the-chance-of-a-subject.md) | Page 5 of 16 | [Next: One exact question](06-one-exact-question.md)</sub>
+<sub>[Back: The chance of a subject](04-the-chance-of-a-subject.md) | Page 5 of 17 | [Next: One exact question](06-one-exact-question.md)</sub>
 
 We know how likely a subject is. The next question: when the subject comes, does the teacher take a question **exactly from the lectures**, or does he change the numbers?
 
@@ -91,6 +91,6 @@ C = (1 + 1)/(5 + 2) = 2/7 = **28.6%**. That is under 50%, so we take a separable
 
 ---
 
-[Back: The chance of a subject](04-the-chance-of-a-subject.md) | Page 5 of 16 | [Next: One exact question](06-one-exact-question.md)
+[Back: The chance of a subject](04-the-chance-of-a-subject.md) | Page 5 of 17 | [Next: One exact question](06-one-exact-question.md)
 
 <sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

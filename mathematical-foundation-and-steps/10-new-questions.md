@@ -1,6 +1,6 @@
 # 10. New questions with clean answers
 
-<sub>[Back: Building the most likely exam](09-building-the-exam.md) | Page 10 of 16 | [Next: The answers, the lecture way](11-the-answers.md)</sub>
+<sub>[Back: Building the most likely exam](09-building-the-exam.md) | Page 10 of 17 | [Next: The answers, the lecture way](11-the-answers.md)</sub>
 
 19 of our 36 exam questions have new numbers. You can't just change a number, because then most answers become ugly. Try it: L⁻¹{(s + 1)/(s² − 7s + 6)} has a nice answer, but with 5 in place of 6 at the end the roots are full of √29.
 
@@ -72,6 +72,6 @@ y = Ae^(−x) + Be^(−3x), with A + B = 2 and −A − 3B = −4. So B = 1 and 
 
 ---
 
-[Back: Building the most likely exam](09-building-the-exam.md) | Page 10 of 16 | [Next: The answers, the lecture way](11-the-answers.md)
+[Back: Building the most likely exam](09-building-the-exam.md) | Page 10 of 17 | [Next: The answers, the lecture way](11-the-answers.md)
 
 <sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

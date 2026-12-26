@@ -1,6 +1,6 @@
 # 13. The test with 20 Haikus
 
-<sub>[Back: How good is it?](12-how-good-is-it.md) | Page 13 of 16 | [Next: What we found](14-what-we-found.md)</sub>
+<sub>[Back: How good is it?](12-how-good-is-it.md) | Page 13 of 17 | [Next: What we found](14-what-we-found.md)</sub>
 
 The test on the last page is our own test with our own formula. We wanted a second one with **somebody else** as the guesser. So 20 AI agents (Claude Haiku 5.5, a small and quick model) tried to predict exams that only the computer knew.
 
@@ -83,6 +83,6 @@ All 720 questions, every secret exam and every score are in [results/7-haiku-tes
 
 ---
 
-[Back: How good is it?](12-how-good-is-it.md) | Page 13 of 16 | [Next: What we found](14-what-we-found.md)
+[Back: How good is it?](12-how-good-is-it.md) | Page 13 of 17 | [Next: What we found](14-what-we-found.md)
 
 <sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

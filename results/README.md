@@ -11,6 +11,8 @@ These are the files that a student gets. Read them in this order.
 | [5-practice-exams.pdf](5-practice-exams.pdf) | 4 exams: most likely and random, for both templates. Ready to print |
 | [6-practice-exam-answers.pdf](6-practice-exam-answers.pdf) | all 36 questions solved the way the lectures do it |
 | [7-haiku-test.xlsx](7-haiku-test.xlsx) | the test with 20 agents: results, every agent, every secret exam, all 720 questions |
+| [8-fixed-template-exams.pdf](8-fixed-template-exams.pdf) | 3 more exams (5, 6 and 7), where every place has its own subject ([page 17](../mathematical-foundation-and-steps/17-the-fixed-template.md)) |
+| [9-fixed-template-answers.pdf](9-fixed-template-answers.pdf) | their answers |
 
 The Excel files calculate with real formulas, not with fixed numbers. So you can change a number and see what happens.
 
@@ -20,6 +22,7 @@ How to learn with them:
 2. Learn the few questions with the highest *Exact* chance by heart, for example numbers 84, 85, 90 and 91.
 3. Solve practice exam 1 and 3 with a clock. Then compare with the answers.
 4. Do the same with the random exams 2 and 4.
+5. Then exams 5, 6 and 7. They have 17 types that the first 4 don't have.
 
 ---
 

@@ -36,6 +36,8 @@ The course is *Engineering Mathematics I*. We hid each of the 7 old midterm exam
 
 So about 6 of 10 real questions had a form that a student had already practised with our 4 exams. That is better than a blind guesser, but 7 exams are few, so we don't call it proven. [Page 12](mathematical-foundation-and-steps/12-how-good-is-it.md) shows the whole test.
 
+With 3 more exams on a [fixed template](mathematical-foundation-and-steps/17-the-fixed-template.md), where every place has its own subject, the 60% becomes **78%**. A blind guesser with as many questions gets 54%. The new exams don't guess better, they fill the holes of the first 4.
+
 ## The most likely exam
 
 This is what comes out at the end, for a final with 6 big questions:
@@ -85,6 +87,7 @@ Start here if you want to understand everything. You need only school maths. The
 | 14 | [What we found](mathematical-foundation-and-steps/14-what-we-found.md) | what works, what does not, and the limits |
 | 15 | [The 3D graph](mathematical-foundation-and-steps/15-the-3d-graph.md) | how to read it |
 | 16 | [Use it for your own course](mathematical-foundation-and-steps/16-your-own-course.md) | the same steps with your own numbers |
+| 17 | [The fixed template](mathematical-foundation-and-steps/17-the-fixed-template.md) | 3 more exams, every place has its own subject |
 
 In a hurry? Read pages 1, 7, 9 and 12.
 
@@ -92,7 +95,7 @@ In a hurry? Read pages 1, 7, 9 and 12.
 
 | Folder | What you find there |
 |---|---|
-| [mathematical-foundation-and-steps/](mathematical-foundation-and-steps/) | the 16 pages above and the formula sheet |
+| [mathematical-foundation-and-steps/](mathematical-foundation-and-steps/) | the 17 pages above and the formula sheet |
 | [data/](data/) | all numbers as CSV tables: subjects, questions, forms, exams, tests |
 | [results/](results/) | the finished files: 5 Excel files, the practice exams and their answers as PDF |
 | [tests/](tests/) | the experiments behind every number inside the formulas, and the whole [test with 20 Haikus](tests/haiku-test/) |
