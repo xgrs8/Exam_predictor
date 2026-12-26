@@ -15,6 +15,8 @@
 | [forms.py](forms.py) | the rules that give every written question its form |
 | [haiku_test.py](haiku_test.py) | marks everything again and prints all results |
 
+In the task files only the folder name is replaced, and the license line at the end is new.
+
 The agents also got one file that is not here: the text of the lectures, with the 95 lecture questions typed clearly, each with its answer. The lectures belong to the teachers. The questions themselves are in [questions.csv](../../data/questions.csv).
 
 ## Run it again
