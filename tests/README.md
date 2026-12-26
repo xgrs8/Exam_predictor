@@ -2,9 +2,10 @@
 
 [experiments.py](experiments.py) shows where the numbers inside the formulas come from. Every experiment hides one old exam, predicts from the rest, and looks at what really came.
 
+It needs nothing but Python, and it is finished in less than a second:
+
 ```bash
-python tests/experiments.py          # needs nothing but Python, less than a second
-python tests/experiments.py slow     # also experiment 6, half a minute, needs numpy and sympy
+python tests/experiments.py
 ```
 
 | Experiment | Question |
@@ -14,7 +15,13 @@ python tests/experiments.py slow     # also experiment 6, half a minute, needs n
 | 3 | Does a question that came once come again more often? |
 | 4 | One copy rate for each subject, or one for everything? |
 | 5 | If we say 60%, does it happen about 60 times out of 100? |
-| 6 | Does the result of [page 12](../learn/12-how-good-is-it.md) depend on the constants that we chose? |
+
+| File | What it is |
+|---|---|
+| [experiments.py](experiments.py) | the experiments |
+| [model.py](model.py) | all formulas of the project |
+| [course.py](course.py) | reads the data |
+| [math1.json](math1.json) | the data: all subjects, exams and questions |
 
 This is what it prints:
 
@@ -46,12 +53,6 @@ This is what it prints:
    chances from 50.0% to 70.0%: said 56.5% on average, came 9 of 15 = 60.0%
    chances from 70.0% to 100.0%: said 82.8% on average, came 7 of 9 = 77.8%
    all: said 27.3 subjects, came 29
-6. The big test with other constants
-   our constants                            exactly the same 17.8%, same form 59.7%
-   homework_weight = 1                      exactly the same 18.7%, same form 58.8%
-   homework_weight = 1, form_start = 2      exactly the same 18.8%, same form 57.7%
-   homework_weight = 3                      exactly the same 17.8%, same form 59.7%
-   form_start = 20                          exactly the same 17.8%, same form 59.6%
 ```
 
-What we learned from it is on [page 14](../learn/14-what-we-found.md).
+What we learned from it is on [page 14](../mathematical-foundation-and-steps/14-what-we-found.md).

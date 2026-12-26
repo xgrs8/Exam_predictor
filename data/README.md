@@ -4,13 +4,13 @@ Everything here is made by the program, nothing is typed by hand. The files are 
 
 | File | One line is | What you can do with it |
 |---|---|---|
-| [subjects.csv](subjects.csv) | one of the 16 subjects | see how S, L and P come together ([page 4](../learn/04-the-chance-of-a-subject.md)) |
+| [subjects.csv](subjects.csv) | one of the 16 subjects | see how S, L and P come together ([page 4](../mathematical-foundation-and-steps/04-the-chance-of-a-subject.md)) |
 | [questions.csv](questions.csv) | one of the 119 questions | sort by *exact* to see what to learn by heart, by *overall* to see what to practise |
 | [forms.csv](forms.csv) | one of the 62 forms | see which types of questions are likely, and how to make new ones |
 | [old-exams.csv](old-exams.csv) | one of the 12 old exams | see which questions and subjects it asked |
 | [practice-exams.csv](practice-exams.csv) | one of the 36 questions of our 4 exams | the exams with their answers and chances |
-| [hidden-mids.csv](hidden-mids.csv) | one hidden mid | the test of [page 12](../learn/12-how-good-is-it.md) |
-| [haiku-results.csv](haiku-results.csv) | one line of the result | the test of [page 13](../learn/13-the-haiku-test.md) |
+| [hidden-mids.csv](hidden-mids.csv) | one hidden mid | the test of [page 12](../mathematical-foundation-and-steps/12-how-good-is-it.md) |
+| [haiku-results.csv](haiku-results.csv) | one line of the result | the test of [page 13](../mathematical-foundation-and-steps/13-the-haiku-test.md) |
 | [secret-exams.csv](secret-exams.csv) | one question of the 42 secret exams | what the agents had to guess |
 | [haiku-questions.csv](haiku-questions.csv) | one of the 720 questions | what the 20 agents wrote |
 
@@ -27,7 +27,7 @@ Everything here is made by the program, nothing is typed by hand. The files are 
 | `asked_in_mids`, `mids_that_could_ask` | k and n in the formula for P |
 | `P_template_1`, `P_template_2` | chance of the subject |
 | `copy_rate_calculations`, `copy_rate_proofs` | C, for questions with numbers and for proofs |
-| `kind` | fixed, rotating, rare, ... ([page 4](../learn/04-the-chance-of-a-subject.md#fixed-rotating-or-rare)) |
+| `kind` | fixed, rotating, rare, ... ([page 4](../mathematical-foundation-and-steps/04-the-chance-of-a-subject.md#fixed-rotating-or-rare)) |
 
 **questions.csv**
 

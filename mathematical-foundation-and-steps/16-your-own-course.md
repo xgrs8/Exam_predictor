@@ -2,70 +2,53 @@
 
 <sub>[Back: The 3D graph](15-the-3d-graph.md) | Page 16 of 16 | [Next: all formulas on one page](formulas-on-one-page.md)</sub>
 
-You need the lectures of a course and some old exams (finals, mids, quizzes). Photos are fine.
+You need the lectures of a course and some old exams (finals, mids, quizzes). Photos are fine. The work is the same as on the pages before, only with your own numbers.
 
-## The easy way: give it to Claude
+## Step by step
 
-The folder [skill/](../skill/) holds a *skill*: a package that teaches Claude to do this whole project alone.
+| Step | What you do | Page |
+|---|---|---|
+| 1 | Write down every question of the lectures: subject, solved or homework | [2](02-counting-the-questions.md) |
+| 2 | Write down every exam question, and mark the ones that are copies | [2](02-counting-the-questions.md) |
+| 3 | Count the lecture pages of every subject | [4](04-the-chance-of-a-subject.md) |
+| 4 | Calculate S, L and P for every subject | [4](04-the-chance-of-a-subject.md) |
+| 5 | Calculate the copy rate C | [5](05-the-copy-rate.md) |
+| 6 | Put questions with the same shape into one form | [7](07-forms-and-new-numbers.md) |
+| 7 | Calculate Exact, Changed and Overall | [6](06-one-exact-question.md), [7](07-forms-and-new-numbers.md) |
+| 8 | Choose the questions of the exam, place by place | [9](09-building-the-exam.md) |
+| 9 | Hide each old exam once and look how good you are | [12](12-how-good-is-it.md) |
 
-1. Download [exam-predictor.skill](../skill/exam-predictor.skill). It is a ZIP file with another ending.
-2. Add it in Claude under *Customize*, *Skills*, *+*, *Create skill*, *Upload a skill*. Claude needs code execution for it. If your Claude looks different, [this help page](https://support.claude.com/en/articles/12512180) shows the current way.
-3. Start a new chat, attach the lectures and the old exams, and write for example: *"Here are my lectures and old exams of Electronics I. Predict my final."*
+All formulas are together on [one page](formulas-on-one-page.md), and the [Excel files](../results/) show how the tables can look.
 
-Claude then reads every page, counts, calculates, builds the exams, solves them, tests everything and sends you the files. It asks nothing in between.
+## Let Python calculate
 
-## What you get
+You don't have to calculate by hand. All formulas are in [model.py](../tests/model.py), and it needs nothing but Python. Copy [math1.json](../tests/math1.json), put your own subjects, exams and questions into it, and run this in the main folder:
 
-| File | What is inside |
-|---|---|
-| Questions by subject | how many solved, homework and exam questions every subject has |
-| Priority subjects | the chance of every subject |
-| Question bank | every question with its answer and its Exact, Changed and Overall chance |
-| Recipes | how to make new questions of every form |
-| Practice exams | the most likely and a random exam for every template |
-| Answers | everything solved the way your lectures do it |
-| Team test | the test with 20 small agents |
-| 3D graph | the whole calculation to turn and click |
+```python
+import json, sys
+sys.path.insert(0, "tests")
+from course import Course
+from model import predict
 
-## The hard way: do it yourself with Python
+with open("tests/math1.json", encoding="utf-8") as file:
+    course = Course(json.load(file))
+result = predict(course)
 
-The scripts work without Claude too. You write the three files that a person (or Claude) has to write, and the scripts do the rest.
-
-```bash
-pip install sympy openpyxl numpy scipy pillow latex2mathml playwright
-S=skill/exam-predictor/scripts/run.py
-
-python $S selftest              # Math 1 must give its numbers again
-python $S pages   my-course lecture1.pdf lecture2.pdf exam1.jpg
-python $S check   my-course     # after you wrote my-course/course.json
-python $S predict my-course     # all chances
-python $S tables  my-course     # three Excel files
-python $S recipes my-course     # after you wrote my-course/recipes.py
-python $S exams   my-course     # the practice exams
-python $S answers my-course     # after you wrote my-course/answers.json
-python $S strength my-course    # how good is it?
-python $S graph   my-course     # the 3D graph
+for name, subject in result.subject.items():
+    print(f"{name:28s} {100 * subject.P:5.1f}%")
 ```
 
-(On Windows, write the path of `run.py` in place of `$S`.)
-
-You also need LibreOffice (for the Excel values), `pdflatex` (for the PDFs) and poppler (`pdftotext`, `pdftoppm`).
-
-| You write | How | Example |
-|---|---|---|
-| `course.json`: all subjects, exams and questions | [course-file.md](../skill/exam-predictor/references/course-file.md) | [course.json](../skill/exam-predictor/examples/math1/course.json) |
-| `recipes.py`: one small function for every form | [recipes.md](../skill/exam-predictor/references/recipes.md) | [recipes.py](../skill/exam-predictor/examples/math1/recipes.py) |
-| `answers.json`: the worked answers | [answers.md](../skill/exam-predictor/references/answers.md) | [answers.json](../skill/exam-predictor/examples/math1/answers.json) |
+It prints the chance P of every subject. `result.exact` holds the Exact chance of every question, and `result.form` the Overall chance of every form.
 
 ## Before you trust it
 
 - **Count carefully.** Everything comes from the count. Look at every page twice.
 - **More old exams, better chances.** With fewer than 3 full exams there is no honest test.
 - **A new teacher is a new course.**
-- It was tested on one real course, this one, and on one small made-up course with questions in words. In your course something can be different, so look at the results with your own eyes.
+- It was tested on one real course, this one. In your course something can be different, so look at the results with your own eyes.
 - Use old exams only. If somebody offers you the real coming exam, that is cheating, not predicting.
 
-> **In short:** give the skill and your files to Claude, or write three files yourself and run the scripts.
+> **In short:** count, put your numbers into the formulas, and test the result on your old exams.
 
 ---
 

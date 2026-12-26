@@ -39,7 +39,7 @@ The colors are the main groups: gold for first order equations, blue for Laplace
 
 The graph has 223 points and 481 lines. It is drawn on a normal canvas of the browser, without any library. The formulas are MathML, which every new browser can show. Before it was finished, a computer opened every point and calculated **every shown formula again** (952 of them), on a big screen and on a phone.
 
-The code is in [graph.py](../skill/exam-predictor/scripts/graph.py) (the data) and [graph.html](../skill/exam-predictor/assets/graph.html) (the page).
+The whole code and all its data are inside [index.html](../index.html).
 
 > **In short:** the graph is the whole repository in one picture. Click on Q1 and go backwards, and you see every number that brought it there.
 

@@ -1,9 +1,8 @@
 """What we tried before we fixed the formula. Every test hides one old exam, predicts from the rest, and looks at what really came.
 
-    python tests/experiments.py             less than a second
-    python tests/experiments.py slow        also experiment 6, about half a minute (needs numpy and sympy)
+    python tests/experiments.py
 
-The numbers of learn/13-findings-and-limits.md come from here.
+The numbers of mathematical-foundation-and-steps/14-what-we-found.md come from here.
 """
 import json
 import math
@@ -11,13 +10,12 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-SKILL = os.path.join(HERE, "..", "skill", "exam-predictor")
-sys.path.insert(0, os.path.join(SKILL, "scripts"))
+sys.path.insert(0, HERE)
 
 from course import Course                                       # noqa: E402
 from model import predict                                      # noqa: E402
 
-DATA = os.path.join(SKILL, "examples", "math1", "course.json")
+DATA = os.path.join(HERE, "math1.json")
 
 
 def course(**settings):
@@ -134,22 +132,6 @@ def calibration():
     return rows
 
 
-def other_constants():
-    """Does the big test (hide a mid, build the 4 exams, compare) depend on the constants that we chose?"""
-    import shutil
-    import tempfile
-    import strength
-    out = {}
-    for settings in ({}, {"homework_weight": 1}, {"homework_weight": 1, "form_start": 2}, {"homework_weight": 3}, {"form_start": 20}):
-        with tempfile.TemporaryDirectory() as folder:
-            shutil.copy(os.path.join(os.path.dirname(DATA), "recipes.py"), folder)
-            c = course(**settings)
-            c.folder = folder
-            r = strength.measure(c, guesses=100)["ours"]
-        out[", ".join(f"{k} = {v}" for k, v in settings.items()) or "our constants"] = r["exact"], r["form"]
-    return out
-
-
 if __name__ == "__main__":
     pc = lambda x: f"{100 * x:.1f}%"
     print("1. Homework or solved?")
@@ -179,7 +161,3 @@ if __name__ == "__main__":
         if part:
             print(f"   chances from {pc(low)} to {pc(high)}: said {pc(sum(p for p, _ in part) / len(part))} on average, came {sum(y for _, y in part)} of {len(part)} = {pc(sum(y for _, y in part) / len(part))}")
     print(f"   all: said {sum(p for p, _ in rows):.1f} subjects, came {sum(y for _, y in rows)}")
-    if "slow" in sys.argv:
-        print("6. The big test with other constants")
-        for name, (exact, form) in other_constants().items():
-            print(f"   {name:40s} exactly the same {pc(exact)}, same form {pc(form)}")

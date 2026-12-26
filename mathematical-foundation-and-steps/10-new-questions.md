@@ -31,7 +31,7 @@ Choose the **answer** first. Then calculate the question from it.
 
 ## One recipe for every form
 
-There are 51 recipes, one for each form that can get new numbers. Each one is a short function in [recipes.py](../skill/exam-predictor/examples/math1/recipes.py). Some of them:
+There are 51 recipes, one for each form that can get new numbers. Some of them:
 
 | Form | Recipe | A new question | Its answer |
 |---|---|---|---|
