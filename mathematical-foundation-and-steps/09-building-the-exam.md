@@ -146,3 +146,5 @@ You can print them: [results/5-practice-exams.pdf](../results/5-practice-exams.p
 ---
 
 [Back: Two templates](08-two-templates.md) | Page 9 of 16 | [Next: New questions with clean answers](10-new-questions.md)
+
+<sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

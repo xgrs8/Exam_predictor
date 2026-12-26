@@ -79,3 +79,5 @@ After 15 forms in our order you know **half** of the real questions. If you star
 ---
 
 [Back: The answers, the lecture way](11-the-answers.md) | Page 12 of 16 | [Next: The test with 20 Haikus](13-the-haiku-test.md)
+
+<sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

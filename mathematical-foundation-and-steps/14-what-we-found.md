@@ -90,3 +90,5 @@ All together the formula expected 27.3 subjects in the 7 mids, and 29 came. The 
 ---
 
 [Back: The test with 20 Haikus](13-the-haiku-test.md) | Page 14 of 16 | [Next: The 3D graph](15-the-3d-graph.md)
+
+<sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

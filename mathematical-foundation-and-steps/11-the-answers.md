@@ -74,3 +74,5 @@ The lines that were checked by eye are mostly the first line of a Laplace questi
 ---
 
 [Back: New questions with clean answers](10-new-questions.md) | Page 11 of 16 | [Next: How good is it?](12-how-good-is-it.md)
+
+<sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

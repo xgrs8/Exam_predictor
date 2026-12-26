@@ -1,3 +1,4 @@
+# This work was done by Ridha. It is under the MIT License, for all use cases.
 """What we tried before we fixed the formula. Every test hides one old exam, predicts from the rest, and looks at what really came.
 
     python tests/experiments.py

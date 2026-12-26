@@ -1,6 +1,7 @@
+# This work was done by Ridha. It is under the MIT License, for all use cases.
 """The formulas. predict() turns the counts of a course into the chance of every subject, question and form.
 
-Every formula has a worked example in references/formulas.md. In short:
+Every formula has a worked example in mathematical-foundation-and-steps/formulas-on-one-page.md. In short:
     S = half of (pages of the subject / all pages) + half of (its lecture questions / all lecture questions)
     L = 1 - (1 - S)^questions in the final          the lectures alone
     P = (k + 2L) / (n + 2)                          k of the n old exams that could ask the subject did ask it

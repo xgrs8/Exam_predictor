@@ -92,3 +92,5 @@ C = (1 + 1)/(5 + 2) = 2/7 = **28.6%**. That is under 50%, so we take a separable
 ---
 
 [Back: The chance of a subject](04-the-chance-of-a-subject.md) | Page 5 of 16 | [Next: One exact question](06-one-exact-question.md)
+
+<sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

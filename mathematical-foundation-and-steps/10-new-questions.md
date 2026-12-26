@@ -73,3 +73,5 @@ y = Ae^(−x) + Be^(−3x), with A + B = 2 and −A − 3B = −4. So B = 1 and 
 ---
 
 [Back: Building the most likely exam](09-building-the-exam.md) | Page 10 of 16 | [Next: The answers, the lecture way](11-the-answers.md)
+
+<sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

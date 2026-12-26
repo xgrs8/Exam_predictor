@@ -66,3 +66,5 @@ A question with 10 marks must be longer than a question with 5 marks. So every q
 ---
 
 [Back: Forms and new numbers](07-forms-and-new-numbers.md) | Page 8 of 16 | [Next: Building the most likely exam](09-building-the-exam.md)
+
+<sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

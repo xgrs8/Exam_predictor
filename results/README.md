@@ -20,3 +20,7 @@ How to learn with them:
 2. Learn the few questions with the highest *Exact* chance by heart, for example numbers 84, 85, 90 and 91.
 3. Solve practice exam 1 and 3 with a clock. Then compare with the answers.
 4. Do the same with the random exams 2 and 4.
+
+---
+
+<sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

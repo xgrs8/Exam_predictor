@@ -46,3 +46,5 @@ The whole code and all its data are inside [index.html](../index.html).
 ---
 
 [Back: What we found](14-what-we-found.md) | Page 15 of 16 | [Next: Use it for your own course](16-your-own-course.md)
+
+<sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

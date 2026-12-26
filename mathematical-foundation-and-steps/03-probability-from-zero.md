@@ -79,3 +79,5 @@ A subject has a chance of 10% at each place of an exam with 6 places. What is th
 ---
 
 [Back: Counting the questions](02-counting-the-questions.md) | Page 3 of 16 | [Next: The chance of a subject](04-the-chance-of-a-subject.md)
+
+<sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

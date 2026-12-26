@@ -117,3 +117,5 @@ Its lecture question, number 84, has Exact 16.0%, so Overall = **20.1%**. That i
 ---
 
 [Back: One exact question](06-one-exact-question.md) | Page 7 of 16 | [Next: Two templates](08-two-templates.md)
+
+<sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

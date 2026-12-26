@@ -1,6 +1,7 @@
-"""Reads course.json, the one data file of a course, and gives every other script the same view of it.
+# This work was done by Ridha. It is under the MIT License, for all use cases.
+"""Reads math1.json, the one data file of a course, and gives every other script the same view of it.
 
-The file format is explained in references/course-file.md.
+math1.json is a complete example of the format.
 """
 import json
 import os

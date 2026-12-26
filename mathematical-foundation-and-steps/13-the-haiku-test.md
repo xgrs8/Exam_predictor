@@ -84,3 +84,5 @@ All 720 questions, every secret exam and every score are in [results/7-haiku-tes
 ---
 
 [Back: How good is it?](12-how-good-is-it.md) | Page 13 of 16 | [Next: What we found](14-what-we-found.md)
+
+<sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

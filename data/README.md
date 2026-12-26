@@ -50,3 +50,7 @@ Everything here is made by the program, nothing is typed by hand. The files are 
 **haiku-questions.csv:** `form_no` is the form that the marker gave to the question. *no known form* means that the shape is not in the bank. A question with two parts has two forms.
 
 **hidden-mids.csv** and **haiku-results.csv:** the numbers are averages of right questions, not percentages.
+
+---
+
+<sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

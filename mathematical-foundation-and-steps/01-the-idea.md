@@ -61,3 +61,5 @@ The other 15 pages are titles, contents, a general introduction, references and 
 ---
 
 [Back: start](../README.md) | Page 1 of 16 | [Next: Counting the questions](02-counting-the-questions.md)
+
+<sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

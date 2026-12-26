@@ -56,3 +56,7 @@ This is what it prints:
 ```
 
 What we learned from it is on [page 14](../mathematical-foundation-and-steps/14-what-we-found.md).
+
+---
+
+<sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

@@ -53,3 +53,7 @@ F &= \frac{2 + 10/4}{5 + 10} = 30.0\% \\
 ```
 
 (The 15.4% are the Exact chances of the two questions with this form, numbers 89 and 90.)
+
+---
+
+<sub>This work was done by Ridha. It is under the [MIT License](../LICENSE), for all use cases.</sub>

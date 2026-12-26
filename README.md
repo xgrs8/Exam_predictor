@@ -93,6 +93,6 @@ In a hurry? Read pages 1, 7, 9 and 12.
 
 ## License
 
-This work was done by Ridha. It is under the [MIT License](LICENSE), so you can use it for everything. The license covers the code, the pages and the calculations. The lecture and exam questions belong to the teachers.
+This work was done by Ridha. It is under the [MIT License](LICENSE), for all use cases. The license covers the code, the pages and the calculations. The lecture and exam questions belong to the teachers.
 
 *Made in December 2026 by a first-year student and Claude, in one long chat. The lecture files and the photos of the exams are not in this repository, because they belong to the teachers. Only the questions are here, as typed maths.*
