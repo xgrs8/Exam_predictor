@@ -1,0 +1,120 @@
+no,subject,form_no,form,kind,source,question,answer,size,came_in,exact_template_1,exact_template_2,changed_template_1,changed_template_2,overall_template_1,overall_template_2
+1,Direct integration,1,y′ = f(x),solved,"Lecture 1, p. 8","eˣ y′ = 4,  y(0) = 3",y = 7 − 4e^(−x),1,,0.005344,0.010659,0.048093,0.093359,0.053437,0.104018
+2,Direct integration,1,y′ = f(x),solved,"Lecture 1, p. 9",y′ = x²,y = x³/3 + C,0,,0.005344,0.010659,0.048093,0.093359,0.053437,0.104018
+3,Direct integration,1,y′ = f(x),solved,"Lecture 1, p. 10","y′ = x,  y(1) = 2",y = x²/2 + 3/2,0,,0.005344,0.010659,0.048093,0.093359,0.053437,0.104018
+4,Direct integration,1,y′ = f(x),solved,"Lecture 1, p. 11","y′ = 3/(x³ + x),  y(1) = 0",y = 3 ln x − (3/2) ln(x² + 1) + (3/2) ln 2,2,,0.005344,0.010659,0.048093,0.093359,0.053437,0.104018
+5,Direct integration,1,y′ = f(x),solved,"Lecture 1, p. 12","y′ = x² − π cos x,  y(0) = 1",y = x³/3 − π sin x + 1,1,,0.005344,0.010659,0.048093,0.093359,0.053437,0.104018
+6,Direct integration,1,y′ = f(x),solved,"Lecture 1, p. 12",y′ = 7x² + sin x,y = 7x³/3 − cos x + C,0,,0.005344,0.010659,0.048093,0.093359,0.053437,0.104018
+7,Separable,2,y′ = f(x)·yⁿ,solved,"Lecture 1, p. 14",y′ = x y²,y = −1/(x²/2 + C),1,,0.052039,0.10137,0.056857,0.104564,0.108896,0.205934
+8,Separable,3,f(x)/(a + y) · y′ = g(x),solved,"Lecture 1, p. 15",sin x/(1 + y) · y′ = cos x,y = A sin x − 1,2,quiz IF and separable,0.052039,0.10137,0.040475,0.075099,0.092514,0.176468
+9,Separable,2,y′ = f(x)·yⁿ,exam,Exam,"y′ = x²/y²,  y(1) = 2",y = ∛(x³ + 7),2,mid 4s+5,0.002409,0.004813,0.106487,0.201121,0.108896,0.205934
+10,Separable,4,y′ = y² + a²,exam,Exam,"y′ = y² + 1,  y(1) = 0",y = tan(x − 1),2,mid s²+9s+6,0.002409,0.004813,0.040475,0.079116,0.042884,0.083929
+11,Separable,2,y′ = f(x)·yⁿ,exam,Exam,"y′ = −x/(y e^(x²)),  at (0, 1)",y = e^(−x²/2),2,Whiteboard mid,0.002409,0.004813,0.106487,0.201121,0.108896,0.205934
+12,Separable,5,y′ = y(y + a)/(x(x + b)),exam,Exam,y′ − y(y + 1)/(x(x − 1)) = 0,y/(y + 1) = A(x − 1)/x,3,printed quiz,0.002409,0.004813,0.040475,0.079116,0.042884,0.083929
+13,Exact,6,M dx + N dy = 0,solved,"Lecture 1, p. 17",(2x + 3y)dx + (3x + 4y)dy = 0,x² + 3xy + 2y² = C,2,,0.010444,0.020778,0.024369,0.047635,0.034812,0.068413
+14,Exact,6,M dx + N dy = 0,solved,"Lecture 1, p. 19",(3x² + 2y)dx + 2x dy = 0,x³ + 2xy = C,2,,0.010444,0.020778,0.024369,0.047635,0.034812,0.068413
+15,Integrating factor (IF),7,cos x · y′ ± sin x · y = ±1,solved,"Lecture 1, p. 23","cos x · y′ + sin x · y = 1,  y(π) = 2",y = sin x − 2 cos x,2,,0.011613,0.02309,0.041595,0.080493,0.053207,0.103584
+16,Integrating factor (IF),8,a y′ + b y = f(x),solved,"Lecture 1, p. 24",y′ + 3y = e^(−3x),y = e^(−3x)(x + C),2,,0.011613,0.02309,0.085589,0.161864,0.097201,0.184954
+17,Integrating factor (IF),9,x y′ + a y = f(x),solved,"Lecture 1, p. 25",y′ + y/x = sin x,y = −cos x + (sin x)/x + C/x,2,,0.011613,0.02309,0.142447,0.261294,0.154059,0.284385
+18,Integrating factor (IF),8,a y′ + b y = f(x),solved,"Lecture 1, p. 26","2y′ + 4y = 6x²,  y(0) = 6",y = (3/2)x² − (3/2)x + 3/4 + (21/4)e^(−2x),3,,0.011613,0.02309,0.085589,0.161864,0.097201,0.184954
+19,Integrating factor (IF),8,a y′ + b y = f(x),homework,"Sheet 1, Ex. 1 (Lecture 1, p. 28)","y′ + y = x,  y(0) = 2",y = x − 1 + 3e^(−x),2,,0.023225,0.045911,0.073976,0.139043,0.097201,0.184954
+20,Integrating factor (IF),8,a y′ + b y = f(x),homework,"Sheet 1, Ex. 2 (Lecture 1, p. 28)","y′ + y = e^(−x),  y(0) = 1",y = e^(−x)(x + 1),2,,0.023225,0.045911,0.073976,0.139043,0.097201,0.184954
+21,Integrating factor (IF),9,x y′ + a y = f(x),homework,"Sheet 1, Ex. 3 (Lecture 1, p. 28)","x y′ + 2y = 10x²,  y(1) = 3",y = (5x² + 1/x²)/2,2,,0.023225,0.045911,0.130834,0.238474,0.154059,0.284385
+22,Integrating factor (IF),9,x y′ + a y = f(x),homework,"Sheet 1, Ex. 4 (Lecture 1, p. 29)","x y′ − y = x²,  y(1) = 3",y = x² + 2x,2,,0.023225,0.045911,0.130834,0.238474,0.154059,0.284385
+23,Integrating factor (IF),9,x y′ + a y = f(x),homework,"Sheet 1, Ex. 5 (Lecture 1, p. 29)",x y′ − 2y = x⁴ sin x,y = −x³ cos x + x² sin x + Cx²,3,quiz on the handwritten page,0.023225,0.045911,0.130834,0.238474,0.154059,0.284385
+24,Integrating factor (IF),9,x y′ + a y = f(x),homework,"Sheet 1, Ex. 6 (Lecture 1, p. 29)",x y′ − 2y = x²,y = x² ln x + Cx²,2,mid 5s²+8s−1,0.023225,0.045911,0.130834,0.238474,0.154059,0.284385
+25,Integrating factor (IF),10,P(x) y′ + 2axy = x,exam,Exam,(x² − 1) y′ + 2xy = x,y = (x²/2 + C)/(x² − 1),2,mid 3s+1,0.003058,0.006108,0.052605,0.102121,0.055664,0.108229
+26,Integrating factor (IF),7,cos x · y′ ± sin x · y = ±1,exam,Exam,"y′ = y tan x − sec x,  y(0) = 1",y = (1 − x) sec x,2,quiz IF and separable,0.003058,0.006108,0.050149,0.097476,0.053207,0.103584
+27,Integrating factor (IF),10,P(x) y′ + 2axy = x,exam,Exam,y′ − 2xy = x,y = Ce^(x²) − 1/2,2,mid 7/12/2022,0.003058,0.006108,0.052605,0.102121,0.055664,0.108229
+28,Bernoulli,11,y′ + P(x)y = Q(x)yⁿ,solved,"Lecture 1, p. 33",y′ + 2y = 3y²,y = 1/(3/2 + Ce^(2x)),3,,0.052504,0.102251,0.073894,0.134568,0.126398,0.236819
+29,Bernoulli,11,y′ + P(x)y = Q(x)yⁿ,exam,Exam,y′ − (3/(2x))y = 2x y^(−1),y² = Cx³ − 4x²,3,Handwritten page,0.003889,0.007763,0.122509,0.229056,0.126398,0.236819
+30,Partial fractions,12,(px + q)/((x − a)(x − b)),solved,"LEC 2, Example 1",(x + 7)/(x² − x − 6),2/(x − 3) − 1/(x + 2),2,,0.002199,0.004394,0.010618,0.021077,0.012818,0.025471
+31,Partial fractions,13,N(x)/((x − a)²(x − b)),solved,"LEC 2, Example 2",(3x + 1)/((x − 1)²(x + 2)),5/(9(x − 1)) + 4/(3(x − 1)²) − 5/(9(x + 2)),2,,0.002199,0.004394,0.010618,0.021077,0.012818,0.025471
+32,Partial fractions,14,N(x)/((x² + bx + c)(x − a)),solved,"LEC 2, Example 3",5x/((x² + x + 1)(x − 2)),(5 − 10x)/(7(x² + x + 1)) + 10/(7(x − 2)),2,,0.002199,0.004394,0.010618,0.021077,0.012818,0.025471
+33,Partial fractions,15,N(x)/(x² + a)²,solved,"LEC 2, Example 4",(8x³ + 13x)/(x² + 2)²,8x/(x² + 2) − 3x/(x² + 2)²,2,,0.002199,0.004394,0.00622,0.012374,0.008419,0.016767
+34,Partial fractions,16,Top degree ≥ bottom degree,solved,"LEC 2, Example 5 (Part 1)",(3x² + 2x)/(x + 1),3x − 1 + 1/(x + 1),2,,0.002199,0.004394,0.012818,0.025414,0.015017,0.029808
+35,Partial fractions,16,Top degree ≥ bottom degree,solved,"LEC 2, Example 5 (Part 2)",(x² + 2x + 1)/(x² + x + 1),1 + x/(x² + x + 1),2,,0.002199,0.004394,0.012818,0.025414,0.015017,0.029808
+36,Partial fractions,12,(px + q)/((x − a)(x − b)),homework,"LEC 2, Exercise 1",(2x − 1)/((x + 2)(x − 3)),1/(x + 2) + 1/(x − 3),2,,0.004398,0.008777,0.008419,0.016693,0.012818,0.025471
+37,Partial fractions,13,N(x)/((x − a)²(x − b)),homework,"LEC 2, Exercise 2",x/((x − 3)²(2x + 1)),1/(49(x − 3)) + 3/(7(x − 3)²) − 2/(49(2x + 1)),2,,0.004398,0.008777,0.008419,0.016693,0.012818,0.025471
+38,Partial fractions,14,N(x)/((x² + bx + c)(x − a)),homework,"LEC 2, Exercise 3",(x² − 3x − 7)/((x² + x + 2)(2x − 1)),(2x + 1)/(x² + x + 2) − 3/(2x − 1),2,,0.004398,0.008777,0.008419,0.016693,0.012818,0.025471
+39,Partial fractions,16,Top degree ≥ bottom degree,homework,"LEC 2, Exercise 4",(x⁴ + 2x³ − 2x² + 4x − 1)/(x² + 2x − 3),x² + 1 + 1/(x + 3) + 1/(x − 1),2,,0.004398,0.008777,0.010618,0.021031,0.015017,0.029808
+40,Partial fractions,17,N(x)/(x(x − a)³),exam,Exam,(x² + 1)/(x(x − 1)³),−1/x + 1/(x − 1) + 2/(x − 1)³,2,printed quiz,0.002281,0.004556,0.009952,0.019759,0.012233,0.024316
+41,Definition (proofs),18,Proof: L{1},solved,"Lecture 2, p. 7",Prove that L{1} = 1/s,Proof in the lecture,1,,0.031958,0.062894,0.006555,0.012649,0.038513,0.075543
+42,Definition (proofs),19,Proof: L{t},solved,"Lecture 2, p. 8",Prove that L{t} = 1/s²,Proof in the lecture,1,,0.031958,0.062894,0.006555,0.012649,0.038513,0.075543
+43,Definition (proofs),20,Proof: L{e^(±at)},solved,"Lecture 2, p. 9",Prove that L{e^(at)} = 1/(s − a),Proof in the lecture,1,,0.031958,0.062894,0.014458,0.027784,0.046416,0.090678
+44,Definition (proofs),21,Proof: L{sin at},solved,"Lecture 2, p. 10",Prove that L{sin at} = a/(s² + a²),Proof in the lecture,1,quiz sin at,0.031958,0.062894,0.011144,0.021452,0.043102,0.084346
+45,Definition (proofs),22,Proof: L{cos at},solved,"Lecture 2, p. 11",Prove that L{cos at} = s/(s² + a²),Proof in the lecture,1,,0.031958,0.062894,0.006555,0.012649,0.038513,0.075543
+46,Definition (proofs),23,Proof: L{sinh at},solved,"Lecture 2, p. 12",Prove that L{sinh at} = a/(s² − a²),Proof in the lecture,1,mid 5s²+8s−1,0.031958,0.062894,0.011144,0.021452,0.043102,0.084346
+47,Definition (proofs),24,Proof: L{cosh at},solved,"Lecture 2, p. 13",Prove that L{cosh at} = s/(s² − a²),Proof in the lecture,1,,0.031958,0.062894,0.006555,0.012649,0.038513,0.075543
+48,Definition (proofs),20,Proof: L{e^(±at)},exam,Exam,Prove that L{e^(−at)} = 1/(s + a),"Same proof as L{e^(at)}, with −a",1,Handwritten page,0.003314,0.006617,0.043102,0.084061,0.046416,0.090678
+49,Properties,25,Linearity: L{a f + b g},solved,"Lecture 3-4, p. 2",Find L{5eᵗ},5/(s − 1),0,,0.004959,0.009893,0.031406,0.061514,0.036365,0.071407
+50,Properties,25,Linearity: L{a f + b g},solved,"Lecture 3-4, p. 2",Find L{t² + 5t},(2 + 5s)/s³,0,,0.004959,0.009893,0.031406,0.061514,0.036365,0.071407
+51,Properties,26,Proof: linearity rule,solved,"Lecture 3-4, p. 3",Prove that L{a f(t) + b g(t)} = a F(s) + b G(s),Proof in the lecture,1,,0.043168,0.084473,0.009593,0.018266,0.052761,0.102739
+52,Properties,27,Shifting: L{e^(at) f(t)},solved,"Lecture 3-4, p. 4",Find L{t³ eᵗ},6/(s − 1)⁴,0,,0.004959,0.009893,0.066118,0.127208,0.071076,0.137101
+53,Properties,27,Shifting: L{e^(at) f(t)},solved,"Lecture 3-4, p. 4",Find L{e^(−3t) sin 2t},2/(s² + 6s + 13),0,,0.004959,0.009893,0.066118,0.127208,0.071076,0.137101
+54,Properties,27,Shifting: L{e^(at) f(t)},solved,"Lecture 3-4, p. 4",Find L{sinh 2t · cos √3t},½[(s − 2)/((s − 2)² + 3) − (s + 2)/((s + 2)² + 3)],1,,0.004959,0.009893,0.066118,0.127208,0.071076,0.137101
+55,Properties,28,Proof: shifting rule,solved,"Lecture 3-4, p. 5",Prove that L{e^(at) f(t)} = F(s − a),Proof in the lecture,1,,0.043168,0.084473,0.009593,0.018266,0.052761,0.102739
+56,Properties,29,Multiply by t: L{tⁿ f(t)},solved,"Lecture 3-4, p. 7",Find L{t sinh 2t},4s/(s² − 4)²,1,,0.004959,0.009893,0.042854,0.083446,0.047813,0.093339
+57,Properties,30,Proof: multiply by tⁿ rule,solved,"Lecture 3-4, p. 8",Prove that L{tⁿ f(t)} = (−1)ⁿ F⁽ⁿ⁾(s),Proof in the lecture,2,,0.043168,0.084473,0.009593,0.018266,0.052761,0.102739
+58,Properties,31,Divide by t: L{f(t)/t},solved,"Lecture 3-4, p. 9",Find L{sin t / t},π/2 − tan⁻¹(s),1,,0.004959,0.009893,0.042854,0.083446,0.047813,0.093339
+59,Properties,32,Proof: divide by t rule,solved,"Lecture 3-4, p. 10","Prove that L{f(t)/t} = ∫ F(s) ds, from s to ∞",Proof in the lecture,2,Handwritten page; mid 3s+1,0.043168,0.084473,0.017267,0.032746,0.060436,0.117219
+60,Properties,27,Shifting: L{e^(at) f(t)},homework,"Sheet 2 part A, Q1 (Lecture 3-4, p. 11)",Find L{t e^(4t)},1/(s − 4)²,0,,0.009918,0.019737,0.061159,0.117364,0.071076,0.137101
+61,Properties,27,Shifting: L{e^(at) f(t)},homework,"Sheet 2 part A, Q2 (Lecture 3-4, p. 11)",Find L{e^(−2t) sin 5t},5/((s + 2)² + 25),0,,0.009918,0.019737,0.061159,0.117364,0.071076,0.137101
+62,Properties,27,Shifting: L{e^(at) f(t)},homework,"Sheet 2 part A, Q3 (Lecture 3-4, p. 11)",Find L{2t² e^(−t) cosh t},2/s³ + 2/(s + 2)³,1,,0.009918,0.019737,0.061159,0.117364,0.071076,0.137101
+63,Properties,29,Multiply by t: L{tⁿ f(t)},exam,Exam,Find L{t cosh 2t},(s² + 4)/(s² − 4)²,1,Whiteboard mid,0.003183,0.006357,0.044629,0.086983,0.047813,0.093339
+64,Properties,31,Divide by t: L{f(t)/t},exam,Exam,Find L{sin 3x / x},π/2 − tan⁻¹(s/3),1,mid 7/12/2022,0.003183,0.006357,0.044629,0.086983,0.047813,0.093339
+65,Properties,33,Integral: L{∫f},exam,Exam,Find L{∫ sinh 2t},2/(s(s² − 4)),0,mid 7/12/2022,0.003183,0.006357,0.09652,0.183109,0.099703,0.189465
+66,Inverse Laplace,34,Straight from the table,solved,"Lecture 5, p. 2",L⁻¹{6/s⁴},t³,0,,0.015971,0.031687,0.040878,0.078779,0.056849,0.110466
+67,Inverse Laplace,34,Straight from the table,solved,"Lecture 5, p. 2",L⁻¹{s/(s² + 2)},cos √2t,0,,0.015971,0.031687,0.040878,0.078779,0.056849,0.110466
+68,Inverse Laplace,35,"N(s)/((s − a)(s − b)…), different factors",solved,"Lecture 5, p. 4",L⁻¹{3s/(s² + 5s + 6)},9e^(−3t) − 6e^(−2t),1,,0.015971,0.031687,0.082645,0.15582,0.098616,0.187507
+69,Inverse Laplace,36,N(s)/(s − a)³,solved,"Lecture 5, p. 5",L⁻¹{2s/(s + 1)³},e^(−t)(2t − t²),1,,0.015971,0.031687,0.024906,0.048397,0.040878,0.080084
+70,Inverse Laplace,33,Integral: L{∫f},solved,"Lecture 5, p. 7",L{∫₀ᵗ sin 2u du},2/(s(s² + 4)),0,,0.015971,0.031687,0.083732,0.157778,0.099703,0.189465
+71,Inverse Laplace,33,Integral: L{∫f},solved,"Lecture 5, p. 8",L{∫₀ᵗ u³ du},6/s⁵,0,,0.015971,0.031687,0.083732,0.157778,0.099703,0.189465
+72,Inverse Laplace,37,"F(s)/s, integral rule",solved,"Lecture 5, p. 9",L⁻¹{1/(s(s + 3))} by the integral rule,(1 − e^(−3t))/3,1,,0.015971,0.031687,0.024906,0.048397,0.040878,0.080084
+73,Inverse Laplace,35,"N(s)/((s − a)(s − b)…), different factors",homework,"Sheet 2 part B, (a) (Lecture 5, p. 6)",L⁻¹{(s + 1)/(s² − 7s + 6)},(7/5)e^(6t) − (2/5)eᵗ,1,,0.031943,0.062865,0.066674,0.124643,0.098616,0.187507
+74,Inverse Laplace,38,"N(s)/((s − a)²(s − b)), squared factor",homework,"Sheet 2 part B, (b) (Lecture 5, p. 6)",L⁻¹{1/(s³ + 3s²)},−1/9 + t/3 + (1/9)e^(−3t),2,,0.031943,0.062865,0.102294,0.18759,0.134237,0.250454
+75,Inverse Laplace,39,"(ps + q)/(s² + bs + c), completing the square",homework,"Sheet 2 part B, (c) (Lecture 5, p. 6)",L⁻¹{1/(s² − 2s + 9)},(1/√8) eᵗ sin √8t,1,mid 7/12/2022,0.031943,0.062865,0.127477,0.230559,0.159419,0.293424
+76,Inverse Laplace,39,"(ps + q)/(s² + bs + c), completing the square",homework,"Sheet 2 part B, (d) (Lecture 5, p. 6)",L⁻¹{(s + 4)/(s² + 4s + 8)},e^(−2t)(cos 2t + sin 2t),2,quiz s+4,0.031943,0.062865,0.127477,0.230559,0.159419,0.293424
+77,Inverse Laplace,38,"N(s)/((s − a)²(s − b)), squared factor",exam,Exam,L⁻¹{(s + 2)/((s + 3)(s + 1)²)},−¼e^(−3t) + ¼e^(−t) + ½t e^(−t),2,Handwritten page,0.00338,0.006749,0.130857,0.243705,0.134237,0.250454
+78,Inverse Laplace,38,"N(s)/((s − a)²(s − b)), squared factor",exam,Exam,L⁻¹{(4s + 5)/((s − 1)²(s + 2))},⅓eᵗ + 3t eᵗ − ⅓e^(−2t),2,mid 4s+5,0.00338,0.006749,0.130857,0.243705,0.134237,0.250454
+79,Inverse Laplace,35,"N(s)/((s − a)(s − b)…), different factors",exam,Exam,L⁻¹{(s² + 9s + 6)/(s³ + 4s² + 3s)},2 + e^(−t) − 2e^(−3t),2,mid s²+9s+6,0.00338,0.006749,0.095236,0.180758,0.098616,0.187507
+80,Inverse Laplace,40,N(s)/((s − a)(s² + b²)),exam,Exam,L⁻¹{(5s² + 8s − 1)/((s + 3)(s² + 1))},2e^(−3t) + 3 cos t − sin t,2,mid 5s²+8s−1,0.00338,0.006749,0.047322,0.092085,0.050702,0.098834
+81,Inverse Laplace,38,"N(s)/((s − a)²(s − b)), squared factor",exam,Exam,L⁻¹{(3s + 1)/((s − 1)²(s + 2))},(5/9)eᵗ + (4/3)t eᵗ − (5/9)e^(−2t),2,mid 3s+1,0.00338,0.006749,0.130857,0.243705,0.134237,0.250454
+82,Inverse Laplace,39,"(ps + q)/(s² + bs + c), completing the square",exam,Exam,L⁻¹{(5s − 25)/(2s² − 4s + 12)},(5/2)eᵗ(cos √5t − (4/√5) sin √5t),2,Whiteboard mid,0.00338,0.006749,0.156039,0.286675,0.159419,0.293424
+83,Inverse Laplace,41,2as/(s² + a²)²,exam,Exam,L⁻¹{2s/(s² + 1)²},t sin t,1,mid 7/12/2022,0.00338,0.006749,0.047322,0.092085,0.050702,0.098834
+84,Convolution,42,1/(s²(s² + a²)),solved,"Lecture 5, p. 11",L⁻¹{1/(s²(s² + 1))} by convolution,t − sin t,2,mid s²+9s+6; mid 3s+1,0.160289,0.294885,0.040708,0.066709,0.200997,0.361595
+85,Convolution,43,1/(s(s + a)),solved,"Lecture 5, p. 12",L⁻¹{1/(s(s + 3))} by convolution,(1 − e^(−3t))/3,1,mid 4s+5,0.160289,0.294885,0.033076,0.054454,0.193365,0.349339
+86,Convolution,44,1/(s² + a²)²,exam,Exam,L⁻¹{1/(s² + 1)²} by convolution,½(sin t − t cos t),3,Whiteboard mid,0.005937,0.011838,0.033076,0.064664,0.039012,0.076502
+87,Solving D.E.s by Laplace,45,y″ + by′ + cy = power of t (with or without e^(kt)),solved,"Lecture 6, p. 15","y″ + 3y′ − 4y = t²,  y(0) = 1, y′(0) = −1",y = −13/32 − (3/8)t − t²/4 + (13/32)e^(−4t) + eᵗ,3,,0.051298,0.099964,0.04688,0.086753,0.098178,0.186717
+88,Solving D.E.s by Laplace,46,y″ + by′ + cy = 0,solved,"Lecture 6, p. 17","y″ − 2y′ + 4y = 0,  y(0) = 1, y′(0) = 2",y = eᵗ(cos √3t + (1/√3) sin √3t),3,,0.051298,0.099964,0.04688,0.086753,0.098178,0.186717
+89,Solving D.E.s by Laplace,47,y″ + by′ + cy = e^(kt),solved,"Sheet 2, Q1 (Lecture 6, p. 19)","y″ + 3y′ + 2y = eᵗ,  y(0) = 1, y′(0) = 0",y = (1/6)eᵗ − (2/3)e^(−2t) + (3/2)e^(−t),3,mid s²+9s+6,0.051298,0.099964,0.156458,0.272385,0.207755,0.372348
+90,Solving D.E.s by Laplace,47,y″ + by′ + cy = e^(kt),homework,"Sheet 2, Q2 (Lecture 6, p. 19)","y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",y = −3e^(3t) + t e^(3t) + 3e^(2t),3,mid 4s+5,0.102595,0.194665,0.10516,0.177684,0.207755,0.372348
+91,Solving D.E.s by Laplace,48,y′ + ay = 0,homework,"Sheet 2, Q3 (Lecture 6, p. 19)","y′ − 5y = 0,  y(π) = 2",y = 2e^(5(t − π)),1,Whiteboard mid,0.102595,0.194665,0.041893,0.073435,0.144488,0.2681
+92,Solving D.E.s by Laplace,46,y″ + by′ + cy = 0,exam,Exam,"y″ + 5y′ + 6y = 0,  y(0) = 0, y′(0) = 1",y = e^(−2t) − e^(−3t),2,mid 5s²+8s−1,0.004987,0.00995,0.093191,0.176767,0.098178,0.186717
+93,Solving D.E.s by Laplace,45,y″ + by′ + cy = power of t (with or without e^(kt)),exam,Exam,"y″ − 3y′ + 2y = 4t + e^(3t),  y(0) = 1, y′(0) = −1",y = 3 + 2t + ½e^(3t) − 2e^(2t) − ½eᵗ,3,mid 7/12/2022,0.004987,0.00995,0.093191,0.176767,0.098178,0.186717
+94,Simultaneous D.E.s,49,"x′ + ay = f(t),  y′ + bx = g(t)",solved,"Lecture 6, p. 23","x′ − 2y = cos 2t,  y′ + 2x = sin 2t,  x(0) = 1, y(0) = 0","x = cos 2t + ½ sin 2t,  y = −sin 2t",3,,0.03514,0.069046,0.199129,0.344611,0.23427,0.413658
+95,Simultaneous D.E.s,49,"x′ + ay = f(t),  y′ + bx = g(t)",solved,"Lecture 6, p. 27","y′ − x = eᵗ,  x′ + y = e^(−t),  x(0) = 0, y(0) = 0","x = −½eᵗ − ½e^(−t) + cos t + sin t,  y = ½eᵗ + ½e^(−t) − cos t + sin t",3,,0.03514,0.069046,0.199129,0.344611,0.23427,0.413658
+96,Simultaneous D.E.s,49,"x′ + ay = f(t),  y′ + bx = g(t)",homework,"H.W (Lecture 6, p. 29)","y′ + z = t,  z′ + 4y = 0,  y(0) = 1, z(0) = −1","z = t − (7/4)e^(2t) + (3/4)e^(−2t),  y = −¼ + (7/8)e^(2t) + (3/8)e^(−2t)",3,,0.070281,0.135623,0.163989,0.278035,0.23427,0.413658
+97,Homogeneous,50,"ay″ + by′ + cy = 0, two real roots",solved,"Lecture 7, p. 5",2y″ + 5y′ − 3y = 0,y = Ae^(x/2) + Be^(−3x),1,,0.039508,0.077454,0.026338,0.049902,0.065846,0.127357
+98,Homogeneous,51,"ay″ + by′ + cy = 0, equal roots",solved,"Lecture 7, p. 6",y″ − 6y′ + 9y = 0,y = (A + Bx)e^(3x),1,,0.039508,0.077454,0.026338,0.049902,0.065846,0.127357
+99,Homogeneous,52,"ay″ + by′ + cy = 0, complex roots",solved,"Lecture 7, p. 7",y″ + y′ + y = 0,y = e^(−x/2)(A cos(√3x/2) + B sin(√3x/2)),1,,0.039508,0.077454,0.026338,0.049902,0.065846,0.127357
+100,Undetermined coefficients,53,ay″ + by′ + cy = constant,solved,"Lecture 8, p. 10",y″ − 5y′ + 6y = 24,y = Ae^(2x) + Be^(3x) + 4,1,,0.01548,0.030721,0.0258,0.050136,0.041281,0.080857
+101,Undetermined coefficients,54,ay″ + by′ + cy = k e^(mx),solved,"Lecture 8, p. 11",y″ + 14y′ + 49y = 4e^(5x),y = e^(−7x)(A + Bx) + e^(5x)/36,2,,0.01548,0.030721,0.056761,0.108543,0.072241,0.139264
+102,Undetermined coefficients,55,ay″ + by′ + cy = power of x,homework,"Tutorial Sheet, Q1 (Lecture 8, p. 13)",y″ − 5y′ + 6y = x²,y = Ae^(2x) + Be^(3x) + x²/6 + 5x/18 + 19/108,3,,0.030961,0.060963,0.056761,0.106785,0.087722,0.167748
+103,Undetermined coefficients,56,ay″ + by′ + cy = k sin mx,homework,"Tutorial Sheet, Q2 (Lecture 8, p. 13)",y″ − 5y′ + 6y = 2 sin 4x,y = Ae^(2x) + Be^(3x) + (2 cos 4x − sin 4x)/25,3,,0.030961,0.060963,0.0258,0.049338,0.056761,0.1103
+104,Undetermined coefficients,54,ay″ + by′ + cy = k e^(mx),homework,"Tutorial Sheet, Q3 (Lecture 8, p. 13)",y″ + 6y′ + 9y = 2e^(2x),y = e^(−3x)(A + Bx) + 2e^(2x)/25,2,,0.030961,0.060963,0.041281,0.078301,0.072241,0.139264
+105,Undetermined coefficients,55,ay″ + by′ + cy = power of x,homework,"Tutorial Sheet, Q4 (Lecture 8, p. 13)",y″ − 2y′ + 5y = 5x + 3,y = eˣ(A cos 2x + B sin 2x) + x + 1,3,,0.030961,0.060963,0.056761,0.106785,0.087722,0.167748
+106,D-operator,57,F(D){e^(ax)},solved,"Lecture 8, p. 15",(D + D²){e^(ax)},e^(ax)(a + a²),0,,0.020056,0.03971,0.05482,0.104436,0.074876,0.144146
+107,D-operator,57,F(D){e^(ax)},solved,"Lecture 8, p. 15",(D² + 2D − 3){e^(ax)},e^(ax)(a² + 2a − 3),0,,0.020056,0.03971,0.05482,0.104436,0.074876,0.144146
+108,D-operator,58,F(D){e^(ax) V},solved,"Lecture 8, p. 16",(D² + D + 5){e^(ax) V},e^(ax)[(D + a)² + (D + a) + 5]{V},0,,0.020056,0.03971,0.094932,0.177044,0.114988,0.216754
+109,D-operator,58,F(D){e^(ax) V},solved,"Lecture 8, p. 17",(D + 4){e^(3x) x²},e^(3x)(7x² + 2x),1,,0.020056,0.03971,0.094932,0.177044,0.114988,0.216754
+110,D-operator,58,F(D){e^(ax) V},solved,"Lecture 8, p. 17",(D² + 2D − 3){e^(2x) sin x},e^(2x)(4 sin x + 6 cos x),1,,0.020056,0.03971,0.094932,0.177044,0.114988,0.216754
+111,D-operator,58,F(D){e^(ax) V},solved,"Lecture 8, p. 18",1/(D² − 8D + 16){e^(4x) x²},e^(4x) x⁴/12,1,,0.020056,0.03971,0.094932,0.177044,0.114988,0.216754
+112,D-operator,59,F(D²){sin ax or cos ax},solved,"Lecture 8, p. 19",(D² + 5){sin 4x},−11 sin 4x,0,,0.020056,0.03971,0.094932,0.177044,0.114988,0.216754
+113,D-operator,59,F(D²){sin ax or cos ax},solved,"Lecture 8, p. 19",1/(D² − 3){cos 2x},−(1/7) cos 2x,0,,0.020056,0.03971,0.094932,0.177044,0.114988,0.216754
+114,D-operator,59,F(D²){sin ax or cos ax},solved,"Lecture 8, p. 19",1/(D² + 4){sin 3x + cos 3x},−(1/5)(sin 3x + cos 3x),0,,0.020056,0.03971,0.094932,0.177044,0.114988,0.216754
+115,D-operator,59,F(D²){sin ax or cos ax},solved,"Lecture 8, p. 19",(2D² − 1){sin x},−3 sin x,0,,0.020056,0.03971,0.094932,0.177044,0.114988,0.216754
+116,D-operator,60,ay″ + by′ + cy = e^(mx),solved,"Lecture 8, p. 21",y″ + 4y′ + 3y = e^(2x),y = Ae^(−x) + Be^(−3x) + e^(2x)/15,2,,0.020056,0.03971,0.05482,0.104436,0.074876,0.144146
+117,D-operator,60,ay″ + by′ + cy = e^(mx),solved,"Lecture 8, p. 22",y″ + 6y′ + 9y = e^(2x),y = e^(−3x)(A + Bx) + e^(2x)/25,2,,0.020056,0.03971,0.05482,0.104436,0.074876,0.144146
+118,D-operator,61,ay″ + by′ + cy = sin mx,solved,"Lecture 8, p. 23",y″ + 3y′ + 2y = sin 2x,y = Ae^(−x) + Be^(−2x) − (3 cos 2x + sin 2x)/20,2,,0.020056,0.03971,0.034764,0.066925,0.05482,0.106635
+119,Basic integration,62,∫ sin² or cos²,exam,Exam,∫ sin²x dx,x/2 − (sin 2x)/4 + C,2,printed quiz,0.000082,0.000165,0.001481,0.002961,0.001564,0.003125

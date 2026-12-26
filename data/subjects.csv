@@ -1,0 +1,17 @@
+order,subject,main_group,only_a_step,pages,solved,homework,in_exams,copied,S,L,asked_in_mids,mids_that_could_ask,P_template_1,P_template_2,copy_rate_calculations,copy_rate_proofs,kind
+1,Direct integration,First order D.E.,no,5,6,0,0,0,0.055164,0.288559,0,7,0.064124,0.124136,0.5,,Not seen
+2,Separable,First order D.E.,no,3,2,0,5,1,0.024677,0.139224,3,7,0.364272,0.59585,0.285714,,Rotating
+3,Exact,First order D.E.,no,5,2,0,0,0,0.034111,0.187987,0,7,0.041775,0.081805,0.5,,Not seen
+4,Integrating factor (IF),First order D.E.,no,9,4,6,5,2,0.095084,0.450904,3,7,0.433534,0.679116,0.428571,,Rotating
+5,Bernoulli,First order D.E.,no,7,1,0,1,0,0.038282,0.2088,1,7,0.157511,0.290212,0.333333,,Rare
+6,Partial fractions,Partial fractions,yes,7,6,4,1,0,0.08565,0.415649,0,7,0.092367,0.176201,0.333333,,Method only
+7,Definition (proofs),Laplace transform,no,10,7,0,3,2,0.084012,0.409338,2,7,0.313186,0.528287,,0.714286,Rare
+8,Properties,Laplace transform,no,10,11,3,5,2,0.120854,0.538294,4,7,0.564065,0.809961,0.2,0.714286,Rotating
+9,Inverse Laplace,Laplace transform,no,8,7,4,9,2,0.095631,0.452889,7,7,0.87842,0.985218,0.272727,,Fixed
+10,Convolution,Laplace transform,no,4,2,0,4,3,0.029394,0.163902,4,7,0.480867,0.730501,0.666667,,Rotating
+11,Solving D.E.s by Laplace,Laplace transform,no,8,3,2,5,3,0.064052,0.32778,5,7,0.628396,0.86191,0.571429,,Rotating
+12,Simultaneous D.E.s,Laplace transform,no,8,2,1,0,0,0.053525,0.281124,0,0,0.281124,0.483217,0.5,,Not tested yet
+13,Homogeneous,Second order D.E.,no,6,3,0,0,0,0.044091,0.237046,0,0,0.237046,0.417901,0.5,,Not tested yet
+14,Undetermined coefficients,Second order D.E.,no,6,2,4,0,0,0.059881,0.309605,0,0,0.309605,0.523355,0.5,,Not tested yet
+15,D-operator,Second order D.E.,no,10,13,0,0,0,0.115591,0.521459,0,0,0.521459,0.770998,0.5,,Not tested yet
+16,Basic integration,Basic integration,yes,0,0,0,1,0,0,0.01,0,7,0.002222,0.00444,0,,Method only

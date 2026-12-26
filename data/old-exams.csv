@@ -1,0 +1,13 @@
+exam,kind,questions,question_numbers,subjects_asked,subjects_only_used_inside
+Handwritten page,mid,4,29 48 59 77,Bernoulli; Definition (proofs); Properties; Inverse Laplace,Integrating factor (IF); Partial fractions; Basic integration
+mid 4s+5,mid,4,9 78 85 90,Separable; Inverse Laplace; Convolution; Solving D.E.s by Laplace,Partial fractions; Properties; Basic integration
+mid s²+9s+6,mid,4,10 79 84 89,Separable; Inverse Laplace; Convolution; Solving D.E.s by Laplace,Partial fractions; Basic integration
+mid 5s²+8s−1,mid,4,24 46 80 92,Integrating factor (IF); Definition (proofs); Inverse Laplace; Solving D.E.s by Laplace,Partial fractions; Basic integration
+mid 3s+1,mid,4,25 59 81 84,Integrating factor (IF); Properties; Inverse Laplace; Convolution,Partial fractions; Basic integration
+Whiteboard mid,mid,5,11 63 82 86 91,Separable; Properties; Inverse Laplace; Convolution; Solving D.E.s by Laplace,Basic integration
+mid 7/12/2022,mid,6,27 64 65 75 83 93,Integrating factor (IF); Properties; Inverse Laplace; Solving D.E.s by Laplace,Partial fractions; Basic integration
+quiz on the handwritten page,quiz,1,23,Integrating factor (IF),
+quiz sin at,quiz,1,44,Definition (proofs),
+quiz s+4,quiz,1,76,Inverse Laplace,
+quiz IF and separable,quiz,2,8 26,Separable; Integrating factor (IF),
+printed quiz,quiz,3,12 40 119,Separable; Partial fractions; Basic integration,

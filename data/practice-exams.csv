@@ -1,0 +1,37 @@
+exam,template,kind,place,marks,subject,form_no,taken_as,bank_no,question,answer,overall_chance_of_the_form,exact_chance
+1,Template 1,most likely,Q1,10,Integrating factor (IF),9,new numbers,23,x y′ − y = x³ sin x,y = −x² cos x + x sin x + Cx,0.154059,
+1,Template 1,most likely,Q2,10,Inverse Laplace,39,new numbers,82,L⁻¹{(4s − 12)/(s² − 2s + 17)},eᵗ(4 cos 4t − 2 sin 4t),0.159419,
+1,Template 1,most likely,Q3,10,Convolution,42,exact,84,L⁻¹{1/(s²(s² + 1))} by convolution,t − sin t,0.200997,0.160289
+1,Template 1,most likely,Q4,10,Solving D.E.s by Laplace,47,exact,90,"y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",y = −3e^(3t) + t e^(3t) + 3e^(2t),0.207755,0.102595
+1,Template 1,most likely,Q5,10,D-operator,60,exact,116,y″ + 4y′ + 3y = e^(2x),y = Ae^(−x) + Be^(−3x) + e^(2x)/15,0.074876,0.020056
+1,Template 1,most likely,Q6,10,Separable,2,new numbers,11,"y′ = −4x/(y e^(x²)),  y(0) = 2",y = 2e^(−x²/2),0.108896,
+2,Template 1,random,Q1,10,Integrating factor (IF),8,exact,20,"y′ + y = e^(−x),  y(0) = 1",y = e^(−x)(x + 1),0.097201,0.023225
+2,Template 1,random,Q2,10,Inverse Laplace,35,new numbers,79,L⁻¹{(2s² − 11s + 12)/(s³ − 5s² + 6s)},2 + e^(2t) − e^(3t),0.098616,
+2,Template 1,random,Q3,10,Solving D.E.s by Laplace,45,new numbers,87,"y″ − 3y′ + 2y = 4t,  y(0) = 5, y′(0) = 7",y = 2t + 3 + 3e^(2t) − eᵗ,0.098178,
+2,Template 1,random,Q4,10,Simultaneous D.E.s,49,new numbers,94,"x′ + 3y = 5 cos 2t,  y′ + 3x = sin 2t,  x(0) = 0, y(0) = −1","x = sin 2t + e^(3t) − e^(−3t),  y = cos 2t − e^(3t) − e^(−3t)",0.23427,
+2,Template 1,random,Q5,10,D-operator,61,exact,118,y″ + 3y′ + 2y = sin 2x,y = Ae^(−x) + Be^(−2x) − (3 cos 2x + sin 2x)/20,0.05482,0.020056
+2,Template 1,random,Q6,10,Separable,4,new numbers,10,"y′ = y² + 9,  y(1) = 0",y = 3 tan(3(x − 1)),0.042884,
+3,Template 2,most likely,Q1A,5,Homogeneous,52,exact,99,y″ + y′ + y = 0,y = e^(−x/2)(A cos(√3x/2) + B sin(√3x/2)),0.127357,0.077454
+3,Template 2,most likely,Q1B,5,Undetermined coefficients,55,exact,102,y″ − 5y′ + 6y = x²,y = Ae^(2x) + Be^(3x) + x²/6 + 5x/18 + 19/108,0.167748,0.060963
+3,Template 2,most likely,Q2A,5,Inverse Laplace,38,new numbers,78,L⁻¹{(3s − 5)/((s − 1)²(s − 3))},−eᵗ + t eᵗ + e^(3t),0.250454,
+3,Template 2,most likely,Q2B,5,Separable,2,new numbers,7,"y′ = 4x y²,  y(0) = 1/4",y = 1/(4 − 2x²),0.205934,
+3,Template 2,most likely,Q3A,5,Solving D.E.s by Laplace,48,exact,91,"y′ − 5y = 0,  y(π) = 2",y = 2e^(5(t − π)),0.2681,0.194665
+3,Template 2,most likely,Q3B,5,Bernoulli,11,new numbers,29,y′ − (5/(2x))y = 6x y^(−1),y² = Cx⁵ − 4x²,0.236819,
+3,Template 2,most likely,Q4A,5,D-operator,58,exact,110,(D² + 2D − 3){e^(2x) sin x},e^(2x)(4 sin x + 6 cos x),0.216754,0.03971
+3,Template 2,most likely,Q4B,5,Properties,27,new numbers,62,Find L{6t² e^(−3t) cosh 3t},6/s³ + 6/(s + 6)³,0.137101,
+3,Template 2,most likely,Q5A,5,Integrating factor (IF),9,new numbers,24,x y′ − 3y = x³,y = x³ ln x + Cx³,0.284385,
+3,Template 2,most likely,Q5B,5,Convolution,43,exact,85,L⁻¹{1/(s(s + 3))} by convolution,(1 − e^(−3t))/3,0.349339,0.294885
+3,Template 2,most likely,Q6A,5,Inverse Laplace,39,new numbers,76,L⁻¹{(s + 2)/(s² − 4s + 20)},e^(2t)(cos 4t + sin 4t),0.293424,
+3,Template 2,most likely,Q6B,5,Definition (proofs),20,exact,43,Prove that L{e^(at)} = 1/(s − a),Proof in the lecture,0.090678,0.062894
+4,Template 2,random,Q1A,5,Integrating factor (IF),7,exact,15,"cos x · y′ + sin x · y = 1,  y(π) = 2",y = sin x − 2 cos x,0.103584,0.02309
+4,Template 2,random,Q1B,5,Properties,32,exact,59,"Prove that L{f(t)/t} = ∫ F(s) ds, from s to ∞",Proof in the lecture,0.117219,0.084473
+4,Template 2,random,Q2A,5,Inverse Laplace,41,new numbers,83,L⁻¹{8s/(s² + 16)²},t sin 4t,0.098834,
+4,Template 2,random,Q2B,5,Integrating factor (IF),10,new numbers,25,(x² + 3) y′ + 2xy = x,y = (x²/2 + C)/(x² + 3),0.108229,
+4,Template 2,random,Q3A,5,Inverse Laplace,36,new numbers,69,L⁻¹{4s/(s − 2)³},e^(2t)(4t + 4t²),0.080084,
+4,Template 2,random,Q3B,5,Homogeneous,50,new numbers,97,y″ − 3y′ − 4y = 0,y = Ae^(4x) + Be^(−x),0.127357,
+4,Template 2,random,Q4A,5,Separable,3,exact,8,sin x/(1 + y) · y′ = cos x,y = A sin x − 1,0.176468,0.10137
+4,Template 2,random,Q4B,5,Properties,28,exact,55,Prove that L{e^(at) f(t)} = F(s − a),Proof in the lecture,0.102739,0.084473
+4,Template 2,random,Q5A,5,Convolution,44,new numbers,86,L⁻¹{1/(s² + 9)²} by convolution,(sin 3t − 3t cos 3t)/54,0.076502,
+4,Template 2,random,Q5B,5,Undetermined coefficients,53,exact,100,y″ − 5y′ + 6y = 24,y = Ae^(2x) + Be^(3x) + 4,0.080857,0.030721
+4,Template 2,random,Q6A,5,Solving D.E.s by Laplace,46,new numbers,88,"y″ + 4y′ + 3y = 0,  y(0) = −3, y′(0) = 7",y = −e^(−t) − 2e^(−3t),0.186717,
+4,Template 2,random,Q6B,5,Undetermined coefficients,54,exact,104,y″ + 6y′ + 9y = 2e^(2x),y = e^(−3x)(A + Bx) + 2e^(2x)/25,0.139264,0.060963

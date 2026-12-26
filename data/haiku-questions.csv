@@ -1,0 +1,727 @@
+agent,team,template,kind,place,method_it_named,question,form_no,subject
+1,lectures only,Template 1,most likely,Q1,"first-order linear, integrating factor","x y′ + 3y = 12x², y(1) = 2",9,Integrating factor (IF)
+1,lectures only,Template 1,most likely,Q2,Bernoulli equation (n = 3),y′ − y = x y³,11,Bernoulli
+1,lectures only,Template 1,most likely,Q3,exact differential equation,(2xy + 3)dx + (x² − 1)dy = 0,6,Exact
+1,lectures only,Template 1,most likely,Q4,"Laplace transform IVP, distinct real roots","y″ − 4y′ + 3y = 2e^t,  y(0) = 1, y′(0) = 0",47,Solving D.E.s by Laplace
+1,lectures only,Template 1,most likely,Q5,"inverse Laplace, complete the square in denominator",L⁻¹{(2s + 5)/(s² + 6s + 13)},39,Inverse Laplace
+1,lectures only,Template 1,most likely,Q6,"D-operator, complementary function plus particular integral (Theorem III)",y″ + 2y′ + 5y = 4 cos 2x,61,D-operator
+1,lectures only,Template 1,random,Q1,direct integration,"y′ = e^(2x) + 3x²,  y(0) = 1",1,Direct integration
+1,lectures only,Template 1,random,Q2,separable variables,dy/dx = x(1 + y²),no known form,Separable
+1,lectures only,Template 1,random,Q3,Laplace of t times f(t) (multiplying by t),Find L{t² sin 2t},29,Properties
+1,lectures only,Template 1,random,Q4,"inverse Laplace, complex roots of denominator",L⁻¹{(3s − 2)/(s² − 4s + 13)},39,Inverse Laplace
+1,lectures only,Template 1,random,Q5,"second-order homogeneous, repeated root",4y″ − 4y′ + y = 0,51,Homogeneous
+1,lectures only,Template 1,random,Q6,simultaneous first-order ODEs with Laplace transform,"x′ + y = 1,  y′ − x = 0,  x(0) = 0, y(0) = 1",49,Simultaneous D.E.s
+1,lectures only,Template 2,most likely,Q1A,"first-order linear, integrating factor","x y′ + y = x², y(1) = 2",9,Integrating factor (IF)
+1,lectures only,Template 2,most likely,Q1B,exact differential equation,(2x + y)dx + (x + 2y)dy = 0,6,Exact
+1,lectures only,Template 2,most likely,Q2A,Bernoulli equation (n = 2),y′ + 3y = 6y²,11,Bernoulli
+1,lectures only,Template 2,most likely,Q2B,Laplace of t^2 times exponential (first shifting property),Find L{t² e^(−2t)},27,Properties
+1,lectures only,Template 2,most likely,Q3A,Laplace of f(t)/t (division by t),Find L{(1 − e^(−t))/t},31,Properties
+1,lectures only,Template 2,most likely,Q3B,"Laplace IVP, two distinct real roots","y″ + 4y′ + 3y = 2e^(−t),  y(0) = 1, y′(0) = 0",47,Solving D.E.s by Laplace
+1,lectures only,Template 2,most likely,Q4A,"inverse Laplace, complete the square",L⁻¹{(2s + 5)/(s² + 6s + 13)},39,Inverse Laplace
+1,lectures only,Template 2,most likely,Q4B,"second-order homogeneous, complex roots",y″ + 6y′ + 13y = 0,52,Homogeneous
+1,lectures only,Template 2,most likely,Q5A,"second-order homogeneous, repeated root",y″ − 4y′ + 4y = 0,51,Homogeneous
+1,lectures only,Template 2,most likely,Q5B,"D-operator, exponential right side (Theorem I)",y″ + 3y′ + 2y = e^(3x),60,D-operator
+1,lectures only,Template 2,most likely,Q6A,inverse Laplace by convolution theorem,L⁻¹{1/(s(s² + 9))} by convolution,no known form,Convolution
+1,lectures only,Template 2,most likely,Q6B,Prove the Laplace transform of a derivative-type identity,Prove that L{sinh at} = a/(s² − a²),23,Definition (proofs)
+1,lectures only,Template 2,random,Q1A,"first-order linear, integrating factor","y′ + (2/x)y = 3x,  y(1) = 1",9,Integrating factor (IF)
+1,lectures only,Template 2,random,Q1B,exact differential equation,(y cos x + 2x e^y)dx + (sin x + x² e^y)dy = 0,6,Exact
+1,lectures only,Template 2,random,Q2A,"separable variables, exponential","dy/dx = e^(x − y),  y(0) = 0",no known form,Separable
+1,lectures only,Template 2,random,Q2B,Bernoulli equation (n = 3),y′ − y = x y³,11,Bernoulli
+1,lectures only,Template 2,random,Q3A,Laplace of t times cosine,Find L{t cos 2t},29,Properties
+1,lectures only,Template 2,random,Q3B,prove division-by-t rule,Prove that L{f(t)/t} = ∫ₛ^∞ F(s) ds,32,Properties
+1,lectures only,Template 2,random,Q4A,Laplace IVP with sine forcing,"y″ + y = 2 cos t,  y(0) = 0, y′(0) = 1",no known form,Solving D.E.s by Laplace
+1,lectures only,Template 2,random,Q4B,"inverse Laplace, two real roots of denominator",L⁻¹{(s + 2)/(s² − 2s − 3)},35,Inverse Laplace
+1,lectures only,Template 2,random,Q5A,"second-order homogeneous, repeated root",y″ + 2y′ + y = 0,51,Homogeneous
+1,lectures only,Template 2,random,Q5B,"second-order homogeneous, complex roots",y″ + 4y′ + 13y = 0,52,Homogeneous
+1,lectures only,Template 2,random,Q6A,"D-operator, exponential right side (Theorem I)",(D² − 4D + 3)y = 5e^(2x),60,D-operator
+1,lectures only,Template 2,random,Q6B,inverse Laplace by convolution theorem,L⁻¹{1/(s²(s² + 4))} by convolution,42,Convolution
+2,lectures only,Template 1,most likely,Q1,"first-order linear ODE, integrating factor, with initial condition","y′ + 3y = 2e^(−x),  y(0) = 1",8,Integrating factor (IF)
+2,lectures only,Template 1,most likely,Q2,"exact differential equation, find F(x,y) and the general solution",(4x + 3y)dx + (3x + 2y)dy = 0,6,Exact
+2,lectures only,Template 1,most likely,Q3,Laplace transform solution of a 2nd order IVP,"y″ + 3y′ + 2y = 4e^(−t),  y(0) = 0, y′(0) = 1",47,Solving D.E.s by Laplace
+2,lectures only,Template 1,most likely,Q4,inverse Laplace by partial fractions / completing the square,L⁻¹{(2s + 1)/(s² + 6s + 13)},39,Inverse Laplace
+2,lectures only,Template 1,most likely,Q5,"2nd order non-homogeneous, undetermined coefficients (D-operator)",y″ + 2y′ + 5y = 10 sin x,56,Undetermined coefficients
+2,lectures only,Template 1,most likely,Q6,Laplace of a product with t and an exponential shift,Find L{t e^(2t) cos 3t},27,Properties
+2,lectures only,Template 1,random,Q1,"Bernoulli equation (n = 3), substitution v = y^(1−n)",y′ − y = x y³,11,Bernoulli
+2,lectures only,Template 1,random,Q2,"separable variables, then integrate both sides",dy/dx = (y + 1) sin x,3,Separable
+2,lectures only,Template 1,random,Q3,direct integration with an initial condition,"dy/dx = e^(2x) + 6x,  y(0) = 1",1,Direct integration
+2,lectures only,Template 1,random,Q4,"Laplace of t^n times exponential (multiplying by t^n, derivative of F(s))",Find L{t³ e^(−2t)},27,Properties
+2,lectures only,Template 1,random,Q5,inverse Laplace by the convolution theorem,L⁻¹{1/(s(s² + 9))} by convolution,no known form,Convolution
+2,lectures only,Template 1,random,Q6,"2nd order homogeneous, complex conjugate roots",4y″ + 4y′ + 17y = 0,52,Homogeneous
+2,lectures only,Template 2,most likely,Q1A,proof of Laplace transform of exponential from the definition,Prove that L{e^(at)} = 1/(s − a),20,Definition (proofs)
+2,lectures only,Template 2,most likely,Q1B,"Laplace of t times hyperbolic sine (multiplying by t, differentiating F(s))",Find L{t sinh 2t},29,Properties
+2,lectures only,Template 2,most likely,Q2A,"inverse Laplace, partial fractions with distinct linear factors",L⁻¹{(3s + 1)/(s² − 3s − 4)},35,Inverse Laplace
+2,lectures only,Template 2,most likely,Q2B,"inverse Laplace, shifted completed square (e^(−2t) times cos and sin)",L⁻¹{(s + 2)/(s² + 6s + 10)},39,Inverse Laplace
+2,lectures only,Template 2,most likely,Q3A,"linear first-order ODE with variable coefficient, integrating factor","x y′ + 3y = 12x²,  y(1) = 2",9,Integrating factor (IF)
+2,lectures only,Template 2,most likely,Q3B,Bernoulli equation with n = 2,y′ + 2y = 4x y²,11,Bernoulli
+2,lectures only,Template 2,most likely,Q4A,exact differential equation check and solution,(4x + y)dx + (x − 6y)dy = 0,6,Exact
+2,lectures only,Template 2,most likely,Q4B,2nd order homogeneous with repeated root,y″ − 4y′ + 4y = 0,51,Homogeneous
+2,lectures only,Template 2,most likely,Q5A,undetermined coefficients for a quadratic forcing term,y″ − 3y′ + 2y = 4x²,55,Undetermined coefficients
+2,lectures only,Template 2,most likely,Q5B,"D-operator, particular integral of a cosine forcing term (Theorem III)",(D² + 4D + 5)y = 3 cos x,61,D-operator
+2,lectures only,Template 2,most likely,Q6A,Laplace solution of a 2nd order IVP with exponential forcing,"y″ + 3y′ + 2y = 2e^(−t),  y(0) = 0, y′(0) = 1",47,Solving D.E.s by Laplace
+2,lectures only,Template 2,most likely,Q6B,Laplace solution of a simultaneous first-order system,"x′ + y = 1,  y′ − x = 0,  x(0) = 0, y(0) = 1",49,Simultaneous D.E.s
+2,lectures only,Template 2,random,Q1A,Laplace of t squared times exponential (multiplying by t^2),Find L{t² e^(−3t)},27,Properties
+2,lectures only,Template 2,random,Q1B,Laplace of exponential times cosine (shifting property),Find L{e^(2t) cos 5t},27,Properties
+2,lectures only,Template 2,random,Q2A,"inverse Laplace by convolution, quadratic factor",L⁻¹{1/(s(s² + 4))} by convolution,no known form,Convolution
+2,lectures only,Template 2,random,Q2B,"inverse Laplace, complete the square in the denominator",L⁻¹{(4s − 2)/(s² − 2s + 5)},39,Inverse Laplace
+2,lectures only,Template 2,random,Q3A,"first-order linear ODE, integrating factor, exponential forcing",y′ − 2y = e^(3x),8,Integrating factor (IF)
+2,lectures only,Template 2,random,Q3B,separable variables with a rational function of x,dy/dx = x²/(y(1 + x³)),2,Separable
+2,lectures only,Template 2,random,Q4A,direct integration with an exponential term and an initial condition,"dy/dx = 6x² − e^(−x),  y(0) = 2",1,Direct integration
+2,lectures only,Template 2,random,Q4B,exact differential equation with trigonometric M and N,(y cos x + 2x)dx + (sin x − 3y²)dy = 0,6,Exact
+2,lectures only,Template 2,random,Q5A,"2nd order homogeneous, equal roots of auxiliary equation",9y″ − 6y′ + y = 0,51,Homogeneous
+2,lectures only,Template 2,random,Q5B,"D-operator, exponential forcing with a difference of squares operator",(D² − 1)y = 5e^(3x),60,D-operator
+2,lectures only,Template 2,random,Q6A,Laplace solution of a 2nd order IVP with exponential forcing and two roots,"y″ − y′ − 2y = 4e^(−t),  y(0) = 0, y′(0) = 3",47,Solving D.E.s by Laplace
+2,lectures only,Template 2,random,Q6B,Laplace solution of a simultaneous system with an exponential forcing,"x′ − y = e^t,  y′ + x = 0,  x(0) = 1, y(0) = 0",49,Simultaneous D.E.s
+3,lectures only,Template 1,most likely,Q1,first-order Bernoulli equation,y′ + y = e^x y³,11,Bernoulli
+3,lectures only,Template 1,most likely,Q2,exact differential equation,(2xy + 3)dx + (x² + 4y)dy = 0,6,Exact
+3,lectures only,Template 1,most likely,Q3,Laplace transform by shifting property,Find L{e^(−2t)(3t + sin 4t)},27,Properties
+3,lectures only,Template 1,most likely,Q4,inverse Laplace by partial fractions (distinct linear factors),L⁻¹{(3s + 7)/(s² + 3s − 10)},35,Inverse Laplace
+3,lectures only,Template 1,most likely,Q5,2nd-order ODE solved by Laplace transform with initial conditions,"y″ − 3y′ + 2y = e^(−t),  y(0) = 0, y′(0) = 1",47,Solving D.E.s by Laplace
+3,lectures only,Template 1,most likely,Q6,"2nd-order non-homogeneous ODE, D-operator / undetermined coefficients",y″ + 4y′ + 4y = 6e^(3x),54,Undetermined coefficients
+3,lectures only,Template 1,random,Q1,"first-order linear ODE, integrating factor with initial condition","x y′ + y = 4x³,  y(1) = 3",9,Integrating factor (IF)
+3,lectures only,Template 1,random,Q2,separable first-order ODE with initial condition,"e^y dy/dx = 2x,  y(0) = 0",no known form,Separable
+3,lectures only,Template 1,random,Q3,Laplace transform of t² times sine (multiplication by t²),Find L{t² sin 2t},29,Properties
+3,lectures only,Template 1,random,Q4,prove a Laplace transform by the definition (shifting),Prove that L{t e^(at)} = 1/(s − a)²,no known form,Properties
+3,lectures only,Template 1,random,Q5,inverse Laplace by the convolution theorem,L⁻¹{1/(s(s² + 9))},no known form,Convolution
+3,lectures only,Template 1,random,Q6,simultaneous first-order ODEs solved by Laplace transform,"x′ − y = 2t,  y′ + x = 0,  x(0) = 0, y(0) = 1",49,Simultaneous D.E.s
+3,lectures only,Template 2,most likely,Q1A,direct integration method with initial condition,"y′ = 6x² − 4 sin x,  y(0) = 2",1,Direct integration
+3,lectures only,Template 2,most likely,Q1B,integrating factor method (linear first-order ODE),y′ + 4y = e^(−x),8,Integrating factor (IF)
+3,lectures only,Template 2,most likely,Q2A,separable method,dy/dx = x e^(−y),no known form,Separable
+3,lectures only,Template 2,most likely,Q2B,exact differential equation,(3x² + 4xy)dx + (2x² + 2y)dy = 0,6,Exact
+3,lectures only,Template 2,most likely,Q3A,prove a Laplace property (shifting: L{e^(at) f(t)} = F(s − a)),Prove that L{e^(at) f(t)} = F(s − a),28,Properties
+3,lectures only,Template 2,most likely,Q3B,Laplace transform of t times sine (multiplication by t),Find L{t sin 3t},29,Properties
+3,lectures only,Template 2,most likely,Q4A,inverse Laplace by partial fractions (distinct linear factors),L⁻¹{(5s − 1)/(s² − s − 6)},35,Inverse Laplace
+3,lectures only,Template 2,most likely,Q4B,inverse Laplace by completing the square,L⁻¹{(2s + 3)/(s² + 6s + 13)},39,Inverse Laplace
+3,lectures only,Template 2,most likely,Q5A,"2nd-order homogeneous ODE, complex roots",y″ + 2y′ + 5y = 0,52,Homogeneous
+3,lectures only,Template 2,most likely,Q5B,"2nd-order non-homogeneous ODE, undetermined coefficients",y″ + 3y′ + 2y = 4 cos x,56,Undetermined coefficients
+3,lectures only,Template 2,most likely,Q6A,2nd-order ODE solved by Laplace transform with initial conditions,"y″ + y′ − 2y = 4e^t,  y(0) = 0, y′(0) = 3",47,Solving D.E.s by Laplace
+3,lectures only,Template 2,most likely,Q6B,simultaneous first-order ODEs solved by Laplace transform,"x′ = 3x − y,  y′ = x + y,  x(0) = 1, y(0) = 0",no known form,Simultaneous D.E.s
+3,lectures only,Template 2,random,Q1A,Bernoulli equation,y′ − y = x y²,11,Bernoulli
+3,lectures only,Template 2,random,Q1B,direct integration with initial condition,"y′ = 2x + e^(3x),  y(0) = 1",1,Direct integration
+3,lectures only,Template 2,random,Q2A,exact differential equation,(y cos x + 2x)dx + (sin x − 3)dy = 0,6,Exact
+3,lectures only,Template 2,random,Q2B,separable method,dy/dx = (2x + 1)/(3y²),2,Separable
+3,lectures only,Template 2,random,Q3A,Laplace transform of t times hyperbolic sine,Find L{t sinh 3t},29,Properties
+3,lectures only,Template 2,random,Q3B,prove a Laplace property (multiplication by t: L{t f(t)} = −F′(s)),Prove that L{t f(t)} = −F′(s),30,Properties
+3,lectures only,Template 2,random,Q4A,inverse Laplace by partial fractions (repeated linear factor),L⁻¹{(s + 5)/(s − 1)²},no known form,Inverse Laplace
+3,lectures only,Template 2,random,Q4B,inverse Laplace by the convolution theorem,L⁻¹{1/(s(s² + 16))},no known form,Convolution
+3,lectures only,Template 2,random,Q5A,"2nd-order homogeneous ODE, repeated root",4y″ + 12y′ + 9y = 0,51,Homogeneous
+3,lectures only,Template 2,random,Q5B,"2nd-order non-homogeneous ODE, D-operator with exponential forcing",(D² + 3D + 2)y = e^(−4x),60,D-operator
+3,lectures only,Template 2,random,Q6A,2nd-order ODE solved by Laplace transform with initial conditions,"y″ + 5y′ + 6y = 2e^(−t),  y(0) = 1, y′(0) = 0",47,Solving D.E.s by Laplace
+3,lectures only,Template 2,random,Q6B,simultaneous first-order ODEs solved by Laplace transform,"x′ + y = 2 cos t,  y′ − x = 0,  x(0) = 1, y(0) = 0",49,Simultaneous D.E.s
+4,lectures only,Template 1,most likely,Q1,"first order linear ODE, integrating factor","x y′ + 2y = 8x,  y(1) = 5",9,Integrating factor (IF)
+4,lectures only,Template 1,most likely,Q2,Bernoulli equation (n = 3),y′ − y = x y³,11,Bernoulli
+4,lectures only,Template 1,most likely,Q3,exact differential equation,(4x + y) dx + (x − 2y) dy = 0,6,Exact
+4,lectures only,Template 1,most likely,Q4,Laplace transform of t² times exponential (shifting property),Find L{t² e^(−2t)},27,Properties
+4,lectures only,Template 1,most likely,Q5,inverse Laplace by partial fractions (complete the square),L⁻¹{(2s + 3)/(s² + 4s + 13)},39,Inverse Laplace
+4,lectures only,Template 1,most likely,Q6,2nd order non-homogeneous ODE solved with Laplace transform,"y″ − 4y′ + 3y = e^(2t),  y(0) = 0,  y′(0) = 1",47,Solving D.E.s by Laplace
+4,lectures only,Template 1,random,Q1,direct integration of y′ = f(x),"y′ = x e^(−x),  y(0) = 0",1,Direct integration
+4,lectures only,Template 1,random,Q2,separable variables,"dy/dx = x² (y − 1),  y(0) = 3",3,Separable
+4,lectures only,Template 1,random,Q3,Laplace of f(t) divided by t (division property),Find L{(1 − cos 2t)/t},31,Properties
+4,lectures only,Template 1,random,Q4,inverse Laplace by partial fractions (distinct linear factors),L⁻¹{(3s − 1)/(s² − 3s + 2)},35,Inverse Laplace
+4,lectures only,Template 1,random,Q5,2nd order homogeneous ODE with repeated roots,y″ + 6y′ + 9y = 0,51,Homogeneous
+4,lectures only,Template 1,random,Q6,proof: Laplace transform of a derivative,Prove that L{f′(t)} = sF(s) − f(0),no known form,Properties
+4,lectures only,Template 2,most likely,Q1A,"first order linear ODE, integrating factor",y′ + 4y = e^(−2x),8,Integrating factor (IF)
+4,lectures only,Template 2,most likely,Q1B,separable variables,y′ = x² (1 + y),3,Separable
+4,lectures only,Template 2,most likely,Q2A,exact differential equation,(2xy + 3) dx + (x² + 4y) dy = 0,6,Exact
+4,lectures only,Template 2,most likely,Q2B,Bernoulli equation (n = 2),y′ + y = x y²,11,Bernoulli
+4,lectures only,Template 2,most likely,Q3A,Laplace transform of t times a cosine (multiplying by t),Find L{t cos 3t},29,Properties
+4,lectures only,Template 2,most likely,Q3B,Laplace transform of exponential times hyperbolic cosine (shifting),Find L{e^(−t) cosh 3t},27,Properties
+4,lectures only,Template 2,most likely,Q4A,inverse Laplace by partial fractions (complete the square),L⁻¹{(s + 5)/(s² + 6s + 10)},39,Inverse Laplace
+4,lectures only,Template 2,most likely,Q4B,inverse Laplace by convolution theorem,L⁻¹{1/(s²(s + 1))} by convolution,no known form,Convolution
+4,lectures only,Template 2,most likely,Q5A,"2nd order homogeneous ODE, complex roots",y″ − 4y′ + 13y = 0,52,Homogeneous
+4,lectures only,Template 2,most likely,Q5B,undetermined coefficients (D-operator),y″ + 3y′ + 2y = 6e^x,54,Undetermined coefficients
+4,lectures only,Template 2,most likely,Q6A,2nd order ODE with initial conditions via Laplace transform,"y″ + 4y′ + 4y = 2e^(−t),  y(0) = 1,  y′(0) = 0",47,Solving D.E.s by Laplace
+4,lectures only,Template 2,most likely,Q6B,simultaneous first order ODEs via Laplace transform,"x′ − y = e^t,  y′ + x = 0,  x(0) = 0,  y(0) = 1",49,Simultaneous D.E.s
+4,lectures only,Template 2,random,Q1A,direct integration of y′ = f(x),"dy/dx = 6x e^(x²),  y(0) = 1",1,Direct integration
+4,lectures only,Template 2,random,Q1B,separable variables,"dy/dx = (x − 1)/(y + 2),  y(1) = 0",no known form,Separable
+4,lectures only,Template 2,random,Q2A,"first order linear ODE, integrating factor","y′ + (2/x) y = x,  y(1) = 2",9,Integrating factor (IF)
+4,lectures only,Template 2,random,Q2B,Bernoulli equation (n = 2),y′ − y = e^x y²,11,Bernoulli
+4,lectures only,Template 2,random,Q3A,Laplace transform of t squared times cosine,Find L{t² cos 2t},29,Properties
+4,lectures only,Template 2,random,Q3B,Laplace transform of a quotient by t (division by t),Find L{sin 3t / t},31,Properties
+4,lectures only,Template 2,random,Q4A,inverse Laplace by partial fractions (distinct linear factors),L⁻¹{(3s − 1)/(s² − 3s + 2)},35,Inverse Laplace
+4,lectures only,Template 2,random,Q4B,inverse Laplace by partial fractions (linear times quadratic),L⁻¹{s/((s² + 9)(s + 1))},40,Inverse Laplace
+4,lectures only,Template 2,random,Q5A,"2nd order homogeneous ODE, repeated root",y″ + 6y′ + 9y = 0,51,Homogeneous
+4,lectures only,Template 2,random,Q5B,"undetermined coefficients (D-operator, exponential right side)",y″ − y′ − 2y = 8e^(3x),54,Undetermined coefficients
+4,lectures only,Template 2,random,Q6A,2nd order ODE with initial conditions via Laplace transform,"y″ − y′ − 2y = 0,  y(0) = 3,  y′(0) = 0",46,Solving D.E.s by Laplace
+4,lectures only,Template 2,random,Q6B,simultaneous first order ODEs via Laplace transform,"x′ = 2x + y,  y′ = x + 2y,  x(0) = 1,  y(0) = 0",no known form,Simultaneous D.E.s
+5,lectures only,Template 1,most likely,Q1,"first-order linear ODE, integrating factor","x y′ + 3y = x²,  y(1) = 2",9,Integrating factor (IF)
+5,lectures only,Template 1,most likely,Q2,Bernoulli equation,y′ + y = x y³,11,Bernoulli
+5,lectures only,Template 1,most likely,Q3,Laplace transform of t² f(t) (multiplying by t^n),Find L{t² sin 2t},29,Properties
+5,lectures only,Template 1,most likely,Q4,"inverse Laplace, completing the square then shifting",L⁻¹{(s + 5)/(s² + 6s + 13)},39,Inverse Laplace
+5,lectures only,Template 1,most likely,Q5,second-order ODE solved with Laplace transform,"y″ + 5y′ + 6y = 2e^(−t),   y(0) = 0,  y′(0) = 1",47,Solving D.E.s by Laplace
+5,lectures only,Template 1,most likely,Q6,"D-operator, particular integral for sin forcing (Theorem III)",(D² + 2D + 5)y = 10 sin 2x,61,D-operator
+5,lectures only,Template 1,random,Q1,direct integration with initial condition,"y′ = 6x² − 2 sin x,  y(0) = 3",1,Direct integration
+5,lectures only,Template 1,random,Q2,separable variables,dy/dx = x²(1 + y²),no known form,Separable
+5,lectures only,Template 1,random,Q3,exact differential equation,(2xy + 1) dx + (x² + 3y²) dy = 0,6,Exact
+5,lectures only,Template 1,random,Q4,Laplace transform of an integral (division by s rule),L{∫₀ᵗ u e^(−u) du},33,Inverse Laplace + Properties
+5,lectures only,Template 1,random,Q5,simultaneous first-order ODEs by Laplace transform,"x′ + y = 0,   y′ − x = 0,   x(0) = 1,  y(0) = 2",49,Simultaneous D.E.s
+5,lectures only,Template 1,random,Q6,"undetermined coefficients, cosine forcing",y″ + y = 3 cos 2x,56,Undetermined coefficients
+5,lectures only,Template 2,most likely,Q1A,Laplace transform of t f(t) (differentiating the transform),Find L{t sin 3t},29,Properties
+5,lectures only,Template 2,most likely,Q1B,"inverse Laplace by partial fractions, distinct linear factors",L⁻¹{5/(s² − 2s − 3)},35,Inverse Laplace
+5,lectures only,Template 2,most likely,Q2A,"first-order linear ODE, integrating factor",y′ − 2y = e^(3x),8,Integrating factor (IF)
+5,lectures only,Template 2,most likely,Q2B,separable variables,dy/dx = x/y²,2,Separable
+5,lectures only,Template 2,most likely,Q3A,exact differential equation,(3x² − y) dx + (2y − x) dy = 0,6,Exact
+5,lectures only,Template 2,most likely,Q3B,"second-order homogeneous, auxiliary equation","y″ − y′ − 2y = 0,   y(0) = 1,  y′(0) = 0",50,Homogeneous
+5,lectures only,Template 2,most likely,Q4A,Laplace transform proof using derivative of transform,Prove that L{t sin at} = 2as/(s² + a²)²,no known form,Properties
+5,lectures only,Template 2,most likely,Q4B,"inverse Laplace, completing the square (shifting)",L⁻¹{(s − 1)/(s² − 4s + 13)},39,Inverse Laplace
+5,lectures only,Template 2,most likely,Q5A,"D-operator, exponential forcing (Theorem I)",(D² + 3D + 2)y = 5e^(3x),60,D-operator
+5,lectures only,Template 2,most likely,Q5B,"D-operator, sine forcing (Theorem III)",y″ + 2y′ + 2y = 4 sin x,61,D-operator
+5,lectures only,Template 2,most likely,Q6A,inverse Laplace of 1/(s(s² + a²)) via integral rule or convolution,L⁻¹{1/(s(s² + 4))},37,Inverse Laplace
+5,lectures only,Template 2,most likely,Q6B,Bernoulli equation,y′ − y = x y²,11,Bernoulli
+5,lectures only,Template 2,random,Q1A,"Laplace transform, shifting property with t²",Find L{t² e^(−t)},27,Properties
+5,lectures only,Template 2,random,Q1B,"inverse Laplace, partial fractions with repeated factor",L⁻¹{(s + 2)/(s²(s + 1))},38,Inverse Laplace
+5,lectures only,Template 2,random,Q2A,direct integration with initial condition,"y′ = e^(2x) + cos x,  y(0) = 1",1,Direct integration
+5,lectures only,Template 2,random,Q2B,separable variables,dy/dx = y cos x,2,Separable
+5,lectures only,Template 2,random,Q3A,exact differential equation,(y cos x + 2x) dx + (sin x − 3y²) dy = 0,6,Exact
+5,lectures only,Template 2,random,Q3B,"first-order linear ODE, integrating factor","y′ + y/x = x²,  y(1) = 0",9,Integrating factor (IF)
+5,lectures only,Template 2,random,Q4A,Laplace transform of an integral (integral rule),L{∫₀ᵗ (u + 1) du},33,Inverse Laplace + Properties
+5,lectures only,Template 2,random,Q4B,Laplace transform proof of shifting for cosine,Prove that L{e^(at) cos bt} = (s − a)/((s − a)² + b²),no known form,Properties
+5,lectures only,Template 2,random,Q5A,simultaneous ODEs by Laplace transform,"x′ − y = e^(−t),   y′ + x = 0,   x(0) = 0,  y(0) = 1",49,Simultaneous D.E.s
+5,lectures only,Template 2,random,Q5B,second-order non-homogeneous ODE by Laplace transform,"y″ + 4y = 4t,   y(0) = 0,  y′(0) = 2",45,Solving D.E.s by Laplace
+5,lectures only,Template 2,random,Q6A,"D-operator, exponential times polynomial (Theorem II)",(D² − 4D + 3)y = x e^(2x),no known form,D-operator
+5,lectures only,Template 2,random,Q6B,"undetermined coefficients, cosine forcing with repeated root",y″ + 6y′ + 9y = 2 cos 3x,56,Undetermined coefficients
+6,lectures only,Template 1,most likely,Q1,first-order linear ODE: integrating factor,"x y′ + 3y = 12x²,  y(1) = 5",9,Integrating factor (IF)
+6,lectures only,Template 1,most likely,Q2,Bernoulli equation with n = 2,y′ + 4y = 2y²,11,Bernoulli
+6,lectures only,Template 1,most likely,Q3,inverse Laplace by partial fractions (distinct linear factors),L⁻¹{(3s + 5)/(s² + 2s − 3)},35,Inverse Laplace
+6,lectures only,Template 1,most likely,Q4,solve 2nd-order IVP with Laplace transform,"y″ − 3y′ + 2y = 4e^(−t),  y(0) = 1, y′(0) = 0",47,Solving D.E.s by Laplace
+6,lectures only,Template 1,most likely,Q5,"2nd-order homogeneous, complex conjugate roots",y″ − 4y′ + 13y = 0,52,Homogeneous
+6,lectures only,Template 1,most likely,Q6,prove a transform from the definition,Prove that L{sinh at} = a/(s² − a²),23,Definition (proofs)
+6,lectures only,Template 1,random,Q1,direct integration with initial condition,"y′ = 3e^(2x) + x,  y(0) = 1",1,Direct integration
+6,lectures only,Template 1,random,Q2,separable variables,y′ = x(1 + y²),no known form,Separable
+6,lectures only,Template 1,random,Q3,exact differential equation,(y cos x + 2x) dx + (sin x − 3) dy = 0,6,Exact
+6,lectures only,Template 1,random,Q4,inverse Laplace by completing the square,L⁻¹{(2s + 3)/(s² + 4s + 13)},39,Inverse Laplace
+6,lectures only,Template 1,random,Q5,Laplace transform with multiplication by t and a shift,L{t e^(−2t) sin 4t},27,Properties
+6,lectures only,Template 1,random,Q6,"D-operator particular integral, forcing cos 2x",y″ + 2y′ + 5y = 10 cos 2x,61,D-operator
+6,lectures only,Template 2,most likely,Q1A,prove L{f} from the definition (constant function),Prove that L{1} = 1/s,18,Definition (proofs)
+6,lectures only,Template 2,most likely,Q1B,prove L{f} from the definition (power function),Prove that L{t} = 1/s²,19,Definition (proofs)
+6,lectures only,Template 2,most likely,Q2A,first shifting theorem with t^n,Find L{t³ e^t},27,Properties
+6,lectures only,Template 2,most likely,Q2B,shifting theorem with sine,Find L{e^(−2t) sin 5t},27,Properties
+6,lectures only,Template 2,most likely,Q3A,inverse Laplace by partial fractions,L⁻¹{(s + 1)/(s² − 7s + 6)},35,Inverse Laplace
+6,lectures only,Template 2,most likely,Q3B,inverse Laplace by convolution,L⁻¹{1/(s²(s² + 1))},42,Convolution
+6,lectures only,Template 2,most likely,Q4A,first-order linear ODE: integrating factor,"y′ + y = x,  y(0) = 2",8,Integrating factor (IF)
+6,lectures only,Template 2,most likely,Q4B,Bernoulli equation with n = 2,y′ + 2y = 3y²,11,Bernoulli
+6,lectures only,Template 2,most likely,Q5A,exact differential equation,(3x² + 2y) dx + 2x dy = 0,6,Exact
+6,lectures only,Template 2,most likely,Q5B,separable variables,y′ = xy²,2,Separable
+6,lectures only,Template 2,most likely,Q6A,"2nd-order non-homogeneous, undetermined coefficients (polynomial forcing)",y″ − 5y′ + 6y = x²,55,Undetermined coefficients
+6,lectures only,Template 2,most likely,Q6B,"2nd-order non-homogeneous, undetermined coefficients (exponential forcing, repeated root)",y″ + 14y′ + 49y = 4e^(5x),54,Undetermined coefficients
+6,lectures only,Template 2,random,Q1A,Laplace of t² times exponential (shifting theorem),Find L{t² e^(−3t)},27,Properties
+6,lectures only,Template 2,random,Q1B,Laplace of a power of t,Find L{t⁴},no known form,Properties
+6,lectures only,Template 2,random,Q2A,Laplace of t times sine (multiplication by t),Find L{t sin 3t},29,Properties
+6,lectures only,Template 2,random,Q2B,Laplace of an integral (integration rule),Find L{∫₀ᵗ cos 3u du},33,Inverse Laplace + Properties
+6,lectures only,Template 2,random,Q3A,inverse Laplace by completing the square,L⁻¹{(4s + 1)/(s² + 2s + 5)},39,Inverse Laplace
+6,lectures only,Template 2,random,Q3B,inverse Laplace with the integral rule,L⁻¹{2/(s(s² + 4))},37,Inverse Laplace
+6,lectures only,Template 2,random,Q4A,first-order linear ODE: integrating factor,y′ − 2y = e^(3x),8,Integrating factor (IF)
+6,lectures only,Template 2,random,Q4B,"first-order linear ODE in x y′ + y form, integrating factor","x y′ + y = 3x,  y(1) = 2",9,Integrating factor (IF)
+6,lectures only,Template 2,random,Q5A,separable variables,e^y y′ = 2x,no known form,Separable
+6,lectures only,Template 2,random,Q5B,exact differential equation,(2xy + 1) dx + (x² − 1) dy = 0,6,Exact
+6,lectures only,Template 2,random,Q6A,"D-operator particular integral, exponential forcing",(D² − 4D + 3)y = e^(2x),60,D-operator
+6,lectures only,Template 2,random,Q6B,"D-operator particular integral, sine forcing (Theorem III)",(D² + 4)y = 8 sin x,61,D-operator
+7,lectures only,Template 1,most likely,Q1,exact differential equation,(4x + 5y) dx + (5x + 6y) dy = 0,6,Exact
+7,lectures only,Template 1,most likely,Q2,"integrating factor, linear first order","x y′ + y = x²,  y(1) = 2",9,Integrating factor (IF)
+7,lectures only,Template 1,most likely,Q3,Bernoulli equation,y′ − y = x y³,11,Bernoulli
+7,lectures only,Template 1,most likely,Q4,Laplace transform solution of a second-order ODE with initial conditions,"y″ − 4y′ + 3y = 6e^(−t),  y(0) = 0,  y′(0) = 1",47,Solving D.E.s by Laplace
+7,lectures only,Template 1,most likely,Q5,inverse Laplace by partial fractions,L⁻¹{(2s − 1)/((s − 1)(s + 2))},35,Inverse Laplace
+7,lectures only,Template 1,most likely,Q6,"undetermined coefficients, complex roots",y″ + 2y′ + 5y = 10 cos x,56,Undetermined coefficients
+7,lectures only,Template 1,random,Q1,direct integration with initial condition,"y′ = 6x² − 4 sin x,  y(0) = 2",1,Direct integration
+7,lectures only,Template 1,random,Q2,separable variables,y′ = x(1 + y),3,Separable
+7,lectures only,Template 1,random,Q3,Laplace transform by definition,Prove that L{t³} = 6/s⁴,no known form,Definition (proofs)
+7,lectures only,Template 1,random,Q4,shifting property,Find L{t³ e^(−2t)},27,Properties
+7,lectures only,Template 1,random,Q5,"second-order homogeneous, repeated root",4y″ − 4y′ + y = 0,51,Homogeneous
+7,lectures only,Template 1,random,Q6,simultaneous ODE by Laplace transform,"x′ + 2y = 0,  y′ − 2x = 0,  x(0) = 1, y(0) = 0",49,Simultaneous D.E.s
+7,lectures only,Template 2,most likely,Q1A,"partial fractions, distinct linear factors",(5x + 1)/(x² + 2x − 3),12,Partial fractions
+7,lectures only,Template 2,most likely,Q1B,Laplace of t times a function (multiplying by t),Find L{t sin 3t},29,Properties
+7,lectures only,Template 2,most likely,Q2A,"inverse Laplace, completing the square",L⁻¹{(s + 4)/(s² + 6s + 13)},39,Inverse Laplace
+7,lectures only,Template 2,most likely,Q2B,inverse Laplace by convolution,L⁻¹{1/(s(s² + 9))},no known form,Convolution
+7,lectures only,Template 2,most likely,Q3A,"integrating factor, linear first order","y′ + 2y = e^(−x),  y(0) = 1",8,Integrating factor (IF)
+7,lectures only,Template 2,most likely,Q3B,separable variables,3y² y′ = x + 1,2,Separable
+7,lectures only,Template 2,most likely,Q4A,"undetermined coefficients, exponential right-hand side",y″ − 3y′ + 2y = e^(3x),54,Undetermined coefficients
+7,lectures only,Template 2,most likely,Q4B,"D-operator, particular integral (sine/cosine rule)",(D² + 4)y = cos 3x,61,D-operator
+7,lectures only,Template 2,most likely,Q5A,Laplace solution of a second-order ODE,"y″ + 4y = 8,  y(0) = 0,  y′(0) = 1",no known form,Solving D.E.s by Laplace
+7,lectures only,Template 2,most likely,Q5B,simultaneous ODE by Laplace transform,"x′ = x + 2y,  y′ = 3x + 2y,  x(0) = 1, y(0) = 0",no known form,Simultaneous D.E.s
+7,lectures only,Template 2,most likely,Q6A,Laplace of f(t)/t (division by t),Find L{(e^(−t) − e^(−3t))/t},31,Properties
+7,lectures only,Template 2,most likely,Q6B,"second-order homogeneous, real distinct roots",3y″ − 4y′ + y = 0,50,Homogeneous
+7,lectures only,Template 2,random,Q1A,direct integration with initial condition,"y′ = 3x⁴ + cos 2x,  y(0) = 1",1,Direct integration
+7,lectures only,Template 2,random,Q1B,Laplace of an exponential times cosine (shifting),Find L{e^(2t) cos 4t},27,Properties
+7,lectures only,Template 2,random,Q2A,"partial fractions, repeated linear factor",(x + 5)/((x − 2)²(x + 1)),13,Partial fractions
+7,lectures only,Template 2,random,Q2B,inverse Laplace by partial fractions,L⁻¹{(3s + 7)/((s + 1)(s + 3))},35,Inverse Laplace
+7,lectures only,Template 2,random,Q3A,exact differential equation,(2xy + 3) dx + (x² − 1) dy = 0,6,Exact
+7,lectures only,Template 2,random,Q3B,Bernoulli equation,y′ + y/x = x y²,11,Bernoulli
+7,lectures only,Template 2,random,Q4A,"undetermined coefficients, polynomial right-hand side",y″ + y′ − 6y = 12x,55,Undetermined coefficients
+7,lectures only,Template 2,random,Q4B,D-operator with shifting theorem,(D² − 2D + 5)y = e^x sin 2x,no known form,D-operator
+7,lectures only,Template 2,random,Q5A,Laplace solution of a second-order ODE,"y″ + 5y′ + 6y = 2e^(−t),  y(0) = 0,  y′(0) = 1",47,Solving D.E.s by Laplace
+7,lectures only,Template 2,random,Q5B,Laplace solution of a first-order ODE,"y′ − 3y = 2e^t,  y(0) = 4",no known form,Solving D.E.s by Laplace
+7,lectures only,Template 2,random,Q6A,Laplace of an integral (integration property),L{∫₀ᵗ u e^(2u) du},33,Inverse Laplace + Properties
+7,lectures only,Template 2,random,Q6B,"second-order homogeneous, complex roots",y″ − 2y′ + 10y = 0,52,Homogeneous
+8,lectures only,Template 1,most likely,Q1,"first-order linear ODE, integrating factor","x y′ + 3y = 6x²,  y(1) = 2",9,Integrating factor (IF)
+8,lectures only,Template 1,most likely,Q2,Bernoulli equation (n = 3),y′ + y = x y³,11,Bernoulli
+8,lectures only,Template 1,most likely,Q3,exact differential equation,(2xy + 3)dx + (x² + 4y)dy = 0,6,Exact
+8,lectures only,Template 1,most likely,Q4,"Laplace transform, multiplying by t² (property 3)",Find L{t² cos 3t},29,Properties
+8,lectures only,Template 1,most likely,Q5,"inverse Laplace, partial fractions with complex roots",L⁻¹{(5s − 1)/(s² + 4s + 3)},35,Inverse Laplace
+8,lectures only,Template 1,most likely,Q6,solve IVP by Laplace transform (2nd order),"y″ − y′ − 2y = e^(3t),  y(0) = 0,  y′(0) = 1",47,Solving D.E.s by Laplace
+8,lectures only,Template 1,random,Q1,separable equation,"(1 + x²) dy/dx = x y,  y(0) = 1",2,Separable
+8,lectures only,Template 1,random,Q2,"2nd order homogeneous, repeated root",4y″ − 4y′ + y = 0,51,Homogeneous
+8,lectures only,Template 1,random,Q3,undetermined coefficients (cos forcing),y″ + 2y′ + 5y = 10 cos x,56,Undetermined coefficients
+8,lectures only,Template 1,random,Q4,"Laplace transform, multiplying by t (shifted cos)",Find L{t cos 4t},29,Properties
+8,lectures only,Template 1,random,Q5,inverse Laplace by convolution theorem,L⁻¹{1/(s(s² + 9))} by convolution,no known form,Convolution
+8,lectures only,Template 1,random,Q6,simultaneous differential equations by Laplace transform,"x′ − y = eᵗ,  y′ + x = 0,  x(0) = 1,  y(0) = 0",49,Simultaneous D.E.s
+8,lectures only,Template 2,most likely,Q1A,"first-order linear ODE, integrating factor",y′ + 4y = e^(−x),8,Integrating factor (IF)
+8,lectures only,Template 2,most likely,Q1B,separable equation,(1 − y) dy/dx = x²,no known form,Separable
+8,lectures only,Template 2,most likely,Q2A,exact differential equation,(y cos x + 2x)dx + (sin x − 4y)dy = 0,6,Exact
+8,lectures only,Template 2,most likely,Q2B,"Laplace transform, multiplying by t (sinh)",Find L{t² sinh 2t},29,Properties
+8,lectures only,Template 2,most likely,Q3A,"inverse Laplace, linear over complex quadratic",L⁻¹{(3s + 8)/(s² + 4s + 13)},39,Inverse Laplace
+8,lectures only,Template 2,most likely,Q3B,inverse Laplace by convolution theorem,L⁻¹{1/((s² + 1)s²)} by convolution,42,Convolution
+8,lectures only,Template 2,most likely,Q4A,"2nd order homogeneous, complex roots",y″ − 4y′ + 13y = 0,52,Homogeneous
+8,lectures only,Template 2,most likely,Q4B,undetermined coefficients (cos forcing),y″ + y = 2 cos 3x,56,Undetermined coefficients
+8,lectures only,Template 2,most likely,Q5A,solve IVP by Laplace transform (2nd order),"y″ − y′ − 2y = e^(3t),  y(0) = 0,  y′(0) = 1",47,Solving D.E.s by Laplace
+8,lectures only,Template 2,most likely,Q5B,"partial fractions, distinct linear factors",Write the partial fraction decomposition of (4x + 5)/((x + 1)(x − 2)),12,Partial fractions
+8,lectures only,Template 2,most likely,Q6A,Bernoulli equation (n = 2),y′ − y = x y²,11,Bernoulli
+8,lectures only,Template 2,most likely,Q6B,Laplace transform of an integral (integral rule),Find L{∫₀ᵗ e^(2u) du},33,Inverse Laplace + Properties
+8,lectures only,Template 2,random,Q1A,separable equation,dy/dx = x e^(−y),no known form,Separable
+8,lectures only,Template 2,random,Q1B,direct integration with initial value,"y′ = sec²x + e^(2x),  y(0) = 0",1,Direct integration
+8,lectures only,Template 2,random,Q2A,exact differential equation,(2xy + y²)dx + (x² + 2xy)dy = 0,6,Exact
+8,lectures only,Template 2,random,Q2B,"first-order linear ODE, integrating factor","x y′ + 3y = x²,  y(1) = 2",9,Integrating factor (IF)
+8,lectures only,Template 2,random,Q3A,"inverse Laplace, complex roots",L⁻¹{(s − 2)/(s² − 4s + 20)},39,Inverse Laplace
+8,lectures only,Template 2,random,Q3B,"Laplace transform, multiplying by t with cos (shift + t)",Find L{t e^(−3t) cos 2t},27,Properties
+8,lectures only,Template 2,random,Q4A,Bernoulli equation (n = 3),y′ + y/x = x y³,11,Bernoulli
+8,lectures only,Template 2,random,Q4B,Laplace transform of an integral (integral rule),Find L{∫₀ᵗ (u² + 1) du},33,Inverse Laplace + Properties
+8,lectures only,Template 2,random,Q5A,"2nd order homogeneous, repeated root",4y″ + 12y′ + 9y = 0,51,Homogeneous
+8,lectures only,Template 2,random,Q5B,"D-operator, particular integral for sin",(D² + 1)y = 4 sin 2x,61,D-operator
+8,lectures only,Template 2,random,Q6A,simultaneous differential equations by Laplace transform,"x′ = 2x + y,  y′ = x + 2y,  x(0) = 1,  y(0) = 1",no known form,Simultaneous D.E.s
+8,lectures only,Template 2,random,Q6B,"partial fractions, repeated linear factor",Write the partial fraction decomposition of (3x + 1)/(x²(x − 1)),13,Partial fractions
+9,lectures only,Template 1,most likely,Q1,"first-order linear ODE, integrating factor, initial condition","x y′ + 3y = 12x²,  y(1) = 2",9,Integrating factor (IF)
+9,lectures only,Template 1,most likely,Q2,"exact differential equation, potential function F(x, y)",(y cos x + 2x) dx + (sin x − 3y²) dy = 0,6,Exact
+9,lectures only,Template 1,most likely,Q3,"Bernoulli equation, substitution v = y^(1−n)",y′ + y = x y³,11,Bernoulli
+9,lectures only,Template 1,most likely,Q4,"Laplace transform by definition, proof",Prove that L{t²} = 2/s³,no known form,Definition (proofs)
+9,lectures only,Template 1,most likely,Q5,"inverse Laplace, partial fractions (distinct linear factors)",L⁻¹{(3s + 5)/(s² + 2s − 3)},35,Inverse Laplace
+9,lectures only,Template 1,most likely,Q6,Laplace method for a second-order ODE with initial conditions,"y″ − 3y′ + 2y = 4e^(3t),  y(0) = 1,  y′(0) = 0",47,Solving D.E.s by Laplace
+9,lectures only,Template 1,random,Q1,direct integration with an initial condition,"y′ = e^(2x) + x²,  y(0) = 1",1,Direct integration
+9,lectures only,Template 1,random,Q2,"separable variables, f(x) g(y) form",dy/dx = x (y + 3),3,Separable
+9,lectures only,Template 1,random,Q3,integrating factor with a cotangent coefficient,y′ + y cot x = 2 cos x,no known form,Integrating factor (IF)
+9,lectures only,Template 1,random,Q4,Laplace transform of t² times a sine (first shift and multiplication by t²),Find L{t² sin 3t},29,Properties
+9,lectures only,Template 1,random,Q5,"inverse Laplace, completing the square in the denominator",L⁻¹{(2s − 1)/(s² − 2s + 10)},39,Inverse Laplace
+9,lectures only,Template 1,random,Q6,simultaneous first-order ODEs solved by Laplace transform,"x′ = 2x − y,  y′ = x,  x(0) = 1,  y(0) = 0",no known form,Simultaneous D.E.s
+9,lectures only,Template 2,most likely,Q1A,"first-order linear ODE, integrating factor","y′ + 4y = 2e^(−4x),  y(0) = 1",8,Integrating factor (IF)
+9,lectures only,Template 2,most likely,Q1B,"exact differential equation, test M_y = N_x",(2x + y) dx + (x + 2y) dy = 0,6,Exact
+9,lectures only,Template 2,most likely,Q2A,"Bernoulli equation, n = 2, substitution v = 1/y",y′ − y = x y²,11,Bernoulli
+9,lectures only,Template 2,most likely,Q2B,separable variables,"dy/dx = x²/y,  y(0) = 2",2,Separable
+9,lectures only,Template 2,most likely,Q3A,Laplace transform of t² and of a sine (definition and shifting),Prove that L{t²} = 2/s³,no known form,Definition (proofs)
+9,lectures only,Template 2,most likely,Q3B,Laplace transform of a product with t and an exponential shift,Find L{t cos 3t},29,Properties
+9,lectures only,Template 2,most likely,Q4A,"inverse Laplace, partial fractions (distinct linear factors)",L⁻¹{(s + 7)/(s² − s − 6)},35,Inverse Laplace
+9,lectures only,Template 2,most likely,Q4B,inverse Laplace by the convolution theorem,L⁻¹{1/(s²(s² + 4))} by convolution,42,Convolution
+9,lectures only,Template 2,most likely,Q5A,Laplace method for a first-order ODE with an initial condition,"y′ − 3y = 2t,  y(0) = 1",no known form,Solving D.E.s by Laplace
+9,lectures only,Template 2,most likely,Q5B,Laplace method for a second-order ODE with initial conditions,"y″ + 4y′ + 3y = 2e^(−t),  y(0) = 0,  y′(0) = 1",47,Solving D.E.s by Laplace
+9,lectures only,Template 2,most likely,Q6A,"second-order homogeneous ODE, complex auxiliary roots",y″ + 4y′ + 13y = 0,52,Homogeneous
+9,lectures only,Template 2,most likely,Q6B,"D-operator, particular integral with exponential right-hand side",(D² + 6D + 9) y = 2e^(2x),60,D-operator
+9,lectures only,Template 2,random,Q1A,direct integration with an initial condition,"y′ = 4x³ − 2e^x,  y(0) = 5",1,Direct integration
+9,lectures only,Template 2,random,Q1B,"separable variables, f(x) g(y) form",dy/dx = 2x (1 + y²),no known form,Separable
+9,lectures only,Template 2,random,Q2A,exact differential equation with an integrating-factor check,(3x² − y) dx + (2y − x) dy = 0,6,Exact
+9,lectures only,Template 2,random,Q2B,integrating factor with a constant-coefficient linear ODE,y′ + 2y = 4e^(−2x),8,Integrating factor (IF)
+9,lectures only,Template 2,random,Q3A,Laplace transform of t² times a sine,Find L{t² sin 3t},29,Properties
+9,lectures only,Template 2,random,Q3B,Laplace transform of t times an exponential times a cosine,Find L{t e^(−2t) cos t},27,Properties
+9,lectures only,Template 2,random,Q4A,"inverse Laplace, completing the square",L⁻¹{(2s + 3)/(s² + 4s + 13)},39,Inverse Laplace
+9,lectures only,Template 2,random,Q4B,inverse Laplace by the integration rule (division by s),L⁻¹{1/(s(s + 5))} by the integral rule,37,Inverse Laplace
+9,lectures only,Template 2,random,Q5A,simultaneous first-order ODEs solved by Laplace transform,"x′ = x + 2y,  y′ = 3x + 2y,  x(0) = 1,  y(0) = 0",no known form,Simultaneous D.E.s
+9,lectures only,Template 2,random,Q5B,Laplace method for a second-order ODE with a constant right-hand side,"y″ + 2y′ + 5y = 10,  y(0) = 0,  y′(0) = 2",no known form,Solving D.E.s by Laplace
+9,lectures only,Template 2,random,Q6A,"second-order homogeneous ODE, real distinct roots",2y″ − 7y′ + 3y = 0,50,Homogeneous
+9,lectures only,Template 2,random,Q6B,"D-operator, inverse operator on an exponential",(D² − 5D + 6) y = e^(4x),60,D-operator
+10,lectures only,Template 1,most likely,Q1,"linear first order, integrating factor, initial condition","x y′ + 3y = 12x²,  y(1) = 5",9,Integrating factor (IF)
+10,lectures only,Template 1,most likely,Q2,"Bernoulli equation, n = 2",y′ − y = 2x y²,11,Bernoulli
+10,lectures only,Template 1,most likely,Q3,"exact differential equation, find F(x, y)",(3x² + 4xy) dx + (2x² + 2y) dy = 0,6,Exact
+10,lectures only,Template 1,most likely,Q4,"inverse Laplace, partial fractions with distinct linear factors",L⁻¹{(2s + 5)/(s² + 4s + 3)},35,Inverse Laplace
+10,lectures only,Template 1,most likely,Q5,Laplace transform solution of 2nd order ODE with initial conditions,"y″ − 3y′ + 2y = 4e^(3t),  y(0) = 1,  y′(0) = 0",47,Solving D.E.s by Laplace
+10,lectures only,Template 1,most likely,Q6,"2nd order non-homogeneous, undetermined coefficients / D-operator",y″ + 6y′ + 8y = 5e^x,54,Undetermined coefficients
+10,lectures only,Template 1,random,Q1,"separable variables, initial condition","(1 + x) y′ = 4y,  y(0) = 2",2,Separable
+10,lectures only,Template 1,random,Q2,"direct integration, initial condition","y′ = 5x⁴ − 2 sin x,  y(0) = 3",1,Direct integration
+10,lectures only,Template 1,random,Q3,Laplace of t times a trig function (multiplying by t),Find L{t² sin 2t},29,Properties
+10,lectures only,Template 1,random,Q4,"inverse Laplace, completing the square in the denominator",L⁻¹{(s + 2)/(s² + 6s + 13)},39,Inverse Laplace
+10,lectures only,Template 1,random,Q5,simultaneous first order ODEs solved by Laplace transform,"x′ + y = 2e^t,  y′ − 2x = 0,  x(0) = 1,  y(0) = 0",49,Simultaneous D.E.s
+10,lectures only,Template 1,random,Q6,"2nd order homogeneous, complex roots (auxiliary equation)",y″ + 2y′ + 10y = 0,52,Homogeneous
+10,lectures only,Template 2,most likely,Q1A,"linear first order, integrating factor",y′ + 2y = 3x,8,Integrating factor (IF)
+10,lectures only,Template 2,most likely,Q1B,"direct integration, initial condition","y′ = 6x² + cos x,  y(0) = 2",1,Direct integration
+10,lectures only,Template 2,most likely,Q2A,"Bernoulli equation, n = 3",y′ + y = x y³,11,Bernoulli
+10,lectures only,Template 2,most likely,Q2B,"separable variables, initial condition","y′ = 2xy,  y(0) = 4",2,Separable
+10,lectures only,Template 2,most likely,Q3A,exact differential equation,(y cos x + 2x) dx + (sin x − 3y²) dy = 0,6,Exact
+10,lectures only,Template 2,most likely,Q3B,"Laplace of t³ times exponential (first shifting, then multiplying by t^n)",Find L{t³ e^(2t)},27,Properties
+10,lectures only,Template 2,most likely,Q4A,prove Laplace transform of cosh from the definition,Prove that L{cosh at} = s/(s² − a²),24,Definition (proofs)
+10,lectures only,Template 2,most likely,Q4B,"inverse Laplace, completing the square",L⁻¹{(s + 1)/(s² + 2s + 5)},39,Inverse Laplace
+10,lectures only,Template 2,most likely,Q5A,"inverse Laplace, partial fractions with distinct linear factors",L⁻¹{1/((s + 1)(s − 2))},35,Inverse Laplace
+10,lectures only,Template 2,most likely,Q5B,inverse Laplace by the convolution theorem,L⁻¹{1/(s²(s + 2))},no known form,Convolution
+10,lectures only,Template 2,most likely,Q6A,"2nd order non-homogeneous, D-operator with exponential right side",y″ + y′ − 2y = 4e^(−3x),60,D-operator
+10,lectures only,Template 2,most likely,Q6B,"Laplace transform solution of 2nd order ODE, repeated root case","y″ + 4y′ + 4y = 0,  y(0) = 1,  y′(0) = 0",46,Solving D.E.s by Laplace
+10,lectures only,Template 2,random,Q1A,"linear first order, integrating factor, initial condition","x y′ + y = x³,  y(1) = 2",9,Integrating factor (IF)
+10,lectures only,Template 2,random,Q1B,"direct integration, initial condition","y′ = 4x³ − e^x,  y(0) = 5",1,Direct integration
+10,lectures only,Template 2,random,Q2A,"Bernoulli equation, n = 2",y′ − 2y = x y²,11,Bernoulli
+10,lectures only,Template 2,random,Q2B,"separable variables, initial condition","(x + 1) y′ = 3y,  y(0) = 1",2,Separable
+10,lectures only,Template 2,random,Q3A,exact differential equation,(2xy² + 3) dx + (2x²y − 4y) dy = 0,6,Exact
+10,lectures only,Template 2,random,Q3B,Laplace of t times a trig function,Find L{t cos 2t},29,Properties
+10,lectures only,Template 2,random,Q4A,prove the multiplication-by-t property from the definition,Prove that L{t f(t)} = −F′(s),30,Properties
+10,lectures only,Template 2,random,Q4B,Laplace of a hyperbolic function times an exponential (shifting),Find L{sinh 3t · e^(−t)},27,Properties
+10,lectures only,Template 2,random,Q5A,"inverse Laplace, partial fractions with a quadratic denominator",L⁻¹{4/(s(s² + 4))},40,Inverse Laplace
+10,lectures only,Template 2,random,Q5B,inverse Laplace by the convolution theorem,L⁻¹{1/((s + 3)(s − 1))},no known form,Convolution
+10,lectures only,Template 2,random,Q6A,"2nd order non-homogeneous, D-operator with constant right side",y″ − 2y′ + 5y = 10,no known form,D-operator
+10,lectures only,Template 2,random,Q6B,Laplace transform solution of 1st order ODE with exponential forcing,"y′ + 4y = 2e^(−t),  y(0) = 1",no known form,Solving D.E.s by Laplace
+11,with our method,Template 1,most likely,Q1,"Integrating factor, form x y′ + a y = f(x), new numbers","x y′ + 4y = 6x³,  y(1) = 2",9,Integrating factor (IF)
+11,with our method,Template 1,most likely,Q2,"Inverse Laplace, completing the square (ps + q)/(s² + bs + c), new numbers",L⁻¹{(2s + 6)/(s² + 6s + 13)},39,Inverse Laplace
+11,with our method,Template 1,most likely,Q3,"Solving D.E. by Laplace, second order with e^(kt), exact question","y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",47,Solving D.E.s by Laplace
+11,with our method,Template 1,most likely,Q4,"Inverse Laplace, squared factor N(s)/((s − a)²(s − b)), new numbers",L⁻¹{(5s + 2)/((s − 2)²(s + 1))},38,Inverse Laplace
+11,with our method,Template 1,most likely,Q5,"D-operator, F(D){e^(ax)}, exact question",y″ + 4y′ + 3y = e^(2x),60,D-operator
+11,with our method,Template 1,most likely,Q6,"Separable, form y′ = f(x)·yⁿ, new numbers","y′ = 3x² y²,  y(0) = 1",2,Separable
+11,with our method,Template 1,random,Q1,"Bernoulli, form y′ + P(x)y = Q(x)yⁿ, new numbers","y′ + 3y = 6y²,  y(0) = 1",11,Bernoulli
+11,with our method,Template 1,random,Q2,"Simultaneous D.E.s by Laplace, exact question","y′ + z = t,  z′ + 4y = 0,  y(0) = 1, z(0) = −1",49,Simultaneous D.E.s
+11,with our method,Template 1,random,Q3,"Properties: integral rule L{∫f}, new numbers",L{∫₀ᵗ cos 3u du},33,Inverse Laplace + Properties
+11,with our method,Template 1,random,Q4,"Convolution, form 1/(s(s + a)), exact question",L⁻¹{1/(s(s + 3))} by convolution,43,Convolution
+11,with our method,Template 1,random,Q5,"Second order, sin form ay″ + by′ + cy = sin mx, exact question",y″ + 3y′ + 2y = sin 2x,56,Undetermined coefficients
+11,with our method,Template 1,random,Q6,"Homogeneous, equal roots, exact question",y″ − 6y′ + 9y = 0,51,Homogeneous
+11,with our method,Template 2,most likely,Q1A,"Integrating factor, form x y′ + a y = f(x), new numbers","x y′ + 3y = 12x²,  y(1) = 4",9,Integrating factor (IF)
+11,with our method,Template 2,most likely,Q1B,"Inverse Laplace, completing the square, new numbers",L⁻¹{(2s + 5)/(s² + 2s + 10)},39,Inverse Laplace
+11,with our method,Template 2,most likely,Q2A,"Solving D.E. by Laplace, y″ + by′ + cy = e^(kt), exact question","y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",47,Solving D.E.s by Laplace
+11,with our method,Template 2,most likely,Q2B,"D-operator, F(D){e^(ax)V}, exact question",(D² + 2D − 3){e^(2x) sin x},58,D-operator
+11,with our method,Template 2,most likely,Q3A,"Integrating factor, form a y′ + b y = f(x), new numbers","2y′ + 5y = 8x²,  y(0) = 4",8,Integrating factor (IF)
+11,with our method,Template 2,most likely,Q3B,"Convolution, form 1/(s²(s² + a²)), exact question",L⁻¹{1/(s²(s² + 1))} by convolution,42,Convolution
+11,with our method,Template 2,most likely,Q4A,"Inverse Laplace, squared factor N(s)/((s − a)²(s − b)), new numbers",L⁻¹{(s + 5)/((s + 2)(s − 1)²)},38,Inverse Laplace
+11,with our method,Template 2,most likely,Q4B,"Undetermined coefficients, power of x, exact question",y″ − 5y′ + 6y = x²,55,Undetermined coefficients
+11,with our method,Template 2,most likely,Q5A,"Separable, form y′ = f(x)·yⁿ, new numbers","y′ = 4x y²,  y(0) = 1",2,Separable
+11,with our method,Template 2,most likely,Q5B,"Solving D.E. by Laplace, first order y′ + ay = 0, exact question","y′ − 5y = 0,  y(π) = 2",48,Solving D.E.s by Laplace
+11,with our method,Template 2,most likely,Q6A,"Convolution, form 1/(s(s + a)), exact question",L⁻¹{1/(s(s + 3))} by convolution,43,Convolution
+11,with our method,Template 2,most likely,Q6B,"D-operator, F(D²){sin ax}, exact question",(D² + 5){sin 4x},59,D-operator
+11,with our method,Template 2,random,Q1A,"Direct integration, y′ = f(x), exact question","y′ = x² − π cos x,  y(0) = 1",1,Direct integration
+11,with our method,Template 2,random,Q1B,"Bernoulli, form y′ + P(x)y = Q(x)yⁿ, new numbers","y′ + 4y = 8y²,  y(0) = 1",11,Bernoulli
+11,with our method,Template 2,random,Q2A,"Separable, form f(x)/(a + y)·y′ = g(x), new numbers",sin 2x/(1 + y) · y′ = cos 2x,3,Separable
+11,with our method,Template 2,random,Q2B,"Inverse Laplace, different factors N(s)/((s − a)(s − b)), new numbers",L⁻¹{(5s − 3)/(s² + s − 6)},35,Inverse Laplace
+11,with our method,Template 2,random,Q3A,"Definition proof, L{e^(±at)}, proofs never change",Prove that L{e^(−at)} = 1/(s + a),20,Definition (proofs)
+11,with our method,Template 2,random,Q3B,"Properties: shifting L{e^(at) f(t)}, new numbers",Find L{e^(−2t) cos 3t},27,Properties
+11,with our method,Template 2,random,Q4A,"Simultaneous D.E.s by Laplace, exact question","y′ + z = t,  z′ + 4y = 0,  y(0) = 1, z(0) = −1",49,Simultaneous D.E.s
+11,with our method,Template 2,random,Q4B,"Convolution, form 1/(s² + a²)², exact question",L⁻¹{1/(s² + 1)²} by convolution,44,Convolution
+11,with our method,Template 2,random,Q5A,"Homogeneous, complex roots, exact question",y″ + y′ + y = 0,52,Homogeneous
+11,with our method,Template 2,random,Q5B,"Solving D.E. by Laplace, y″ + by′ + cy = 0, exact question","y″ + 5y′ + 6y = 0,  y(0) = 0, y′(0) = 1",46,Solving D.E.s by Laplace
+11,with our method,Template 2,random,Q6A,"Undetermined coefficients, power of x, exact question",y″ − 2y′ + 5y = 5x + 3,55,Undetermined coefficients
+11,with our method,Template 2,random,Q6B,"D-operator, ay″ + by′ + cy = e^(mx), exact question",y″ + 6y′ + 9y = e^(2x),60,D-operator
+12,with our method,Template 1,most likely,Q1,"Integrating factor, form x y′ + a y = f(x)","x y′ + 3y = 12x²,  y(1) = 2",9,Integrating factor (IF)
+12,with our method,Template 1,most likely,Q2,"Inverse Laplace, (ps + q)/(s² + bs + c) by completing the square",(a) L⁻¹{(3s − 5)/(s² + 6s + 25)}   (b) L⁻¹{(2s + 1)/(s² − 4s + 13)},39 + 39,Inverse Laplace
+12,with our method,Template 1,most likely,Q3,"Solving D.E. by Laplace, y″ + by′ + cy = e^(kt), exact lecture question","y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",47,Solving D.E.s by Laplace
+12,with our method,Template 1,most likely,Q4,"Inverse Laplace by convolution, 1/(s²(s² + a²)), exact lecture questions",(a) L⁻¹{1/(s²(s² + 1))} by convolution   (b) L⁻¹{1/(s(s + 3))} by convolution,42 + 43,Convolution
+12,with our method,Template 1,most likely,Q5,"D-operator, F(D){e^(ax) V} and F(D²){sin ax or cos ax}, exact lecture questions",(a) (D² + 2D − 3){e^(2x) sin x}   (b) 1/(D² − 8D + 16){e^(4x) x²},58 + 58,D-operator
+12,with our method,Template 1,most likely,Q6,"Separable, y′ = f(x)·yⁿ (open place, first order)","y′ = 3x²/y²,  y(0) = 1",2,Separable
+12,with our method,Template 1,random,Q1,"Separable, form f(x)/(a + y)·y′ = g(x)","x/(y + 2)·y′ = 1,  y(1) = 0",no known form,Separable
+12,with our method,Template 1,random,Q2,"Inverse Laplace, N(s)/((s − a)(s − b)) different factors, and squared factor",(a) L⁻¹{(2s + 3)/(s² + s − 2)}   (b) L⁻¹{4/(s²(s + 3))},35 + 38,Inverse Laplace
+12,with our method,Template 1,random,Q3,"Simultaneous D.E.s by Laplace, exact lecture question","y′ + z = t,  z′ + 4y = 0,  y(0) = 1, z(0) = −1",49,Simultaneous D.E.s
+12,with our method,Template 1,random,Q4,"Homogeneous second order: equal roots and complex roots, exact lecture questions",(a) y″ − 6y′ + 9y = 0   (b) y″ + y′ + y = 0,51 + 52,Homogeneous
+12,with our method,Template 1,random,Q5,"Solving D.E. by Laplace, y″ + by′ + cy = power of t, exact lecture question","y″ + 3y′ − 4y = t²,  y(0) = 1, y′(0) = −1",45,Solving D.E.s by Laplace
+12,with our method,Template 1,random,Q6,"Bernoulli, y′ + P(x)y = Q(x)yⁿ (open place, first order)","y′ + y/x = x² y²,  y(1) = 2",11,Bernoulli
+12,with our method,Template 2,most likely,Q1A,"Integrating factor, form x y′ + a y = f(x)","x y′ + 4y = 12x²,  y(1) = 5",9,Integrating factor (IF)
+12,with our method,Template 2,most likely,Q1B,"Inverse Laplace, (ps + q)/(s² + bs + c) by completing the square",L⁻¹{(3s − 5)/(s² + 6s + 25)},39,Inverse Laplace
+12,with our method,Template 2,most likely,Q2A,"Simultaneous D.E.s by Laplace, exact lecture question","y′ + z = t,  z′ + 4y = 0,  y(0) = 1, z(0) = −1",49,Simultaneous D.E.s
+12,with our method,Template 2,most likely,Q2B,"D-operator, F(D){e^(ax) V}, exact lecture question",(D² + 2D − 3){e^(2x) sin x},58,D-operator
+12,with our method,Template 2,most likely,Q3A,"Separable, y′ = f(x)·yⁿ","y′ = 3x²/y²,  y(0) = 1",2,Separable
+12,with our method,Template 2,most likely,Q3B,"Inverse Laplace by convolution, 1/(s²(s² + a²)), exact lecture question",L⁻¹{1/(s²(s² + 1))} by convolution,42,Convolution
+12,with our method,Template 2,most likely,Q4A,"Solving D.E. by Laplace, y″ + by′ + cy = e^(kt), exact lecture question","y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",47,Solving D.E.s by Laplace
+12,with our method,Template 2,most likely,Q4B,"Inverse Laplace, N(s)/((s − a)²(s − b)) squared factor",L⁻¹{(s + 2)/((s − 1)²(s + 3))},38,Inverse Laplace
+12,with our method,Template 2,most likely,Q5A,"Undetermined coefficients, y″ + by′ + cy = power of x, exact lecture question",y″ − 5y′ + 6y = x²,55,Undetermined coefficients
+12,with our method,Template 2,most likely,Q5B,"Properties, integral rule L{∫f}",L{∫₀ᵗ cos 3u du},33,Inverse Laplace + Properties
+12,with our method,Template 2,most likely,Q6A,"Bernoulli, y′ + P(x)y = Q(x)yⁿ","y′ + y/x = x² y²,  y(1) = 2",11,Bernoulli
+12,with our method,Template 2,most likely,Q6B,"D-operator, F(D²){sin ax or cos ax}, exact lecture question",(D² + 5){sin 4x},59,D-operator
+12,with our method,Template 2,random,Q1A,"Separable, form f(x)/(a + y)·y′ = g(x)","y′/(y + 1) = 6x²,  y(0) = 1",3,Separable
+12,with our method,Template 2,random,Q1B,"Inverse Laplace, N(s)/((s − a)(s − b)) different factors",L⁻¹{(5s − 1)/(s² − s − 6)},35,Inverse Laplace
+12,with our method,Template 2,random,Q2A,"Homogeneous second order, equal roots, exact lecture question",y″ − 6y′ + 9y = 0,51,Homogeneous
+12,with our method,Template 2,random,Q2B,"Definition proof, L{cos at}",Prove that L{cos at} = s/(s² + a²),22,Definition (proofs)
+12,with our method,Template 2,random,Q3A,"Integrating factor, form a y′ + b y = f(x)","y′ + 3y = 2e^(−x),  y(0) = 3",8,Integrating factor (IF)
+12,with our method,Template 2,random,Q3B,"Inverse Laplace by convolution, 1/(s(s + a)), exact lecture question",L⁻¹{1/(s(s + 3))} by convolution,43,Convolution
+12,with our method,Template 2,random,Q4A,"Undetermined coefficients, y″ + by′ + cy = k sin mx, exact lecture question",y″ − 5y′ + 6y = 2 sin 4x,56,Undetermined coefficients
+12,with our method,Template 2,random,Q4B,"Properties, shifting rule L{e^(at) f(t)}",Find L{e^(3t) cos 4t},27,Properties
+12,with our method,Template 2,random,Q5A,"Inverse Laplace, 2as/(s² + a²)² form",L⁻¹{4s/(s² + 4)²},41,Inverse Laplace
+12,with our method,Template 2,random,Q5B,"Solving D.E. by Laplace, y′ + ay = 0, exact lecture question","y′ − 5y = 0,  y(π) = 2",48,Solving D.E.s by Laplace
+12,with our method,Template 2,random,Q6A,"Exact D.E., M dx + N dy = 0",(4x + 2y)dx + (2x − 6y)dy = 0,6,Exact
+12,with our method,Template 2,random,Q6B,"D-operator, y″ + by′ + cy = e^(mx), exact lecture question",y″ + 4y′ + 3y = e^(2x),60,D-operator
+13,with our method,Template 1,most likely,Q1,"Integrating factor, x y′ + a y = f(x) form","x y′ + 3y = 4x²,  y(1) = 2",9,Integrating factor (IF)
+13,with our method,Template 1,most likely,Q2,"Inverse Laplace, completing the square (ps + q)/(s² + bs + c)",L⁻¹{(2s − 3)/(s² + 6s + 13)}  and  L⁻¹{(s + 1)/(s² − 2s + 5)},39 + 39,Inverse Laplace
+13,with our method,Template 1,most likely,Q3,"Inverse Laplace, squared factor N(s)/((s − a)²(s − b))",L⁻¹{(2s + 3)/((s + 1)²(s − 2))},38,Inverse Laplace
+13,with our method,Template 1,most likely,Q4,"Solving D.E. by Laplace, y″ + by′ + cy = e^(kt)","y″ − 5y′ + 6y = e^(3t),  y(0) = 0,  y′(0) = −2",47,Solving D.E.s by Laplace
+13,with our method,Template 1,most likely,Q5,"D-operator, F(D){e^(ax) V}",y″ + 2y′ − 3y = e^(2x) sin x,no known form,D-operator
+13,with our method,Template 1,most likely,Q6,"D-operator, F(D²){sin ax or cos ax}",y″ − 3y = cos 2x,61,D-operator
+13,with our method,Template 1,random,Q1,"Integrating factor, a y′ + b y = f(x) form","2y′ + 5y = 10x,  y(0) = 1",8,Integrating factor (IF)
+13,with our method,Template 1,random,Q2,"Inverse Laplace by the integral rule, F(s)/s",L⁻¹{1/(s(s² + 4s + 13))} by the integral rule,37,Inverse Laplace
+13,with our method,Template 1,random,Q3,"Inverse Laplace, N(s)/((s − a)(s² + b²))",L⁻¹{(2s² + 3s + 5)/((s + 2)(s² + 4))},40,Inverse Laplace
+13,with our method,Template 1,random,Q4,"Laplace shifting, L{e^(at) f(t)} with tⁿ",Find L{t⁴ e^(−2t)}  and  L{e^(3t) cos 2t},27 + 27,Properties
+13,with our method,Template 1,random,Q5,"Undetermined coefficients, constant f(x)",y″ − 5y′ + 6y = 24,53,Undetermined coefficients
+13,with our method,Template 1,random,Q6,"Undetermined coefficients, power of x",y″ − 2y′ + 5y = 5x + 3,55,Undetermined coefficients
+13,with our method,Template 2,most likely,Q1A,"Integrating factor, x y′ + a y = f(x) form","x y′ + 4y = 6x²,  y(1) = 2",9,Integrating factor (IF)
+13,with our method,Template 2,most likely,Q1B,"Inverse Laplace, completing the square (ps + q)/(s² + bs + c)",L⁻¹{(3s + 1)/(s² + 4s + 20)},39,Inverse Laplace
+13,with our method,Template 2,most likely,Q2A,"Separable, y′ = f(x)·yⁿ","y′ = 2x y³,  y(0) = 1/2",2,Separable
+13,with our method,Template 2,most likely,Q2B,"Solving D.E. by Laplace, y″ + by′ + cy = e^(kt)","y″ − 5y′ + 6y = e^(3t),  y(0) = 0,  y′(0) = −2",47,Solving D.E.s by Laplace
+13,with our method,Template 2,most likely,Q3A,"D-operator, F(D){e^(ax) V}",y″ + 2y′ − 3y = e^(2x) sin x,no known form,D-operator
+13,with our method,Template 2,most likely,Q3B,"Convolution, 1/(s²(s² + a²))",L⁻¹{1/(s²(s² + 1))} by convolution,42,Convolution
+13,with our method,Template 2,most likely,Q4A,"Integrating factor, a y′ + b y = f(x) form","3y′ + 2y = e^(−x),  y(0) = 1",8,Integrating factor (IF)
+13,with our method,Template 2,most likely,Q4B,"Inverse Laplace, squared factor N(s)/((s − a)²(s − b))",L⁻¹{(s + 3)/((s − 2)²(s + 1))},38,Inverse Laplace
+13,with our method,Template 2,most likely,Q5A,"Undetermined coefficients, power of x",y″ − 5y′ + 6y = x²,55,Undetermined coefficients
+13,with our method,Template 2,most likely,Q5B,"Solving D.E. by Laplace, y′ + ay = 0","y′ − 5y = 0,  y(π) = 2",48,Solving D.E.s by Laplace
+13,with our method,Template 2,most likely,Q6A,"D-operator, F(D²){sin ax or cos ax}",y″ + 4y = sin 3x + cos 3x,61,D-operator
+13,with our method,Template 2,most likely,Q6B,"Convolution, 1/(s(s + a))",L⁻¹{1/(s(s + 3))} by convolution,43,Convolution
+13,with our method,Template 2,random,Q1A,"Separable, f(x)/(a + y)·y′ = g(x)",sin 2x/(3 + y)·y′ = cos 2x,3,Separable
+13,with our method,Template 2,random,Q1B,"Properties, L{∫f} integral rule",Find L{∫₀ᵗ cosh 3u du},33,Inverse Laplace + Properties
+13,with our method,Template 2,random,Q2A,"Homogeneous 2nd order, two real roots",2y″ + 5y′ − 3y = 0,50,Homogeneous
+13,with our method,Template 2,random,Q2B,"Inverse Laplace, N(s)/((s − a)(s − b))",L⁻¹{(4s + 1)/(s² − s − 6)},35,Inverse Laplace
+13,with our method,Template 2,random,Q3A,"Direct integration, y′ = f(x)",y′ = 7x² + sin x,1,Direct integration
+13,with our method,Template 2,random,Q3B,"Proof, divide by t: L{f(t)/t} = ∫ F(s) ds",Prove that L{f(t)/t} = ∫ₛ^∞ F(s) ds,32,Properties
+13,with our method,Template 2,random,Q4A,"Separable, y′ = y(y + a)/(x(x + b))",y′ = y(y + 2)/(x(x + 3)),5,Separable
+13,with our method,Template 2,random,Q4B,"Simultaneous D.E. by Laplace, x′ + ay = f(t), y′ + bx = g(t)","y′ + z = t,  z′ + 4y = 0,  y(0) = 1,  z(0) = −1",49,Simultaneous D.E.s
+13,with our method,Template 2,random,Q5A,"Undetermined coefficients, constant f(x)",y″ − 5y′ + 6y = 24,53,Undetermined coefficients
+13,with our method,Template 2,random,Q5B,"Inverse Laplace, N(s)/(s − a)³",L⁻¹{3s/(s + 2)³},36,Inverse Laplace
+13,with our method,Template 2,random,Q6A,"Solving D.E. by Laplace, y″ + by′ + cy = 0","y″ − 2y′ + 4y = 0,  y(0) = 1,  y′(0) = 2",46,Solving D.E.s by Laplace
+13,with our method,Template 2,random,Q6B,"Homogeneous 2nd order, equal roots",y″ − 6y′ + 9y = 0,51,Homogeneous
+14,with our method,Template 1,most likely,Q1,"Integrating factor, x y′ + a y = f(x)","(a) x y′ + 3y = 6x²,  y(1) = 2
+(b) cos x · y′ + sin x · y = 1,  y(0) = 2",9 + 7,Integrating factor (IF)
+14,with our method,Template 1,most likely,Q2,"Inverse Laplace, completing the square (ps + q)/(s² + bs + c)","(a) L⁻¹{(2s − 3)/(s² + 6s + 13)}
+(b) L⁻¹{(s + 1)/(s² − 2s + 5)}",39 + 39,Inverse Laplace
+14,with our method,Template 1,most likely,Q3,"Inverse Laplace, squared factor N(s)/((s − a)²(s − b)), then cube N(s)/(s − a)³","(a) L⁻¹{(s + 3)/((s − 2)²(s + 1))}
+(b) L⁻¹{(s − 2)/(s + 2)³}",38 + 36,Inverse Laplace
+14,with our method,Template 1,most likely,Q4,"Solving D.E. by Laplace, y″ + by′ + cy = e^(kt)","y″ + 3y′ + 2y = e^(2t),  y(0) = 0,  y′(0) = 1",47,Solving D.E.s by Laplace
+14,with our method,Template 1,most likely,Q5,"D-operator, F(D){e^(ax) V}",(D² + 2D + 5) y = e^(−x) cos 3x,no known form,D-operator
+14,with our method,Template 1,most likely,Q6,"Integrating factor, a y′ + b y = f(x) (open place)","y′ + 2y = 4 sin x,  y(0) = 1",8,Integrating factor (IF)
+14,with our method,Template 1,random,Q1,"Bernoulli, y′ + P(x)y = Q(x)yⁿ with n = 2, then the interval of validity","(a) y′ + y = 2y²,  y(0) = 1
+(b) State the largest interval of x on which the solution in (a) is valid.",11,Bernoulli
+14,with our method,Template 1,random,Q2,"Convolution, 1/(s(s + a)) and 1/(s²(s² + a²))","(a) L⁻¹{1/(s(s + 4))} by convolution
+(b) L⁻¹{1/(s²(s² + 9))} by convolution",43 + 42,Convolution
+14,with our method,Template 1,random,Q3,"Solving D.E. by Laplace, y″ + by′ + cy = power of t","y″ + 4y′ + 3y = 6t,  y(0) = 0,  y′(0) = 2",45,Solving D.E.s by Laplace
+14,with our method,Template 1,random,Q4,"Solving D.E. by Laplace, y″ + by′ + cy = 0","y″ − y′ − 6y = 0,  y(0) = 4,  y′(0) = 1",46,Solving D.E.s by Laplace
+14,with our method,Template 1,random,Q5,"Undetermined coefficients, ay″ + by′ + cy = k sin(mx)",y″ + y′ − 2y = 5 sin x,56,Undetermined coefficients
+14,with our method,Template 1,random,Q6,"Homogeneous, ay″ + by′ + cy = 0 (open place, exact questions)","(a) 2y″ + 5y′ − 3y = 0
+(b) y″ − 6y′ + 9y = 0",50 + 51,Homogeneous
+14,with our method,Template 2,most likely,Q1A,"IF, x y′ + a y = f(x)","x y′ + 4y = 10x²,  y(1) = 3",9,Integrating factor (IF)
+14,with our method,Template 2,most likely,Q1B,"Inverse Laplace, completing the square",L⁻¹{(2s − 5)/(s² + 4s + 8)},39,Inverse Laplace
+14,with our method,Template 2,most likely,Q2A,"Separable, y′ = f(x)·yⁿ","y′ = 3x² y²,  y(0) = 1",2,Separable
+14,with our method,Template 2,most likely,Q2B,"Solving D.E. by Laplace, y″ + by′ + cy = e^(kt)","y″ + 5y′ + 4y = e^(3t),  y(0) = 1,  y′(0) = 0",47,Solving D.E.s by Laplace
+14,with our method,Template 2,most likely,Q3A,"Inverse Laplace, squared factor N(s)/((s − a)²(s − b))",L⁻¹{(s + 2)/((s − 1)²(s + 3))},38,Inverse Laplace
+14,with our method,Template 2,most likely,Q3B,"Convolution, 1/(s²(s² + a²))",L⁻¹{1/(s²(s² + 4))} by convolution,42,Convolution
+14,with our method,Template 2,most likely,Q4A,"D-operator, F(D){e^(ax) V}",(D² + 4D + 3) y = e^(2x) sin x,no known form,D-operator
+14,with our method,Template 2,most likely,Q4B,"Undetermined coefficients, ay″ + by′ + cy = power of x",y″ − 3y′ + 2y = x²,55,Undetermined coefficients
+14,with our method,Template 2,most likely,Q5A,"IF, a y′ + b y = f(x)","y′ + 2y = 4 sin x,  y(0) = 1",8,Integrating factor (IF)
+14,with our method,Template 2,most likely,Q5B,"Solving D.E. by Laplace, y″ + by′ + cy = power of t","y″ + 2y′ + 5y = 4t,  y(0) = 0,  y′(0) = 0",45,Solving D.E.s by Laplace
+14,with our method,Template 2,most likely,Q6A,"D-operator, F(D²){sin ax or cos ax}",(D² − 3) y = 5 cos 2x,61,D-operator
+14,with our method,Template 2,most likely,Q6B,"Convolution, 1/(s(s + a))",L⁻¹{1/(s(s + 5))} by convolution,43,Convolution
+14,with our method,Template 2,random,Q1A,"IF, P(x)y′ + 2axy = x","(x² + 1) y′ + 2xy = x,  y(0) = 1",10,Integrating factor (IF)
+14,with our method,Template 2,random,Q1B,"Inverse Laplace, different factors N(s)/((s − a)(s − b))",L⁻¹{(5s + 1)/(s² − s − 6)},35,Inverse Laplace
+14,with our method,Template 2,random,Q2A,"Bernoulli, y′ + P(x)y = Q(x)y⁻¹","y′ − (2/x) y = 3x y⁻¹,  y(1) = 1",11,Bernoulli
+14,with our method,Template 2,random,Q2B,"Properties, proof of multiply by tⁿ: L{tⁿ f(t)} = (−1)ⁿ F⁽ⁿ⁾(s)",Prove that L{tⁿ f(t)} = (−1)ⁿ F⁽ⁿ⁾(s),30,Properties
+14,with our method,Template 2,random,Q3A,"IF, cos x · y′ ± sin x · y = ±1","cos x · y′ − sin x · y = 1,  y(0) = 2",7,Integrating factor (IF)
+14,with our method,Template 2,random,Q3B,"Solving D.E. by Laplace, y″ + by′ + cy = 0","y″ + 2y′ + 2y = 0,  y(0) = 1,  y′(0) = 0",46,Solving D.E.s by Laplace
+14,with our method,Template 2,random,Q4A,"Inverse Laplace, straight from the table",L⁻¹{(2s + 3)/(s² + 9)},34,Inverse Laplace
+14,with our method,Template 2,random,Q4B,"Undetermined coefficients, ay″ + by′ + cy = k e^(mx)",y″ − 3y′ + 2y = 4e^(−x),54,Undetermined coefficients
+14,with our method,Template 2,random,Q5A,"Properties, integral L{∫f}",L{∫₀ᵗ e^(3u) du},33,Inverse Laplace + Properties
+14,with our method,Template 2,random,Q5B,"Undetermined coefficients, ay″ + by′ + cy = k sin(mx)",y″ + 4y′ + 3y = 10 sin 2x,56,Undetermined coefficients
+14,with our method,Template 2,random,Q6A,"Simultaneous D.E. by Laplace, x′ + ay = f(t), y′ + bx = g(t)","y′ + z = t,  z′ + 4y = 0,  y(0) = 1,  z(0) = −1",49,Simultaneous D.E.s
+14,with our method,Template 2,random,Q6B,"D-operator, F(D){e^(ax)}",(D² − 2D − 3) y = e^(4x),60,D-operator
+15,with our method,Template 1,most likely,Q1,"Integrating factor, first order linear x y′ + a y = f(x), new numbers","x y′ + 3y = 12x²,  y(1) = 2",9,Integrating factor (IF)
+15,with our method,Template 1,most likely,Q2,"Inverse Laplace, completing the square (ps + q)/(s² + bs + c), new numbers",L⁻¹{(s − 3)/(s² + 6s + 13)},39,Inverse Laplace
+15,with our method,Template 1,most likely,Q3,"Solving D.E. by Laplace, y″ + by′ + cy = e^(kt)","y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",47,Solving D.E.s by Laplace
+15,with our method,Template 1,most likely,Q4,"Inverse Laplace by convolution, 1/(s²(s² + a²))",L⁻¹{1/(s²(s² + 1))} by convolution,42,Convolution
+15,with our method,Template 1,most likely,Q5,"D-operator, F(D){e^(ax) V}",(D² + 2D − 3){e^(2x) sin x},58,D-operator
+15,with our method,Template 1,most likely,Q6,"Integrating factor, a y′ + b y = f(x), new numbers","3y′ + 2y = 6e^(−x),  y(0) = 4",8,Integrating factor (IF)
+15,with our method,Template 1,random,Q1,"Integrating factor, P(x) y′ + 2axy = x, new numbers","(x² + 3)y′ + 2xy = x,  y(0) = 1",10,Integrating factor (IF)
+15,with our method,Template 1,random,Q2,"Shifting property, L{e^(at) f(t)}",Find L{t³ e^(−2t)},27,Properties
+15,with our method,Template 1,random,Q3,"Inverse Laplace by convolution, 1/(s(s + a))",L⁻¹{1/(s(s + 3))} by convolution,43,Convolution
+15,with our method,Template 1,random,Q4,"Inverse Laplace, N(s)/((s − a)²(s − b))",L⁻¹{(s + 5)/((s − 2)²(s + 1))},38,Inverse Laplace
+15,with our method,Template 1,random,Q5,"Undetermined coefficients, ay″ + by′ + cy = power of x",y″ − 2y′ + 5y = 5x + 3,55,Undetermined coefficients
+15,with our method,Template 1,random,Q6,"Integrating factor, cos x y′ ± sin x y = ±1, new numbers","cos x · y′ − sin x · y = 1,  y(0) = 2",7,Integrating factor (IF)
+15,with our method,Template 2,most likely,Q1A,"Integrating factor, x y′ + a y = f(x), new numbers","x y′ + 2y = 8x²,  y(1) = 5",9,Integrating factor (IF)
+15,with our method,Template 2,most likely,Q1B,"Inverse Laplace, completing the square (ps + q)/(s² + bs + c)",L⁻¹{(2s − 5)/(s² + 2s + 10)},39,Inverse Laplace
+15,with our method,Template 2,most likely,Q2A,"D-operator, F(D){e^(ax) V}",(D + 4){e^(3x) x²},58,D-operator
+15,with our method,Template 2,most likely,Q2B,"Solving D.E. by Laplace, y″ + by′ + cy = e^(kt)","y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",47,Solving D.E.s by Laplace
+15,with our method,Template 2,most likely,Q3A,"Integrating factor, a y′ + b y = f(x), new numbers","y′ + 3y = e^(−2x),  y(0) = 2",8,Integrating factor (IF)
+15,with our method,Template 2,most likely,Q3B,"Convolution, 1/(s²(s² + a²))",L⁻¹{1/(s²(s² + 1))} by convolution,42,Convolution
+15,with our method,Template 2,most likely,Q4A,"Undetermined coefficients, ay″ + by′ + cy = power of x",y″ − 5y′ + 6y = x²,55,Undetermined coefficients
+15,with our method,Template 2,most likely,Q4B,"Inverse Laplace, N(s)/((s − a)²(s − b))",L⁻¹{(2s + 1)/((s + 2)²(s − 1))},38,Inverse Laplace
+15,with our method,Template 2,most likely,Q5A,"Properties, Laplace of an integral L{∫f}",L{∫₀ᵗ cos 3u du},33,Inverse Laplace + Properties
+15,with our method,Template 2,most likely,Q5B,"Separable, y′ = f(x)·yⁿ, new numbers","y′ = 2x y²,  y(0) = 1",2,Separable
+15,with our method,Template 2,most likely,Q6A,"D-operator, F(D²){sin ax or cos ax}",(D² + 5){sin 4x},59,D-operator
+15,with our method,Template 2,most likely,Q6B,"Solving D.E. by Laplace, y″ + by′ + cy = power of t","y″ + 3y′ − 4y = t²,  y(0) = 1, y′(0) = −1",45,Solving D.E.s by Laplace
+15,with our method,Template 2,random,Q1A,"Integrating factor, cos x y′ ± sin x y = ±1, new numbers","cos x · y′ + sin x · y = 1,  y(0) = 3",7,Integrating factor (IF)
+15,with our method,Template 2,random,Q1B,"Inverse Laplace, different linear factors N(s)/((s − a)(s − b))",L⁻¹{(3s − 1)/(s² + s − 2)},35,Inverse Laplace
+15,with our method,Template 2,random,Q2A,"Undetermined coefficients, ay″ + by′ + cy = k e^(mx)",y″ + 14y′ + 49y = 4e^(5x),54,Undetermined coefficients
+15,with our method,Template 2,random,Q2B,"Solving D.E. by Laplace, y″ + by′ + cy = 0","y″ − 2y′ + 4y = 0,  y(0) = 1, y′(0) = 2",46,Solving D.E.s by Laplace
+15,with our method,Template 2,random,Q3A,"Integrating factor, P(x) y′ + 2axy = x, new numbers","(x² + 1)y′ + 2xy = x,  y(0) = 2",10,Integrating factor (IF)
+15,with our method,Template 2,random,Q3B,"Convolution, 1/(s(s + a))",L⁻¹{1/(s(s + 3))} by convolution,43,Convolution
+15,with our method,Template 2,random,Q4A,"Proof, L{f(t)/t} = ∫ F(s) ds",Prove that L{f(t)/t} = ∫ₛ^∞ F(s) ds,32,Properties
+15,with our method,Template 2,random,Q4B,"Inverse Laplace, N(s)/((s − a)(s² + b²))",L⁻¹{(2s² + 5s + 1)/((s + 1)(s² + 4))},40,Inverse Laplace
+15,with our method,Template 2,random,Q5A,"Separable, f(x)/(a + y)·y′ = g(x), new numbers","cos x/(2 + y) · y′ = sin x,  y(0) = 1",3,Separable
+15,with our method,Template 2,random,Q5B,"Simultaneous D.E. by Laplace, x′ + ay = f(t), y′ + bx = g(t)","y′ + z = t,  z′ + 4y = 0,  y(0) = 1, z(0) = −1",49,Simultaneous D.E.s
+15,with our method,Template 2,random,Q6A,"D-operator, ay″ + by′ + cy = e^(mx)",y″ + 4y′ + 3y = e^(2x),60,D-operator
+15,with our method,Template 2,random,Q6B,"Undetermined coefficients, ay″ + by′ + cy = k sin mx",y″ − 5y′ + 6y = 2 sin 4x,56,Undetermined coefficients
+16,with our method,Template 1,most likely,Q1,"First order, integrating factor (form x y′ + a y = f(x))","x y′ + 3y = x²,  y(1) = 2",9,Integrating factor (IF)
+16,with our method,Template 1,most likely,Q2,"Inverse Laplace, completing the square",L⁻¹{(s + 1)/(s² + 2s + 5)},39,Inverse Laplace
+16,with our method,Template 1,most likely,Q3,"Solving D.E. by Laplace, form y″ + by′ + cy = e^(kt)","y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",47,Solving D.E.s by Laplace
+16,with our method,Template 1,most likely,Q4,"Convolution theorem, form 1/(s²(s² + a²))",L⁻¹{1/(s²(s² + 1))} by convolution,42,Convolution
+16,with our method,Template 1,most likely,Q5,"D-operator, form F(D){e^(ax)V}",y″ + 2y′ − 3y = e^(2x) sin x,no known form,D-operator
+16,with our method,Template 1,most likely,Q6,"Separable, form f(x)·yⁿ","y′ = 2x y²,  y(0) = 1",2,Separable
+16,with our method,Template 1,random,Q1,"Bernoulli equation, form y′ + P(x)y = Q(x)yⁿ","y′ + y/x = x y²,  y(1) = 1",11,Bernoulli
+16,with our method,Template 1,random,Q2,"Solving D.E. by Laplace, form y″ + by′ + cy = power of t","y″ + 2y′ − 3y = t²,  y(0) = 0, y′(0) = 1",45,Solving D.E.s by Laplace
+16,with our method,Template 1,random,Q3,"Convolution theorem, form 1/(s(s + a))",L⁻¹{1/(s(s + 5))} by convolution,43,Convolution
+16,with our method,Template 1,random,Q4,"Solving D.E. by Laplace, form y″ + by′ + cy = 0","y″ + 5y′ + 6y = 0,  y(0) = 0, y′(0) = 1",46,Solving D.E.s by Laplace
+16,with our method,Template 1,random,Q5,"D-operator, form F(D){e^(ax)}",y″ + 6y′ + 8y = e^(4x),60,D-operator
+16,with our method,Template 1,random,Q6,"D-operator, form F(D²){sin ax}, open second order","y″ + 4y = sin 3x,  y(0) = 1, y′(0) = 0",61,D-operator
+16,with our method,Template 2,most likely,Q1A,"First order, integrating factor (form x y′ + a y = f(x))","x y′ + 4y = x³,  y(1) = 2",9,Integrating factor (IF)
+16,with our method,Template 2,most likely,Q1B,"Inverse Laplace, completing the square",L⁻¹{(2s + 7)/(s² + 6s + 13)},39,Inverse Laplace
+16,with our method,Template 2,most likely,Q2A,"D-operator, form F(D){e^(ax)V}",(D² + 2D − 3){e^(2x) sin x},58,D-operator
+16,with our method,Template 2,most likely,Q2B,"Separable, form f(x)·yⁿ","y′ = 4x²/y²,  y(0) = 1",2,Separable
+16,with our method,Template 2,most likely,Q3A,"Solving D.E. by Laplace, form y″ + by′ + cy = e^(kt)","y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",47,Solving D.E.s by Laplace
+16,with our method,Template 2,most likely,Q3B,"Undetermined coefficients, form ay″ + by′ + cy = power of x",y″ − 5y′ + 6y = x²,55,Undetermined coefficients
+16,with our method,Template 2,most likely,Q4A,"Inverse Laplace, squared factor N(s)/((s − a)²(s − b))",L⁻¹{(3s − 1)/((s − 2)²(s + 1))},38,Inverse Laplace
+16,with our method,Template 2,most likely,Q4B,"First order, a y′ + b y = f(x)","2y′ + 5y = e^(−x),  y(0) = 1",8,Integrating factor (IF)
+16,with our method,Template 2,most likely,Q5A,"Convolution theorem, form 1/(s²(s² + a²))",L⁻¹{1/(s²(s² + 1))} by convolution,42,Convolution
+16,with our method,Template 2,most likely,Q5B,"Solving D.E. by Laplace, form y″ + by′ + cy = power of t","y″ + 3y′ − 4y = t²,  y(0) = 1, y′(0) = −1",45,Solving D.E.s by Laplace
+16,with our method,Template 2,most likely,Q6A,"Convolution theorem, form 1/(s(s + a))",L⁻¹{1/(s(s + 3))} by convolution,43,Convolution
+16,with our method,Template 2,most likely,Q6B,"D-operator, form F(D²){sin ax + cos ax}",y″ + 4y = sin 3x + cos 3x,61,D-operator
+16,with our method,Template 2,random,Q1A,"Separable, form f(x)/(a + y)·y′ = g(x)",sin x/(2 + y) · y′ = cos x,3,Separable
+16,with our method,Template 2,random,Q1B,"Inverse Laplace, different linear factors",L⁻¹{(s + 5)/(s² + 3s − 4)},35,Inverse Laplace
+16,with our method,Template 2,random,Q2A,"D-operator, form F(D){e^(ax)}",y″ + 3y′ + 2y = e^(4x),60,D-operator
+16,with our method,Template 2,random,Q2B,"Separable, form f(x)·yⁿ","y′ = 2x/y²,  y(0) = 1",2,Separable
+16,with our method,Template 2,random,Q3A,"Convolution theorem, form 1/(s² + a²)²",L⁻¹{1/(s² + 1)²} by convolution,44,Convolution
+16,with our method,Template 2,random,Q3B,"Undetermined coefficients, form ay″ + by′ + cy = k sin mx",y″ − 4y′ + 4y = 5 sin x,56,Undetermined coefficients
+16,with our method,Template 2,random,Q4A,"Bernoulli equation, form y′ + P(x)y = Q(x)yⁿ","y′ + y = x y²,  y(0) = 1",11,Bernoulli
+16,with our method,Template 2,random,Q4B,"Definition of Laplace transform, proof of L{e^(±at)}",Prove that L{e^(−at)} = 1/(s + a),20,Definition (proofs)
+16,with our method,Template 2,random,Q5A,"Convolution theorem, form 1/(s²(s² + a²))",L⁻¹{1/(s²(s² + 4))} by convolution,42,Convolution
+16,with our method,Template 2,random,Q5B,"Solving D.E. by Laplace, form y″ + by′ + cy = 0","y″ + 5y′ + 6y = 0,  y(0) = 0, y′(0) = 1",46,Solving D.E.s by Laplace
+16,with our method,Template 2,random,Q6A,"Simultaneous D.E. by Laplace, form x′ + ay = f(t), y′ + bx = g(t)","x′ − 3y = cos t,  y′ + x = sin t,  x(0) = 1, y(0) = 0",49,Simultaneous D.E.s
+16,with our method,Template 2,random,Q6B,"Homogeneous second order, complex roots",y″ + 4y′ + 13y = 0,52,Homogeneous
+17,with our method,Template 1,most likely,Q1,"First order, integrating factor; form x y′ + a y = f(x), changed numbers","x y′ + 3y = 6x²,  y(1) = 5",9,Integrating factor (IF)
+17,with our method,Template 1,most likely,Q2,"Inverse Laplace, completing the square; form (ps+q)/(s²+bs+c), changed numbers",L⁻¹{(3s + 2)/(s² + 4s + 13)},39,Inverse Laplace
+17,with our method,Template 1,most likely,Q3,"Solve D.E. by Laplace, y″ + by′ + cy = e^(kt); exact question","y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",47,Solving D.E.s by Laplace
+17,with our method,Template 1,most likely,Q4,"Inverse Laplace, squared factor N(s)/((s−a)²(s−b)); changed numbers",L⁻¹{(5s − 1)/((s − 2)²(s + 1))},38,Inverse Laplace
+17,with our method,Template 1,most likely,Q5,"Second order, D-operator, F(D){e^(ax)V}; exact question","(D² + 2D − 3)y = e^(2x) sin x,  solve by the D-operator method",no known form,D-operator
+17,with our method,Template 1,most likely,Q6,"First order, integrating factor; form a y′ + b y = f(x), changed numbers","2y′ + 3y = e^(−x),  y(0) = 1",8,Integrating factor (IF)
+17,with our method,Template 1,random,Q1,"First order, Bernoulli; form y′ + P(x)y = Q(x)yⁿ, changed numbers","y′ + y = 4y³,  y(0) = 1/2",11,Bernoulli
+17,with our method,Template 1,random,Q2,"Convolution, 1/(s(s+a)); exact question",L⁻¹{1/(s(s + 3))} by convolution,43,Convolution
+17,with our method,Template 1,random,Q3,"Solve D.E. by Laplace, homogeneous y″ + by′ + cy = 0; changed numbers","y″ − 4y′ + 3y = 0,  y(0) = 2, y′(0) = 0",46,Solving D.E.s by Laplace
+17,with our method,Template 1,random,Q4,"Properties, shifting L{e^(at) f(t)}; changed numbers, two parts",(a) L{t³ e^(−2t)}   (b) L{e^(−4t) cos 3t},27 + 27,Properties
+17,with our method,Template 1,random,Q5,"Second order, undetermined coefficients, k sin mx; changed numbers",y″ − 3y′ + 2y = 4 sin x,56,Undetermined coefficients
+17,with our method,Template 1,random,Q6,"First order, separable; form y′ = f(x)·yⁿ (open place), changed numbers","y′ = 3x² y³,  y(0) = 1/2",2,Separable
+17,with our method,Template 2,most likely,Q1A,"First order, integrating factor; form x y′ + a y = f(x), changed numbers","x y′ + 4y = 8x²,  y(1) = 2",9,Integrating factor (IF)
+17,with our method,Template 2,most likely,Q1B,"Inverse Laplace, completing the square; changed numbers",L⁻¹{(4s − 3)/(s² − 6s + 25)},39,Inverse Laplace
+17,with our method,Template 2,most likely,Q2A,"Solve D.E. by Laplace, y″ + by′ + cy = e^(kt); exact question","y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",47,Solving D.E.s by Laplace
+17,with our method,Template 2,most likely,Q2B,"D-operator, F(D){e^(ax)V}; exact question",(D + 4){e^(3x) x²},58,D-operator
+17,with our method,Template 2,most likely,Q3A,"First order, integrating factor; form a y′ + b y = f(x), changed numbers","3y′ + 2y = e^(−x),  y(0) = 1",8,Integrating factor (IF)
+17,with our method,Template 2,most likely,Q3B,"Inverse Laplace, squared factor; changed numbers",L⁻¹{(3s − 2)/((s + 1)²(s − 3))},38,Inverse Laplace
+17,with our method,Template 2,most likely,Q4A,"Solve D.E. by Laplace, y′ + ay = 0; exact question","y′ − 5y = 0,  y(π) = 2",48,Solving D.E.s by Laplace
+17,with our method,Template 2,most likely,Q4B,"D-operator, F(D²){sin ax or cos ax}; exact question",(D² + 5){sin 4x},59,D-operator
+17,with our method,Template 2,most likely,Q5A,"First order, separable; form y′ = f(x)·yⁿ, changed numbers","y′ = 2x³ y²,  y(0) = 1",2,Separable
+17,with our method,Template 2,most likely,Q5B,"Convolution, 1/(s²(s²+a²)); exact question",L⁻¹{1/(s²(s² + 1))} by convolution,42,Convolution
+17,with our method,Template 2,most likely,Q6A,"Convolution, 1/(s(s+a)); exact question",L⁻¹{1/(s(s + 3))} by convolution,43,Convolution
+17,with our method,Template 2,most likely,Q6B,"Second order, undetermined coefficients, power of x; exact question",y″ − 5y′ + 6y = x²,55,Undetermined coefficients
+17,with our method,Template 2,random,Q1A,"First order, separable; form y′ = y² + a²; changed numbers","y′ = y² + 4,  y(0) = 0",4,Separable
+17,with our method,Template 2,random,Q1B,"Solve D.E. by Laplace, homogeneous y″ + by′ + cy = 0; changed numbers","y″ + 4y′ + 5y = 0,  y(0) = 1, y′(0) = 0",46,Solving D.E.s by Laplace
+17,with our method,Template 2,random,Q2A,"First order, integrating factor; cos x·y′ ± sin x·y = ±1 form; changed numbers","cos x · y′ − sin x · y = −1,  y(0) = 2",7,Integrating factor (IF)
+17,with our method,Template 2,random,Q2B,"D-operator, F(D){e^(ax)}; changed numbers",(D² + 3D − 4){e^(2x)},57,D-operator
+17,with our method,Template 2,random,Q3A,"Convolution, 1/(s²+a²)²; changed numbers",L⁻¹{1/(s² + 4)²} by convolution,44,Convolution
+17,with our method,Template 2,random,Q3B,"First order, integrating factor; P(x)y′ + 2axy = x form; changed numbers","(x² + 1) y′ + 2xy = x,  y(0) = 1",10,Integrating factor (IF)
+17,with our method,Template 2,random,Q4A,"Properties, multiply by t; changed numbers",L{t cos 3t},29,Properties
+17,with our method,Template 2,random,Q4B,"Solve D.E. by Laplace, y″ + by′ + cy = power of t; changed numbers","y″ + y′ − 2y = t,  y(0) = 0, y′(0) = 1",45,Solving D.E.s by Laplace
+17,with our method,Template 2,random,Q5A,"Properties, integral rule L{∫f}; changed numbers",L{∫₀ᵗ cos 2u du},33,Inverse Laplace + Properties
+17,with our method,Template 2,random,Q5B,"Definition, proof of L{sin at}; proofs never change",Prove that L{sin at} = a/(s² + a²),21,Definition (proofs)
+17,with our method,Template 2,random,Q6A,"Second order, undetermined coefficients, k e^(mx); changed numbers",y″ + 4y′ + 4y = 3e^(−x),54,Undetermined coefficients
+17,with our method,Template 2,random,Q6B,"Second order, undetermined coefficients, constant; changed numbers",y″ + 3y′ + 2y = 6,53,Undetermined coefficients
+18,with our method,Template 1,most likely,Q1,"Integrating factor, form x y′ + a y = f(x), changed numbers","x y′ + 3y = 9x²,  y(1) = 4",9,Integrating factor (IF)
+18,with our method,Template 1,most likely,Q2,"Inverse Laplace, completing the square (ps+q)/(s²+bs+c), changed numbers",L⁻¹{(3s + 7)/(s² + 6s + 13)},39,Inverse Laplace
+18,with our method,Template 1,most likely,Q3,"Inverse Laplace, squared factor N(s)/((s−a)²(s−b)), partial fractions",L⁻¹{(2s + 1)/((s + 2)²(s − 1))},38,Inverse Laplace
+18,with our method,Template 1,most likely,Q4,"Solve D.E. by Laplace, y″ + by′ + cy = e^(kt), exact","y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",47,Solving D.E.s by Laplace
+18,with our method,Template 1,most likely,Q5,"D-operator, F(D){e^(ax)V} (Theorem II), exact",1/(D² − 8D + 16){e^(4x) x²},58,D-operator
+18,with our method,Template 1,most likely,Q6,"D-operator, ay″ + by′ + cy = sin mx (Theorem III), exact",y″ + 3y′ + 2y = sin 2x,61,D-operator
+18,with our method,Template 1,random,Q1,"Bernoulli, y′ + P(x)y = Q(x)yⁿ, changed numbers","y′ + y = x y³,  y(0) = 1",11,Bernoulli
+18,with our method,Template 1,random,Q2,"Inverse Laplace by convolution, 1/(s(s+a)), exact",L⁻¹{1/(s(s + 3))} by convolution,43,Convolution
+18,with our method,Template 1,random,Q3,"Solve D.E. by Laplace, y′ + ay = 0, exact","y′ − 5y = 0,  y(π) = 2",48,Solving D.E.s by Laplace
+18,with our method,Template 1,random,Q4,"Solve D.E. by Laplace, y″ + by′ + cy = 0, exact","y″ − 2y′ + 4y = 0,  y(0) = 1, y′(0) = 2",46,Solving D.E.s by Laplace
+18,with our method,Template 1,random,Q5,"Undetermined coefficients, ay″ + by′ + cy = power of x, exact",y″ − 2y′ + 5y = 5x + 3,55,Undetermined coefficients
+18,with our method,Template 1,random,Q6,"D-operator, F(D²){sin ax or cos ax}, exact",1/(D² − 3){cos 2x},59,D-operator
+18,with our method,Template 2,most likely,Q1A,"Integrating factor, form x y′ + a y = f(x), changed numbers","x y′ + 4y = 12x²,  y(1) = 5",9,Integrating factor (IF)
+18,with our method,Template 2,most likely,Q1B,"Inverse Laplace by convolution, 1/(s²(s²+a²)), exact",L⁻¹{1/(s²(s² + 1))} by convolution,42,Convolution
+18,with our method,Template 2,most likely,Q2A,"Separable, y′ = f(x)·yⁿ, changed numbers","y′ = 3x² y²,  y(0) = 1",2,Separable
+18,with our method,Template 2,most likely,Q2B,"Inverse Laplace, completing the square, changed numbers",L⁻¹{(2s − 3)/(s² − 2s + 5)},39,Inverse Laplace
+18,with our method,Template 2,most likely,Q3A,"Integrating factor, a y′ + b y = f(x), changed numbers","2y′ + 5y = 10e^(−x),  y(0) = 1",8,Integrating factor (IF)
+18,with our method,Template 2,most likely,Q3B,"Solve D.E. by Laplace, y″ + by′ + cy = e^(kt), exact","y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",47,Solving D.E.s by Laplace
+18,with our method,Template 2,most likely,Q4A,"Inverse Laplace, squared factor N(s)/((s−a)²(s−b)), changed numbers",L⁻¹{(s + 5)/((s + 2)(s − 1)²)},38,Inverse Laplace
+18,with our method,Template 2,most likely,Q4B,"D-operator, F(D){e^(ax)V} (Theorem II), exact",(D² + 2D − 3){e^(2x) sin x},58,D-operator
+18,with our method,Template 2,most likely,Q5A,"Inverse Laplace by convolution, 1/(s(s+a)), exact",L⁻¹{1/(s(s + 3))} by convolution,43,Convolution
+18,with our method,Template 2,most likely,Q5B,"Undetermined coefficients, ay″ + by′ + cy = power of x, exact",y″ − 5y′ + 6y = x²,55,Undetermined coefficients
+18,with our method,Template 2,most likely,Q6A,"Solve D.E. by Laplace, y′ + ay = 0, exact","y′ − 5y = 0,  y(π) = 2",48,Solving D.E.s by Laplace
+18,with our method,Template 2,most likely,Q6B,"D-operator, F(D²){sin ax or cos ax}, exact",1/(D² + 4){sin 3x + cos 3x},59,D-operator
+18,with our method,Template 2,random,Q1A,"Bernoulli, y′ + P(x)y = Q(x)yⁿ, changed numbers","y′ + (1/x) y = x y²,  y(1) = 1",11,Bernoulli
+18,with our method,Template 2,random,Q1B,"Inverse Laplace by convolution, 1/(s²+a²)², changed numbers",L⁻¹{1/(s² + 4)²} by convolution,44,Convolution
+18,with our method,Template 2,random,Q2A,"Inverse Laplace, different linear factors N(s)/((s−a)(s−b)), changed numbers",L⁻¹{(4s + 1)/(s² + 5s + 4)},35,Inverse Laplace
+18,with our method,Template 2,random,Q2B,"D-operator, ay″ + by′ + cy = e^(mx), exact",y″ + 4y′ + 3y = e^(2x),60,D-operator
+18,with our method,Template 2,random,Q3A,"Separable, f(x)/(a+y)·y′ = g(x), changed numbers",sin 2x/(2 + y) · y′ = cos 2x,3,Separable
+18,with our method,Template 2,random,Q3B,"Simultaneous D.E. by Laplace, changed numbers","x′ − y = cos t,  y′ + x = sin t,  x(0) = 0, y(0) = 1",49,Simultaneous D.E.s
+18,with our method,Template 2,random,Q4A,"Inverse Laplace, N(s)/((s−a)(s²+b²)), changed numbers",L⁻¹{(5s² + 8s − 1)/((s + 3)(s² + 1))},40,Inverse Laplace
+18,with our method,Template 2,random,Q4B,"D-operator, F(D²){cos ax}, exact",1/(D² − 3){cos 2x},59,D-operator
+18,with our method,Template 2,random,Q5A,"Separable, y′ = y² + a², changed numbers","y′ = y² + 4,  y(0) = 0",4,Separable
+18,with our method,Template 2,random,Q5B,"Solve D.E. by Laplace, y″ + by′ + cy = 0, changed numbers","y″ + 5y′ + 6y = 0,  y(0) = 0, y′(0) = 1",46,Solving D.E.s by Laplace
+18,with our method,Template 2,random,Q6A,"Inverse Laplace by convolution, 1/(s²(s²+a²)), changed numbers",L⁻¹{1/(s²(s² + 4))} by convolution,42,Convolution
+18,with our method,Template 2,random,Q6B,"Homogeneous, equal roots, changed numbers","y″ − 6y′ + 9y = 0,  y(0) = 1, y′(0) = 2",51,Homogeneous
+19,with our method,Template 1,most likely,Q1,"integrating factor, form x y′ + a y = f(x)","x y′ + 4y = 6x³,  y(1) = 2",9,Integrating factor (IF)
+19,with our method,Template 1,most likely,Q2,"inverse Laplace, completing the square (ps + q)/(s² + bs + c)",(a) L⁻¹{(s + 3)/(s² + 6s + 25)}   (b) L⁻¹{(2s − 1)/(s² − 4s + 13)},39 + 39,Inverse Laplace
+19,with our method,Template 1,most likely,Q3,"Laplace solution of D.E., form y″ + by′ + cy = e^(kt)","y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",47,Solving D.E.s by Laplace
+19,with our method,Template 1,most likely,Q4,"convolution theorem, form 1/(s²(s² + a²)) and 1/(s(s + a))",(a) L⁻¹{1/(s²(s² + 1))} by convolution   (b) L⁻¹{1/(s(s + 3))} by convolution,42 + 43,Convolution
+19,with our method,Template 1,most likely,Q5,"D-operator, F(D){e^(ax) V} and F(D²){sin ax, cos ax}",(a) (D² + 2D − 3){e^(2x) sin x}   (b) 1/(D² + 4){sin 3x + cos 3x},58 + 59,D-operator
+19,with our method,Template 1,most likely,Q6,"separable, form y′ = f(x)·yⁿ","y′ = 4x³ y²,  y(0) = 1",2,Separable
+19,with our method,Template 1,random,Q1,"Bernoulli, form y′ + P(x)y = Q(x)yⁿ","y′ + 3y = 2e^(−x) y²,  y(0) = 1",11,Bernoulli
+19,with our method,Template 1,random,Q2,"convolution, forms 1/(s² + a²)² and 1/(s(s² + a²))",(a) L⁻¹{1/(s² + 1)²} by convolution   (b) L⁻¹{1/(s(s² + 9))} by convolution,44 + no known form,Convolution
+19,with our method,Template 1,random,Q3,"Laplace solution of D.E., homogeneous form y″ + by′ + cy = 0","y″ − 2y′ + 4y = 0,  y(0) = 1, y′(0) = 2",46,Solving D.E.s by Laplace
+19,with our method,Template 1,random,Q4,"Laplace solution of D.E., form y″ + by′ + cy = power of t with e^(kt)","y″ − 3y′ + 2y = 4t + e^(3t),  y(0) = 1, y′(0) = −1",45,Solving D.E.s by Laplace
+19,with our method,Template 1,random,Q5,"undetermined coefficients, form ay″ + by′ + cy = power of x",y″ − 2y′ + 5y = 5x + 3,55,Undetermined coefficients
+19,with our method,Template 1,random,Q6,"D-operator, form ay″ + by′ + cy = e^(mx)",y″ + 6y′ + 9y = e^(2x),60,D-operator
+19,with our method,Template 2,most likely,Q1A,"inverse Laplace, completing the square",L⁻¹{(2s + 5)/(s² + 4s + 20)},39,Inverse Laplace
+19,with our method,Template 2,most likely,Q1B,"integrating factor, form a y′ + b y = f(x)","2y′ + 5y = 10e^(−x),  y(0) = 1",8,Integrating factor (IF)
+19,with our method,Template 2,most likely,Q2A,"D-operator, F(D){e^(ax) V}",(D² + 2D − 3){e^(2x) sin x},58,D-operator
+19,with our method,Template 2,most likely,Q2B,"convolution theorem, form 1/(s²(s² + a²))",L⁻¹{1/(s²(s² + 1))} by convolution,42,Convolution
+19,with our method,Template 2,most likely,Q3A,"separable, form y′ = f(x)·yⁿ","y′ = 6x y²,  y(0) = 1/2",2,Separable
+19,with our method,Template 2,most likely,Q3B,"Laplace solution of D.E., form y″ + by′ + cy = e^(kt)","y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",47,Solving D.E.s by Laplace
+19,with our method,Template 2,most likely,Q4A,"inverse Laplace, squared factor N(s)/((s − a)²(s − b))",L⁻¹{(3s + 2)/((s − 1)²(s + 4))},38,Inverse Laplace
+19,with our method,Template 2,most likely,Q4B,"undetermined coefficients, form ay″ + by′ + cy = power of x",y″ − 5y′ + 6y = x²,55,Undetermined coefficients
+19,with our method,Template 2,most likely,Q5A,"convolution theorem, form 1/(s(s + a))",L⁻¹{1/(s(s + 3))} by convolution,43,Convolution
+19,with our method,Template 2,most likely,Q5B,"Laplace solution of D.E., form y′ + ay = 0","y′ − 5y = 0,  y(π) = 2",48,Solving D.E.s by Laplace
+19,with our method,Template 2,most likely,Q6A,"D-operator, F(D²){sin ax, cos ax}",1/(D² + 4){sin 3x + cos 3x},59,D-operator
+19,with our method,Template 2,most likely,Q6B,"integrating factor, form x y′ + a y = f(x)","x y′ + 3y = 12x²,  y(1) = 4",9,Integrating factor (IF)
+19,with our method,Template 2,random,Q1A,"Bernoulli, form y′ + P(x)y = Q(x)yⁿ","y′ + 4y = 8y²,  y(0) = 1",11,Bernoulli
+19,with our method,Template 2,random,Q1B,"integrating factor, form cos x·y′ ± sin x·y = ±1","cos x · y′ − sin x · y = 1,  y(0) = 1",7,Integrating factor (IF)
+19,with our method,Template 2,random,Q2A,"integrating factor, form P(x)y′ + 2axy = x","(x² + 3) y′ + 2xy = x,  y(0) = 1",10,Integrating factor (IF)
+19,with our method,Template 2,random,Q2B,"Laplace solution of D.E., form y″ + by′ + cy = power of t","y″ + 3y′ − 4y = t²,  y(0) = 1, y′(0) = −1",45,Solving D.E.s by Laplace
+19,with our method,Template 2,random,Q3A,"inverse Laplace, different factors N(s)/((s − a)(s − b))",L⁻¹{(5s − 1)/(s² + s − 6)},35,Inverse Laplace
+19,with our method,Template 2,random,Q3B,"Laplace solution of D.E., homogeneous form y″ + by′ + cy = 0","y″ − 2y′ + 4y = 0,  y(0) = 1, y′(0) = 2",46,Solving D.E.s by Laplace
+19,with our method,Template 2,random,Q4A,"simultaneous D.E. by Laplace, form x′ + ay = f(t), y′ + bx = g(t)","y′ + z = t,  z′ + 4y = 0,  y(0) = 1, z(0) = −1",49,Simultaneous D.E.s
+19,with our method,Template 2,random,Q4B,"inverse Laplace, form 2as/(s² + a²)²",L⁻¹{4s/(s² + 4)²},41,Inverse Laplace
+19,with our method,Template 2,random,Q5A,"proof, definition of Laplace transform, form L{e^(at)}",Prove that L{e^(at)} = 1/(s − a),20,Definition (proofs)
+19,with our method,Template 2,random,Q5B,"undetermined coefficients, form ay″ + by′ + cy = power of x",y″ − 2y′ + 5y = 5x + 3,55,Undetermined coefficients
+19,with our method,Template 2,random,Q6A,"D-operator, form F(D){e^(ax)}",(D² + 2D − 3){e^(ax)},57,D-operator
+19,with our method,Template 2,random,Q6B,"D-operator, form ay″ + by′ + cy = e^(mx)",y″ + 4y′ + 3y = e^(2x),60,D-operator
+20,with our method,Template 1,most likely,Q1,"Integrating factor, form x y′ + a y = f(x), changed numbers","x y′ + 3y = 12x²,  y(1) = 2",9,Integrating factor (IF)
+20,with our method,Template 1,most likely,Q2,"Inverse Laplace, completing the square (ps+q)/(s²+bs+c), changed numbers, two parts",(a) L⁻¹{(3s − 1)/(s² + 4s + 13)}   (b) L⁻¹{(2s + 5)/(s² − 2s + 10)},39 + 39,Inverse Laplace
+20,with our method,Template 1,most likely,Q3,"Solving D.E. by Laplace, y″+by′+cy=e^(kt) (exact question)","y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",47,Solving D.E.s by Laplace
+20,with our method,Template 1,most likely,Q4,"Inverse Laplace by convolution, 1/(s²(s²+a²)) (exact question)",L⁻¹{1/(s²(s² + 1))} by convolution,42,Convolution
+20,with our method,Template 1,most likely,Q5,"D-operator, F(D){e^(ax)V} (exact question)",(D² − 8D + 16)y = e^(4x) x²,no known form,D-operator
+20,with our method,Template 1,most likely,Q6,"D-operator, F(D²){sin ax} (exact question), open place","(D² + 5)y = sin 4x, solved by the D-operator method with the complementary function",61,D-operator
+20,with our method,Template 1,random,Q1,"Bernoulli, y′ + P(x)y = Q(x)yⁿ, changed numbers","y′ + 3y = 6y²,  y(0) = 1",11,Bernoulli
+20,with our method,Template 1,random,Q2,"Inverse Laplace, squared factor and N(s)/((s−a)(s²+b²)), changed numbers, two parts",(a) L⁻¹{(2s + 5)/((s − 2)²(s + 1))}   (b) L⁻¹{(4s² + 7s − 2)/((s + 2)(s² + 4))},38 + 40,Inverse Laplace
+20,with our method,Template 1,random,Q3,Simultaneous D.E.s by Laplace (exact question),"y′ + z = t,  z′ + 4y = 0,  y(0) = 1, z(0) = −1",49,Simultaneous D.E.s
+20,with our method,Template 1,random,Q4,"Solving D.E. by Laplace, y″+by′+cy=0 (exact question)","y″ − 2y′ + 4y = 0,  y(0) = 1, y′(0) = 2",46,Solving D.E.s by Laplace
+20,with our method,Template 1,random,Q5,"Undetermined coefficients, ay″+by′+cy=power of x (exact question)",y″ − 2y′ + 5y = 5x + 3,55,Undetermined coefficients
+20,with our method,Template 1,random,Q6,"Separable, f(x)·yⁿ form, changed numbers, open place","y′ = 4x³ y²,  y(0) = 1/2",2,Separable
+20,with our method,Template 2,most likely,Q1A,"Integrating factor, x y′ + a y = f(x), changed numbers","x y′ + 4y = 8x³,  y(1) = 3",9,Integrating factor (IF)
+20,with our method,Template 2,most likely,Q1B,"Inverse Laplace, completing the square, changed numbers",L⁻¹{(2s − 3)/(s² + 6s + 25)},39,Inverse Laplace
+20,with our method,Template 2,most likely,Q2A,"Solving D.E. by Laplace, y″+by′+cy=e^(kt) (exact question)","y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2",47,Solving D.E.s by Laplace
+20,with our method,Template 2,most likely,Q2B,"D-operator, F(D){e^(ax)V} (exact question)",(D² − 8D + 16)y = e^(4x) x²,no known form,D-operator
+20,with our method,Template 2,most likely,Q3A,"Separable, f(x)·yⁿ form, changed numbers","y′ = 3x² y²,  y(0) = 1/2",2,Separable
+20,with our method,Template 2,most likely,Q3B,"Convolution, 1/(s²(s²+a²)) (exact question)",L⁻¹{1/(s²(s² + 1))} by convolution,42,Convolution
+20,with our method,Template 2,most likely,Q4A,"Undetermined coefficients, power of x (exact question)",y″ − 5y′ + 6y = x²,55,Undetermined coefficients
+20,with our method,Template 2,most likely,Q4B,"Inverse Laplace, N(s)/((s−a)²(s−b)), changed numbers",L⁻¹{(s + 5)/((s − 2)²(s + 1))},38,Inverse Laplace
+20,with our method,Template 2,most likely,Q5A,"Integrating factor, a y′ + b y = f(x), changed numbers","3y′ + 5y = 10x,  y(0) = 1",8,Integrating factor (IF)
+20,with our method,Template 2,most likely,Q5B,"Solving D.E. by Laplace, y′+ay=0 (exact question)","y′ − 5y = 0,  y(π) = 2",48,Solving D.E.s by Laplace
+20,with our method,Template 2,most likely,Q6A,"D-operator, F(D²){sin ax} (exact question)",(D² + 5)y = sin 4x,61,D-operator
+20,with our method,Template 2,most likely,Q6B,"Convolution, 1/(s(s+a)) (exact question)",L⁻¹{1/(s(s + 3))} by convolution,43,Convolution
+20,with our method,Template 2,random,Q1A,"Bernoulli, changed numbers",y′ − (1/x)y = x y²,11,Bernoulli
+20,with our method,Template 2,random,Q1B,"Inverse Laplace, N(s)/((s−a)(s−b)), changed numbers",L⁻¹{(2s − 1)/(s² + 3s − 4)},35,Inverse Laplace
+20,with our method,Template 2,random,Q2A,"Direct integration, y′ = f(x) (exact question)",y′ = 7x² + sin x,1,Direct integration
+20,with our method,Template 2,random,Q2B,"Solving D.E. by Laplace, y″+by′+cy=e^(kt) (exact question)","y″ + 3y′ + 2y = eᵗ,  y(0) = 1, y′(0) = 0",47,Solving D.E.s by Laplace
+20,with our method,Template 2,random,Q3A,"Exact D.E., M dx + N dy = 0 (exact question)",(3x² + 2y)dx + 2x dy = 0,6,Exact
+20,with our method,Template 2,random,Q3B,"Convolution, 1/(s²+a²)² (exact question)",L⁻¹{1/(s² + 1)²} by convolution,44,Convolution
+20,with our method,Template 2,random,Q4A,"Homogeneous 2nd order, two real roots (exact question)",2y″ + 5y′ − 3y = 0,50,Homogeneous
+20,with our method,Template 2,random,Q4B,"Proof, L{cos at} by the definition (exact question)",Prove that L{cos at} = s/(s² + a²),22,Definition (proofs)
+20,with our method,Template 2,random,Q5A,"Undetermined coefficients, k e^(mx) (exact question)",y″ + 14y′ + 49y = 4e^(5x),54,Undetermined coefficients
+20,with our method,Template 2,random,Q5B,"Proof, multiply by tⁿ rule (exact question)",Prove that L{tⁿ f(t)} = (−1)ⁿ F⁽ⁿ⁾(s),30,Properties
+20,with our method,Template 2,random,Q6A,"D-operator, ay″+by′+cy=e^(mx) (exact question)",y″ + 4y′ + 3y = e^(2x),60,D-operator
+20,with our method,Template 2,random,Q6B,Simultaneous D.E.s by Laplace (exact question),"y′ + z = t,  z′ + 4y = 0,  y(0) = 1, z(0) = −1",49,Simultaneous D.E.s

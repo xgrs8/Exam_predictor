@@ -1,0 +1,63 @@
+form_no,form,subject,proof,questions_in_bank,times_in_exams,F,exact_all_questions,changed,overall_template_1,overall_template_2,recipe
+1,y′ = f(x),Direct integration,no,6,0,1,0.032062,0.021375,0.053437,0.104018,"Choose y first, then differentiate it to get f(x)."
+2,y′ = f(x)·yⁿ,Separable,no,3,2,0.3,0.056857,0.052039,0.108896,0.205934,"Choose a clean y, then separate x and y backwards."
+3,f(x)/(a + y) · y′ = g(x),Separable,no,1,1,0.233333,0.052039,0.040475,0.092514,0.176468,"Choose the number a and the power of sin x, cos x or x."
+4,y′ = y² + a²,Separable,no,1,1,0.233333,0.002409,0.040475,0.042884,0.083929,Choose a and the point where y = 0. The answer is always a tan.
+5,y′ = y(y + a)/(x(x + b)),Separable,no,1,1,0.233333,0.002409,0.040475,0.042884,0.083929,"Keep b = a or b = −a, so the powers disappear."
+6,M dx + N dy = 0,Exact,no,2,0,1,0.020887,0.013925,0.034812,0.068413,"Choose the answer F(x, y) first. M is its x-derivative and N is its y-derivative."
+7,cos x · y′ ± sin x · y = ±1,Integrating factor (IF),no,2,1,0.233333,0.014671,0.038536,0.053207,0.103584,Change the sign and the starting value.
+8,a y′ + b y = f(x),Integrating factor (IF),no,4,0,0.166667,0.069675,0.027526,0.097201,0.184954,"Choose y first, with a clean particular part, then put it in the left side to get f(x)."
+9,x y′ + a y = f(x),Integrating factor (IF),no,5,2,0.3,0.104513,0.049547,0.154059,0.284385,"Choose y first (a power of x plus C), then put it in the left side to get f(x)."
+10,P(x) y′ + 2axy = x,Integrating factor (IF),no,2,2,0.3,0.006117,0.049547,0.055664,0.108229,"Change a and P(x), but keep x alone on the right side."
+11,y′ + P(x)y = Q(x)yⁿ,Bernoulli,no,2,1,1,0.056393,0.070005,0.126398,0.236819,"Choose the clean answer for the new variable v, then go back to y."
+12,(px + q)/((x − a)(x − b)),Partial fractions,no,2,0,0.151515,0.006598,0.00622,0.012818,0.025471,"Choose the two small fractions first, then add them."
+13,N(x)/((x − a)²(x − b)),Partial fractions,no,2,0,0.151515,0.006598,0.00622,0.012818,0.025471,"Choose the three small fractions first, then add them."
+14,N(x)/((x² + bx + c)(x − a)),Partial fractions,no,2,0,0.151515,0.006598,0.00622,0.012818,0.025471,"Choose the two small fractions first, then add them."
+15,N(x)/(x² + a)²,Partial fractions,no,1,0,0.151515,0.002199,0.00622,0.008419,0.016767,"Choose the two small fractions first, then add them."
+16,Top degree ≥ bottom degree,Partial fractions,no,3,0,0.151515,0.008797,0.00622,0.015017,0.029808,"Choose the division result and the remainder, then multiply back."
+17,N(x)/(x(x − a)³),Partial fractions,no,1,1,0.242424,0.002281,0.009952,0.012233,0.024316,"Choose the three small fractions first, then add them."
+18,Proof: L{1},Definition (proofs),yes,1,0,0.10989,0.031958,0.006555,0.038513,0.075543,A proof never changes.
+19,Proof: L{t},Definition (proofs),yes,1,0,0.10989,0.031958,0.006555,0.038513,0.075543,A proof never changes.
+20,Proof: L{e^(±at)},Definition (proofs),yes,2,1,0.186813,0.035272,0.011144,0.046416,0.090678,A proof never changes.
+21,Proof: L{sin at},Definition (proofs),yes,1,1,0.186813,0.031958,0.011144,0.043102,0.084346,A proof never changes.
+22,Proof: L{cos at},Definition (proofs),yes,1,0,0.10989,0.031958,0.006555,0.038513,0.075543,A proof never changes.
+23,Proof: L{sinh at},Definition (proofs),yes,1,1,0.186813,0.031958,0.011144,0.043102,0.084346,A proof never changes.
+24,Proof: L{cosh at},Definition (proofs),yes,1,0,0.10989,0.031958,0.006555,0.038513,0.075543,A proof never changes.
+25,Linearity: L{a f + b g},Properties,no,2,0,0.153846,0.009918,0.026447,0.036365,0.071407,Change the numbers and use the table.
+26,Proof: linearity rule,Properties,yes,1,0,0.208333,0.043168,0.009593,0.052761,0.102739,A proof never changes.
+27,Shifting: L{e^(at) f(t)},Properties,no,6,0,0.153846,0.044629,0.026447,0.071076,0.137101,"Change a and b, or change the function next to e^(at)."
+28,Proof: shifting rule,Properties,yes,1,0,0.208333,0.043168,0.009593,0.052761,0.102739,A proof never changes.
+29,Multiply by t: L{tⁿ f(t)},Properties,no,2,1,0.230769,0.008142,0.039671,0.047813,0.093339,"Change a, or change between sin, cos, sinh and cosh."
+30,Proof: multiply by tⁿ rule,Properties,yes,1,0,0.208333,0.043168,0.009593,0.052761,0.102739,A proof never changes.
+31,Divide by t: L{f(t)/t},Properties,no,2,1,0.230769,0.008142,0.039671,0.047813,0.093339,"Change a, or use two exponentials, which gives ln."
+32,Proof: divide by t rule,Properties,yes,1,2,0.375,0.043168,0.017267,0.060436,0.117219,A proof never changes.
+33,Integral: L{∫f},Properties,no,3,1,0.289249,0.035126,0.064577,0.099703,0.189465,Change the function inside the integral.
+34,Straight from the table,Inverse Laplace,no,2,0,0.05848,0.031943,0.024906,0.056849,0.110466,"Choose f(t) from the table, then write its F(s)."
+35,"N(s)/((s − a)(s − b)…), different factors",Inverse Laplace,no,3,1,0.111111,0.051294,0.047322,0.098616,0.187507,"Choose the answer (exponentials with whole numbers), then add the fractions."
+36,N(s)/(s − a)³,Inverse Laplace,no,1,0,0.05848,0.015971,0.024906,0.040878,0.080084,Choose a and the top number so that the answer has no fractions.
+37,"F(s)/s, integral rule",Inverse Laplace,no,1,0,0.05848,0.015971,0.024906,0.040878,0.080084,"Change a, or use s² + a² instead of s + a."
+38,"N(s)/((s − a)²(s − b)), squared factor",Inverse Laplace,no,4,3,0.216374,0.042083,0.092154,0.134237,0.250454,"Choose the answer first, then add the three fractions."
+39,"(ps + q)/(s² + bs + c), completing the square",Inverse Laplace,no,3,3,0.216374,0.067265,0.092154,0.159419,0.293424,"Choose e^(at)(p cos wt + q sin wt) with whole numbers, then build F(s)."
+40,N(s)/((s − a)(s² + b²)),Inverse Laplace,no,1,1,0.111111,0.00338,0.047322,0.050702,0.098834,"Choose the exponential, cos and sin parts first, then add the fractions."
+41,2as/(s² + a²)²,Inverse Laplace,no,1,1,0.111111,0.00338,0.047322,0.050702,0.098834,"Change a, or change + to −, which gives sinh."
+42,1/(s²(s² + a²)),Convolution,no,1,2,0.380952,0.160289,0.040708,0.200997,0.361595,Change a. The answer keeps the same shape.
+43,1/(s(s + a)),Convolution,no,1,1,0.309524,0.160289,0.033076,0.193365,0.349339,Change a and its sign.
+44,1/(s² + a²)²,Convolution,no,1,1,0.309524,0.005937,0.033076,0.039012,0.076502,Change a. The answer keeps the same shape.
+45,y″ + by′ + cy = power of t (with or without e^(kt)),Solving D.E.s by Laplace,no,2,1,0.233333,0.056285,0.041893,0.098178,0.186717,"Choose the roots and the full answer, then calculate b, c, the right side and the conditions."
+46,y″ + by′ + cy = 0,Solving D.E.s by Laplace,no,2,1,0.233333,0.056285,0.041893,0.098178,0.186717,"Choose the roots and the full answer, then calculate b, c and the conditions."
+47,y″ + by′ + cy = e^(kt),Solving D.E.s by Laplace,no,2,2,0.3,0.153893,0.053862,0.207755,0.372348,"Choose the roots and the full answer, then calculate b, c, the right side and the conditions."
+48,y′ + ay = 0,Solving D.E.s by Laplace,no,1,1,0.233333,0.102595,0.041893,0.144488,0.2681,"Choose a, the point and the value there."
+49,"x′ + ay = f(t),  y′ + bx = g(t)",Simultaneous D.E.s,no,3,0,1,0.140562,0.093708,0.23427,0.413658,"Choose x(t) and y(t) first, then calculate the right sides and the conditions."
+50,"ay″ + by′ + cy = 0, two real roots",Homogeneous,no,1,0,0.333333,0.039508,0.026338,0.065846,0.127357,"Choose two clean roots, then b and c come from them."
+51,"ay″ + by′ + cy = 0, equal roots",Homogeneous,no,1,0,0.333333,0.039508,0.026338,0.065846,0.127357,Choose one root r. Then b = −2r and c = r².
+52,"ay″ + by′ + cy = 0, complex roots",Homogeneous,no,1,0,0.333333,0.039508,0.026338,0.065846,0.127357,Choose the roots p ± qi. Then b = −2p and c = p² + q².
+53,ay″ + by′ + cy = constant,Undetermined coefficients,no,1,0,0.25,0.01548,0.0258,0.041281,0.080857,Choose the roots and the particular answer k. The right side is c × k.
+54,ay″ + by′ + cy = k e^(mx),Undetermined coefficients,no,2,0,0.25,0.046441,0.0258,0.072241,0.139264,"Choose the roots and the particular answer E e^(mx), then calculate the right side."
+55,ay″ + by′ + cy = power of x,Undetermined coefficients,no,2,0,0.25,0.061921,0.0258,0.087722,0.167748,"Choose the roots and the particular answer px + q, then calculate the right side."
+56,ay″ + by′ + cy = k sin mx,Undetermined coefficients,no,1,0,0.25,0.030961,0.0258,0.056761,0.1103,"Choose the roots and clean numbers for cos and sin, then calculate the right side."
+57,F(D){e^(ax)},D-operator,no,2,0,0.2,0.040112,0.034764,0.074876,0.144146,"Change the numbers in F(D), then put a in place of D."
+58,F(D){e^(ax) V},D-operator,no,4,0,0.2,0.080224,0.034764,0.114988,0.216754,"Change F(D) and V, then use D + a in place of D."
+59,F(D²){sin ax or cos ax},D-operator,no,4,0,0.2,0.080224,0.034764,0.114988,0.216754,"Change the numbers, then put −a² in place of D²."
+60,ay″ + by′ + cy = e^(mx),D-operator,no,2,0,0.2,0.040112,0.034764,0.074876,0.144146,Choose the roots and m so that F(m) is a small number.
+61,ay″ + by′ + cy = sin mx,D-operator,no,1,0,0.2,0.020056,0.034764,0.05482,0.106635,Choose the roots and m so that the bottom number stays small.
+62,∫ sin² or cos²,Basic integration,no,1,1,1,0.000082,0.001481,0.001564,0.003125,"Change between sin² and cos², or change the angle."
