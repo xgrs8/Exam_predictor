@@ -1,0 +1,155 @@
+{
+ "t1_likely": [
+  {
+   "method": "exact differential equation",
+   "q": "(4x + 5y) dx + (5x + 6y) dy = 0"
+  },
+  {
+   "method": "integrating factor, linear first order",
+   "q": "x y′ + y = x²,  y(1) = 2"
+  },
+  {
+   "method": "Bernoulli equation",
+   "q": "y′ − y = x y³"
+  },
+  {
+   "method": "Laplace transform solution of a second-order ODE with initial conditions",
+   "q": "y″ − 4y′ + 3y = 6e^(−t),  y(0) = 0,  y′(0) = 1"
+  },
+  {
+   "method": "inverse Laplace by partial fractions",
+   "q": "L⁻¹{(2s − 1)/((s − 1)(s + 2))}"
+  },
+  {
+   "method": "undetermined coefficients, complex roots",
+   "q": "y″ + 2y′ + 5y = 10 cos x"
+  }
+ ],
+ "t1_random": [
+  {
+   "method": "direct integration with initial condition",
+   "q": "y′ = 6x² − 4 sin x,  y(0) = 2"
+  },
+  {
+   "method": "separable variables",
+   "q": "y′ = x(1 + y)"
+  },
+  {
+   "method": "Laplace transform by definition",
+   "q": "Prove that L{t³} = 6/s⁴"
+  },
+  {
+   "method": "shifting property",
+   "q": "Find L{t³ e^(−2t)}"
+  },
+  {
+   "method": "second-order homogeneous, repeated root",
+   "q": "4y″ − 4y′ + y = 0"
+  },
+  {
+   "method": "simultaneous ODE by Laplace transform",
+   "q": "x′ + 2y = 0,  y′ − 2x = 0,  x(0) = 1, y(0) = 0"
+  }
+ ],
+ "t2_likely": [
+  {
+   "method": "partial fractions, distinct linear factors",
+   "q": "(5x + 1)/(x² + 2x − 3)"
+  },
+  {
+   "method": "Laplace of t times a function (multiplying by t)",
+   "q": "Find L{t sin 3t}"
+  },
+  {
+   "method": "inverse Laplace, completing the square",
+   "q": "L⁻¹{(s + 4)/(s² + 6s + 13)}"
+  },
+  {
+   "method": "inverse Laplace by convolution",
+   "q": "L⁻¹{1/(s(s² + 9))}"
+  },
+  {
+   "method": "integrating factor, linear first order",
+   "q": "y′ + 2y = e^(−x),  y(0) = 1"
+  },
+  {
+   "method": "separable variables",
+   "q": "3y² y′ = x + 1"
+  },
+  {
+   "method": "undetermined coefficients, exponential right-hand side",
+   "q": "y″ − 3y′ + 2y = e^(3x)"
+  },
+  {
+   "method": "D-operator, particular integral (sine/cosine rule)",
+   "q": "(D² + 4)y = cos 3x"
+  },
+  {
+   "method": "Laplace solution of a second-order ODE",
+   "q": "y″ + 4y = 8,  y(0) = 0,  y′(0) = 1"
+  },
+  {
+   "method": "simultaneous ODE by Laplace transform",
+   "q": "x′ = x + 2y,  y′ = 3x + 2y,  x(0) = 1, y(0) = 0"
+  },
+  {
+   "method": "Laplace of f(t)/t (division by t)",
+   "q": "Find L{(e^(−t) − e^(−3t))/t}"
+  },
+  {
+   "method": "second-order homogeneous, real distinct roots",
+   "q": "3y″ − 4y′ + y = 0"
+  }
+ ],
+ "t2_random": [
+  {
+   "method": "direct integration with initial condition",
+   "q": "y′ = 3x⁴ + cos 2x,  y(0) = 1"
+  },
+  {
+   "method": "Laplace of an exponential times cosine (shifting)",
+   "q": "Find L{e^(2t) cos 4t}"
+  },
+  {
+   "method": "partial fractions, repeated linear factor",
+   "q": "(x + 5)/((x − 2)²(x + 1))"
+  },
+  {
+   "method": "inverse Laplace by partial fractions",
+   "q": "L⁻¹{(3s + 7)/((s + 1)(s + 3))}"
+  },
+  {
+   "method": "exact differential equation",
+   "q": "(2xy + 3) dx + (x² − 1) dy = 0"
+  },
+  {
+   "method": "Bernoulli equation",
+   "q": "y′ + y/x = x y²"
+  },
+  {
+   "method": "undetermined coefficients, polynomial right-hand side",
+   "q": "y″ + y′ − 6y = 12x"
+  },
+  {
+   "method": "D-operator with shifting theorem",
+   "q": "(D² − 2D + 5)y = e^x sin 2x"
+  },
+  {
+   "method": "Laplace solution of a second-order ODE",
+   "q": "y″ + 5y′ + 6y = 2e^(−t),  y(0) = 0,  y′(0) = 1"
+  },
+  {
+   "method": "Laplace solution of a first-order ODE",
+   "q": "y′ − 3y = 2e^t,  y(0) = 4"
+  },
+  {
+   "method": "Laplace of an integral (integration property)",
+   "q": "L{∫₀ᵗ u e^(2u) du}"
+  },
+  {
+   "method": "second-order homogeneous, complex roots",
+   "q": "y″ − 2y′ + 10y = 0"
+  }
+ ],
+ "why": "I took the question types and methods that the lectures teach and repeat most: first-order methods (exact, integrating factor, Bernoulli, separable), Laplace transforms and inverses, and second-order ODEs by undetermined coefficients and D-operator. For the likely papers I changed the numbers of the typed lecture examples and sheet exercises, and for the random papers I used the same methods on different function types. Each paper uses each question type once, so no question is repeated."
+}

@@ -1,0 +1,47 @@
+{
+  "t1_likely": [
+    {"method": "linear first order, integrating factor, initial condition", "q": "x y′ + 3y = 12x²,  y(1) = 5"},
+    {"method": "Bernoulli equation, n = 2", "q": "y′ − y = 2x y²"},
+    {"method": "exact differential equation, find F(x, y)", "q": "(3x² + 4xy) dx + (2x² + 2y) dy = 0"},
+    {"method": "inverse Laplace, partial fractions with distinct linear factors", "q": "L⁻¹{(2s + 5)/(s² + 4s + 3)}"},
+    {"method": "Laplace transform solution of 2nd order ODE with initial conditions", "q": "y″ − 3y′ + 2y = 4e^(3t),  y(0) = 1,  y′(0) = 0"},
+    {"method": "2nd order non-homogeneous, undetermined coefficients / D-operator", "q": "y″ + 6y′ + 8y = 5e^x"}
+  ],
+  "t1_random": [
+    {"method": "separable variables, initial condition", "q": "(1 + x) y′ = 4y,  y(0) = 2"},
+    {"method": "direct integration, initial condition", "q": "y′ = 5x⁴ − 2 sin x,  y(0) = 3"},
+    {"method": "Laplace of t times a trig function (multiplying by t)", "q": "Find L{t² sin 2t}"},
+    {"method": "inverse Laplace, completing the square in the denominator", "q": "L⁻¹{(s + 2)/(s² + 6s + 13)}"},
+    {"method": "simultaneous first order ODEs solved by Laplace transform", "q": "x′ + y = 2e^t,  y′ − 2x = 0,  x(0) = 1,  y(0) = 0"},
+    {"method": "2nd order homogeneous, complex roots (auxiliary equation)", "q": "y″ + 2y′ + 10y = 0"}
+  ],
+  "t2_likely": [
+    {"method": "linear first order, integrating factor", "q": "y′ + 2y = 3x"},
+    {"method": "direct integration, initial condition", "q": "y′ = 6x² + cos x,  y(0) = 2"},
+    {"method": "Bernoulli equation, n = 3", "q": "y′ + y = x y³"},
+    {"method": "separable variables, initial condition", "q": "y′ = 2xy,  y(0) = 4"},
+    {"method": "exact differential equation", "q": "(y cos x + 2x) dx + (sin x − 3y²) dy = 0"},
+    {"method": "Laplace of t³ times exponential (first shifting, then multiplying by t^n)", "q": "Find L{t³ e^(2t)}"},
+    {"method": "prove Laplace transform of cosh from the definition", "q": "Prove that L{cosh at} = s/(s² − a²)"},
+    {"method": "inverse Laplace, completing the square", "q": "L⁻¹{(s + 1)/(s² + 2s + 5)}"},
+    {"method": "inverse Laplace, partial fractions with distinct linear factors", "q": "L⁻¹{1/((s + 1)(s − 2))}"},
+    {"method": "inverse Laplace by the convolution theorem", "q": "L⁻¹{1/(s²(s + 2))}"},
+    {"method": "2nd order non-homogeneous, D-operator with exponential right side", "q": "y″ + y′ − 2y = 4e^(−3x)"},
+    {"method": "Laplace transform solution of 2nd order ODE, repeated root case", "q": "y″ + 4y′ + 4y = 0,  y(0) = 1,  y′(0) = 0"}
+  ],
+  "t2_random": [
+    {"method": "linear first order, integrating factor, initial condition", "q": "x y′ + y = x³,  y(1) = 2"},
+    {"method": "direct integration, initial condition", "q": "y′ = 4x³ − e^x,  y(0) = 5"},
+    {"method": "Bernoulli equation, n = 2", "q": "y′ − 2y = x y²"},
+    {"method": "separable variables, initial condition", "q": "(x + 1) y′ = 3y,  y(0) = 1"},
+    {"method": "exact differential equation", "q": "(2xy² + 3) dx + (2x²y − 4y) dy = 0"},
+    {"method": "Laplace of t times a trig function", "q": "Find L{t cos 2t}"},
+    {"method": "prove the multiplication-by-t property from the definition", "q": "Prove that L{t f(t)} = −F′(s)"},
+    {"method": "Laplace of a hyperbolic function times an exponential (shifting)", "q": "Find L{sinh 3t · e^(−t)}"},
+    {"method": "inverse Laplace, partial fractions with a quadratic denominator", "q": "L⁻¹{4/(s(s² + 4))}"},
+    {"method": "inverse Laplace by the convolution theorem", "q": "L⁻¹{1/((s + 3)(s − 1))}"},
+    {"method": "2nd order non-homogeneous, D-operator with constant right side", "q": "y″ − 2y′ + 5y = 10"},
+    {"method": "Laplace transform solution of 1st order ODE with exponential forcing", "q": "y′ + 4y = 2e^(−t),  y(0) = 1"}
+  ],
+  "why": "I took the topics that the lectures spend most pages on (first order ODEs by integrating factor, Bernoulli, exact and direct integration; Laplace properties, inverse Laplace, convolution and Laplace solutions of ODEs; 2nd order equations by D-operator) and reused the lecture styles and numbers as a base, changing the coefficients. The likely papers use the lecture's own types, while the random papers use the same topics with different methods and numbers, so none of the questions repeats within a paper. Fourier series and Heaviside/periodic functions are listed in the contents but have no worked questions in lectures.md, so I left them out."
+}

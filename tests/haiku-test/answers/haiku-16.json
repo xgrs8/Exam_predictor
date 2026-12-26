@@ -1,0 +1,155 @@
+{
+ "t1_likely": [
+  {
+   "method": "First order, integrating factor (form x y′ + a y = f(x))",
+   "q": "x y′ + 3y = x²,  y(1) = 2"
+  },
+  {
+   "method": "Inverse Laplace, completing the square",
+   "q": "L⁻¹{(s + 1)/(s² + 2s + 5)}"
+  },
+  {
+   "method": "Solving D.E. by Laplace, form y″ + by′ + cy = e^(kt)",
+   "q": "y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2"
+  },
+  {
+   "method": "Convolution theorem, form 1/(s²(s² + a²))",
+   "q": "L⁻¹{1/(s²(s² + 1))} by convolution"
+  },
+  {
+   "method": "D-operator, form F(D){e^(ax)V}",
+   "q": "y″ + 2y′ − 3y = e^(2x) sin x"
+  },
+  {
+   "method": "Separable, form f(x)·yⁿ",
+   "q": "y′ = 2x y²,  y(0) = 1"
+  }
+ ],
+ "t1_random": [
+  {
+   "method": "Bernoulli equation, form y′ + P(x)y = Q(x)yⁿ",
+   "q": "y′ + y/x = x y²,  y(1) = 1"
+  },
+  {
+   "method": "Solving D.E. by Laplace, form y″ + by′ + cy = power of t",
+   "q": "y″ + 2y′ − 3y = t²,  y(0) = 0, y′(0) = 1"
+  },
+  {
+   "method": "Convolution theorem, form 1/(s(s + a))",
+   "q": "L⁻¹{1/(s(s + 5))} by convolution"
+  },
+  {
+   "method": "Solving D.E. by Laplace, form y″ + by′ + cy = 0",
+   "q": "y″ + 5y′ + 6y = 0,  y(0) = 0, y′(0) = 1"
+  },
+  {
+   "method": "D-operator, form F(D){e^(ax)}",
+   "q": "y″ + 6y′ + 8y = e^(4x)"
+  },
+  {
+   "method": "D-operator, form F(D²){sin ax}, open second order",
+   "q": "y″ + 4y = sin 3x,  y(0) = 1, y′(0) = 0"
+  }
+ ],
+ "t2_likely": [
+  {
+   "method": "First order, integrating factor (form x y′ + a y = f(x))",
+   "q": "x y′ + 4y = x³,  y(1) = 2"
+  },
+  {
+   "method": "Inverse Laplace, completing the square",
+   "q": "L⁻¹{(2s + 7)/(s² + 6s + 13)}"
+  },
+  {
+   "method": "D-operator, form F(D){e^(ax)V}",
+   "q": "(D² + 2D − 3){e^(2x) sin x}"
+  },
+  {
+   "method": "Separable, form f(x)·yⁿ",
+   "q": "y′ = 4x²/y²,  y(0) = 1"
+  },
+  {
+   "method": "Solving D.E. by Laplace, form y″ + by′ + cy = e^(kt)",
+   "q": "y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2"
+  },
+  {
+   "method": "Undetermined coefficients, form ay″ + by′ + cy = power of x",
+   "q": "y″ − 5y′ + 6y = x²"
+  },
+  {
+   "method": "Inverse Laplace, squared factor N(s)/((s − a)²(s − b))",
+   "q": "L⁻¹{(3s − 1)/((s − 2)²(s + 1))}"
+  },
+  {
+   "method": "First order, a y′ + b y = f(x)",
+   "q": "2y′ + 5y = e^(−x),  y(0) = 1"
+  },
+  {
+   "method": "Convolution theorem, form 1/(s²(s² + a²))",
+   "q": "L⁻¹{1/(s²(s² + 1))} by convolution"
+  },
+  {
+   "method": "Solving D.E. by Laplace, form y″ + by′ + cy = power of t",
+   "q": "y″ + 3y′ − 4y = t²,  y(0) = 1, y′(0) = −1"
+  },
+  {
+   "method": "Convolution theorem, form 1/(s(s + a))",
+   "q": "L⁻¹{1/(s(s + 3))} by convolution"
+  },
+  {
+   "method": "D-operator, form F(D²){sin ax + cos ax}",
+   "q": "y″ + 4y = sin 3x + cos 3x"
+  }
+ ],
+ "t2_random": [
+  {
+   "method": "Separable, form f(x)/(a + y)·y′ = g(x)",
+   "q": "sin x/(2 + y) · y′ = cos x"
+  },
+  {
+   "method": "Inverse Laplace, different linear factors",
+   "q": "L⁻¹{(s + 5)/(s² + 3s − 4)}"
+  },
+  {
+   "method": "D-operator, form F(D){e^(ax)}",
+   "q": "y″ + 3y′ + 2y = e^(4x)"
+  },
+  {
+   "method": "Separable, form f(x)·yⁿ",
+   "q": "y′ = 2x/y²,  y(0) = 1"
+  },
+  {
+   "method": "Convolution theorem, form 1/(s² + a²)²",
+   "q": "L⁻¹{1/(s² + 1)²} by convolution"
+  },
+  {
+   "method": "Undetermined coefficients, form ay″ + by′ + cy = k sin mx",
+   "q": "y″ − 4y′ + 4y = 5 sin x"
+  },
+  {
+   "method": "Bernoulli equation, form y′ + P(x)y = Q(x)yⁿ",
+   "q": "y′ + y = x y²,  y(0) = 1"
+  },
+  {
+   "method": "Definition of Laplace transform, proof of L{e^(±at)}",
+   "q": "Prove that L{e^(−at)} = 1/(s + a)"
+  },
+  {
+   "method": "Convolution theorem, form 1/(s²(s² + a²))",
+   "q": "L⁻¹{1/(s²(s² + 4))} by convolution"
+  },
+  {
+   "method": "Solving D.E. by Laplace, form y″ + by′ + cy = 0",
+   "q": "y″ + 5y′ + 6y = 0,  y(0) = 0, y′(0) = 1"
+  },
+  {
+   "method": "Simultaneous D.E. by Laplace, form x′ + ay = f(t), y′ + bx = g(t)",
+   "q": "x′ − 3y = cos t,  y′ + x = sin t,  x(0) = 1, y(0) = 0"
+  },
+  {
+   "method": "Homogeneous second order, complex roots",
+   "q": "y″ + 4y′ + 13y = 0"
+  }
+ ],
+ "why": "The subjects and forms were taken from the chance tables in method.md, using the top choice for the most likely papers and rule 2 to decide between the exact lecture question and a changed one. The random papers were drawn with weights equal to the subject chances, then given forms different from the likely papers and checked against the same-subject and same-form limits."
+}

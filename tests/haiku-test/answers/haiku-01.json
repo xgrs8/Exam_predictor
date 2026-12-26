@@ -1,0 +1,47 @@
+{
+  "t1_likely": [
+    {"method": "first-order linear, integrating factor", "q": "x y′ + 3y = 12x², y(1) = 2"},
+    {"method": "Bernoulli equation (n = 3)", "q": "y′ − y = x y³"},
+    {"method": "exact differential equation", "q": "(2xy + 3)dx + (x² − 1)dy = 0"},
+    {"method": "Laplace transform IVP, distinct real roots", "q": "y″ − 4y′ + 3y = 2e^t,  y(0) = 1, y′(0) = 0"},
+    {"method": "inverse Laplace, complete the square in denominator", "q": "L⁻¹{(2s + 5)/(s² + 6s + 13)}"},
+    {"method": "D-operator, complementary function plus particular integral (Theorem III)", "q": "y″ + 2y′ + 5y = 4 cos 2x"}
+  ],
+  "t1_random": [
+    {"method": "direct integration", "q": "y′ = e^(2x) + 3x²,  y(0) = 1"},
+    {"method": "separable variables", "q": "dy/dx = x(1 + y²)"},
+    {"method": "Laplace of t times f(t) (multiplying by t)", "q": "Find L{t² sin 2t}"},
+    {"method": "inverse Laplace, complex roots of denominator", "q": "L⁻¹{(3s − 2)/(s² − 4s + 13)}"},
+    {"method": "second-order homogeneous, repeated root", "q": "4y″ − 4y′ + y = 0"},
+    {"method": "simultaneous first-order ODEs with Laplace transform", "q": "x′ + y = 1,  y′ − x = 0,  x(0) = 0, y(0) = 1"}
+  ],
+  "t2_likely": [
+    {"method": "first-order linear, integrating factor", "q": "x y′ + y = x², y(1) = 2"},
+    {"method": "exact differential equation", "q": "(2x + y)dx + (x + 2y)dy = 0"},
+    {"method": "Bernoulli equation (n = 2)", "q": "y′ + 3y = 6y²"},
+    {"method": "Laplace of t^2 times exponential (first shifting property)", "q": "Find L{t² e^(−2t)}"},
+    {"method": "Laplace of f(t)/t (division by t)", "q": "Find L{(1 − e^(−t))/t}"},
+    {"method": "Laplace IVP, two distinct real roots", "q": "y″ + 4y′ + 3y = 2e^(−t),  y(0) = 1, y′(0) = 0"},
+    {"method": "inverse Laplace, complete the square", "q": "L⁻¹{(2s + 5)/(s² + 6s + 13)}"},
+    {"method": "second-order homogeneous, complex roots", "q": "y″ + 6y′ + 13y = 0"},
+    {"method": "second-order homogeneous, repeated root", "q": "y″ − 4y′ + 4y = 0"},
+    {"method": "D-operator, exponential right side (Theorem I)", "q": "y″ + 3y′ + 2y = e^(3x)"},
+    {"method": "inverse Laplace by convolution theorem", "q": "L⁻¹{1/(s(s² + 9))} by convolution"},
+    {"method": "Prove the Laplace transform of a derivative-type identity", "q": "Prove that L{sinh at} = a/(s² − a²)"}
+  ],
+  "t2_random": [
+    {"method": "first-order linear, integrating factor", "q": "y′ + (2/x)y = 3x,  y(1) = 1"},
+    {"method": "exact differential equation", "q": "(y cos x + 2x e^y)dx + (sin x + x² e^y)dy = 0"},
+    {"method": "separable variables, exponential", "q": "dy/dx = e^(x − y),  y(0) = 0"},
+    {"method": "Bernoulli equation (n = 3)", "q": "y′ − y = x y³"},
+    {"method": "Laplace of t times cosine", "q": "Find L{t cos 2t}"},
+    {"method": "prove division-by-t rule", "q": "Prove that L{f(t)/t} = ∫ₛ^∞ F(s) ds"},
+    {"method": "Laplace IVP with sine forcing", "q": "y″ + y = 2 cos t,  y(0) = 0, y′(0) = 1"},
+    {"method": "inverse Laplace, two real roots of denominator", "q": "L⁻¹{(s + 2)/(s² − 2s − 3)}"},
+    {"method": "second-order homogeneous, repeated root", "q": "y″ + 2y′ + y = 0"},
+    {"method": "second-order homogeneous, complex roots", "q": "y″ + 4y′ + 13y = 0"},
+    {"method": "D-operator, exponential right side (Theorem I)", "q": "(D² − 4D + 3)y = 5e^(2x)"},
+    {"method": "inverse Laplace by convolution theorem", "q": "L⁻¹{1/(s²(s² + 4))} by convolution"}
+  ],
+  "why": "I chose the most likely questions by matching the lecture topics that recur most: first-order ODEs (linear, Bernoulli, exact, separable), Laplace properties, inverse Laplace, Laplace IVPs, and second-order D-operator and homogeneous equations, using the lecture examples and sheet exercises as the pattern. For the random papers I took the same topics but changed the numbers, the functions, or the method within each family, so each paper has six or twelve different questions."
+}

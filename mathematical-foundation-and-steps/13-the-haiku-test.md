@@ -77,7 +77,7 @@ Team A never heard of the old mids, so for them the 7 real mids are a fair test 
 
 Our formula is counted with the mid hidden. Team B is not in this table, because its chances were made from these mids.
 
-All 720 questions, every secret exam and every score are in [results/7-haiku-test.xlsx](../results/7-haiku-test.xlsx) and in [data/](../data/).
+All 720 questions, every secret exam and every score are in [results/7-haiku-test.xlsx](../results/7-haiku-test.xlsx) and in [data/](../data/). The plan, the exact tasks, the 20 answers and the program that marks them are in [tests/haiku-test/](../tests/haiku-test/).
 
 > **In short:** with our method the Haikus were about twice as good at finding the most likely exam. The test shows that the method is clear and useful. It can't show that the real teacher follows it.
 

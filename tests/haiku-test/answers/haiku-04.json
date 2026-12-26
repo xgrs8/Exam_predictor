@@ -1,0 +1,47 @@
+{
+  "t1_likely": [
+    {"method": "first order linear ODE, integrating factor", "q": "x y′ + 2y = 8x,  y(1) = 5"},
+    {"method": "Bernoulli equation (n = 3)", "q": "y′ − y = x y³"},
+    {"method": "exact differential equation", "q": "(4x + y) dx + (x − 2y) dy = 0"},
+    {"method": "Laplace transform of t² times exponential (shifting property)", "q": "Find L{t² e^(−2t)}"},
+    {"method": "inverse Laplace by partial fractions (complete the square)", "q": "L⁻¹{(2s + 3)/(s² + 4s + 13)}"},
+    {"method": "2nd order non-homogeneous ODE solved with Laplace transform", "q": "y″ − 4y′ + 3y = e^(2t),  y(0) = 0,  y′(0) = 1"}
+  ],
+  "t1_random": [
+    {"method": "direct integration of y′ = f(x)", "q": "y′ = x e^(−x),  y(0) = 0"},
+    {"method": "separable variables", "q": "dy/dx = x² (y − 1),  y(0) = 3"},
+    {"method": "Laplace of f(t) divided by t (division property)", "q": "Find L{(1 − cos 2t)/t}"},
+    {"method": "inverse Laplace by partial fractions (distinct linear factors)", "q": "L⁻¹{(3s − 1)/(s² − 3s + 2)}"},
+    {"method": "2nd order homogeneous ODE with repeated roots", "q": "y″ + 6y′ + 9y = 0"},
+    {"method": "proof: Laplace transform of a derivative", "q": "Prove that L{f′(t)} = sF(s) − f(0)"}
+  ],
+  "t2_likely": [
+    {"method": "first order linear ODE, integrating factor", "q": "y′ + 4y = e^(−2x)"},
+    {"method": "separable variables", "q": "y′ = x² (1 + y)"},
+    {"method": "exact differential equation", "q": "(2xy + 3) dx + (x² + 4y) dy = 0"},
+    {"method": "Bernoulli equation (n = 2)", "q": "y′ + y = x y²"},
+    {"method": "Laplace transform of t times a cosine (multiplying by t)", "q": "Find L{t cos 3t}"},
+    {"method": "Laplace transform of exponential times hyperbolic cosine (shifting)", "q": "Find L{e^(−t) cosh 3t}"},
+    {"method": "inverse Laplace by partial fractions (complete the square)", "q": "L⁻¹{(s + 5)/(s² + 6s + 10)}"},
+    {"method": "inverse Laplace by convolution theorem", "q": "L⁻¹{1/(s²(s + 1))} by convolution"},
+    {"method": "2nd order homogeneous ODE, complex roots", "q": "y″ − 4y′ + 13y = 0"},
+    {"method": "undetermined coefficients (D-operator)", "q": "y″ + 3y′ + 2y = 6e^x"},
+    {"method": "2nd order ODE with initial conditions via Laplace transform", "q": "y″ + 4y′ + 4y = 2e^(−t),  y(0) = 1,  y′(0) = 0"},
+    {"method": "simultaneous first order ODEs via Laplace transform", "q": "x′ − y = e^t,  y′ + x = 0,  x(0) = 0,  y(0) = 1"}
+  ],
+  "t2_random": [
+    {"method": "direct integration of y′ = f(x)", "q": "dy/dx = 6x e^(x²),  y(0) = 1"},
+    {"method": "separable variables", "q": "dy/dx = (x − 1)/(y + 2),  y(1) = 0"},
+    {"method": "first order linear ODE, integrating factor", "q": "y′ + (2/x) y = x,  y(1) = 2"},
+    {"method": "Bernoulli equation (n = 2)", "q": "y′ − y = e^x y²"},
+    {"method": "Laplace transform of t squared times cosine", "q": "Find L{t² cos 2t}"},
+    {"method": "Laplace transform of a quotient by t (division by t)", "q": "Find L{sin 3t / t}"},
+    {"method": "inverse Laplace by partial fractions (distinct linear factors)", "q": "L⁻¹{(3s − 1)/(s² − 3s + 2)}"},
+    {"method": "inverse Laplace by partial fractions (linear times quadratic)", "q": "L⁻¹{s/((s² + 9)(s + 1))}"},
+    {"method": "2nd order homogeneous ODE, repeated root", "q": "y″ + 6y′ + 9y = 0"},
+    {"method": "undetermined coefficients (D-operator, exponential right side)", "q": "y″ − y′ − 2y = 8e^(3x)"},
+    {"method": "2nd order ODE with initial conditions via Laplace transform", "q": "y″ − y′ − 2y = 0,  y(0) = 3,  y′(0) = 0"},
+    {"method": "simultaneous first order ODEs via Laplace transform", "q": "x′ = 2x + y,  y′ = x + 2y,  x(0) = 1,  y(0) = 0"}
+  ],
+  "why": "I took the topics the lectures test most often, namely the first order methods (integrating factor, Bernoulli, exact, separable), Laplace transforms with shifting and partial fractions, and 2nd order ODEs solved by undetermined coefficients or Laplace. The likely papers use the lecture-style questions with new numbers, and the random papers use the same topics with different question types and numbers. Each paper has no repeated question."
+}

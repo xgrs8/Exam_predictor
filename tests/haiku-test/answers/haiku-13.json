@@ -1,0 +1,155 @@
+{
+ "t1_likely": [
+  {
+   "method": "Integrating factor, x y′ + a y = f(x) form",
+   "q": "x y′ + 3y = 4x²,  y(1) = 2"
+  },
+  {
+   "method": "Inverse Laplace, completing the square (ps + q)/(s² + bs + c)",
+   "q": "L⁻¹{(2s − 3)/(s² + 6s + 13)}  and  L⁻¹{(s + 1)/(s² − 2s + 5)}"
+  },
+  {
+   "method": "Inverse Laplace, squared factor N(s)/((s − a)²(s − b))",
+   "q": "L⁻¹{(2s + 3)/((s + 1)²(s − 2))}"
+  },
+  {
+   "method": "Solving D.E. by Laplace, y″ + by′ + cy = e^(kt)",
+   "q": "y″ − 5y′ + 6y = e^(3t),  y(0) = 0,  y′(0) = −2"
+  },
+  {
+   "method": "D-operator, F(D){e^(ax) V}",
+   "q": "y″ + 2y′ − 3y = e^(2x) sin x"
+  },
+  {
+   "method": "D-operator, F(D²){sin ax or cos ax}",
+   "q": "y″ − 3y = cos 2x"
+  }
+ ],
+ "t1_random": [
+  {
+   "method": "Integrating factor, a y′ + b y = f(x) form",
+   "q": "2y′ + 5y = 10x,  y(0) = 1"
+  },
+  {
+   "method": "Inverse Laplace by the integral rule, F(s)/s",
+   "q": "L⁻¹{1/(s(s² + 4s + 13))} by the integral rule"
+  },
+  {
+   "method": "Inverse Laplace, N(s)/((s − a)(s² + b²))",
+   "q": "L⁻¹{(2s² + 3s + 5)/((s + 2)(s² + 4))}"
+  },
+  {
+   "method": "Laplace shifting, L{e^(at) f(t)} with tⁿ",
+   "q": "Find L{t⁴ e^(−2t)}  and  L{e^(3t) cos 2t}"
+  },
+  {
+   "method": "Undetermined coefficients, constant f(x)",
+   "q": "y″ − 5y′ + 6y = 24"
+  },
+  {
+   "method": "Undetermined coefficients, power of x",
+   "q": "y″ − 2y′ + 5y = 5x + 3"
+  }
+ ],
+ "t2_likely": [
+  {
+   "method": "Integrating factor, x y′ + a y = f(x) form",
+   "q": "x y′ + 4y = 6x²,  y(1) = 2"
+  },
+  {
+   "method": "Inverse Laplace, completing the square (ps + q)/(s² + bs + c)",
+   "q": "L⁻¹{(3s + 1)/(s² + 4s + 20)}"
+  },
+  {
+   "method": "Separable, y′ = f(x)·yⁿ",
+   "q": "y′ = 2x y³,  y(0) = 1/2"
+  },
+  {
+   "method": "Solving D.E. by Laplace, y″ + by′ + cy = e^(kt)",
+   "q": "y″ − 5y′ + 6y = e^(3t),  y(0) = 0,  y′(0) = −2"
+  },
+  {
+   "method": "D-operator, F(D){e^(ax) V}",
+   "q": "y″ + 2y′ − 3y = e^(2x) sin x"
+  },
+  {
+   "method": "Convolution, 1/(s²(s² + a²))",
+   "q": "L⁻¹{1/(s²(s² + 1))} by convolution"
+  },
+  {
+   "method": "Integrating factor, a y′ + b y = f(x) form",
+   "q": "3y′ + 2y = e^(−x),  y(0) = 1"
+  },
+  {
+   "method": "Inverse Laplace, squared factor N(s)/((s − a)²(s − b))",
+   "q": "L⁻¹{(s + 3)/((s − 2)²(s + 1))}"
+  },
+  {
+   "method": "Undetermined coefficients, power of x",
+   "q": "y″ − 5y′ + 6y = x²"
+  },
+  {
+   "method": "Solving D.E. by Laplace, y′ + ay = 0",
+   "q": "y′ − 5y = 0,  y(π) = 2"
+  },
+  {
+   "method": "D-operator, F(D²){sin ax or cos ax}",
+   "q": "y″ + 4y = sin 3x + cos 3x"
+  },
+  {
+   "method": "Convolution, 1/(s(s + a))",
+   "q": "L⁻¹{1/(s(s + 3))} by convolution"
+  }
+ ],
+ "t2_random": [
+  {
+   "method": "Separable, f(x)/(a + y)·y′ = g(x)",
+   "q": "sin 2x/(3 + y)·y′ = cos 2x"
+  },
+  {
+   "method": "Properties, L{∫f} integral rule",
+   "q": "Find L{∫₀ᵗ cosh 3u du}"
+  },
+  {
+   "method": "Homogeneous 2nd order, two real roots",
+   "q": "2y″ + 5y′ − 3y = 0"
+  },
+  {
+   "method": "Inverse Laplace, N(s)/((s − a)(s − b))",
+   "q": "L⁻¹{(4s + 1)/(s² − s − 6)}"
+  },
+  {
+   "method": "Direct integration, y′ = f(x)",
+   "q": "y′ = 7x² + sin x"
+  },
+  {
+   "method": "Proof, divide by t: L{f(t)/t} = ∫ F(s) ds",
+   "q": "Prove that L{f(t)/t} = ∫ₛ^∞ F(s) ds"
+  },
+  {
+   "method": "Separable, y′ = y(y + a)/(x(x + b))",
+   "q": "y′ = y(y + 2)/(x(x + 3))"
+  },
+  {
+   "method": "Simultaneous D.E. by Laplace, x′ + ay = f(t), y′ + bx = g(t)",
+   "q": "y′ + z = t,  z′ + 4y = 0,  y(0) = 1,  z(0) = −1"
+  },
+  {
+   "method": "Undetermined coefficients, constant f(x)",
+   "q": "y″ − 5y′ + 6y = 24"
+  },
+  {
+   "method": "Inverse Laplace, N(s)/(s − a)³",
+   "q": "L⁻¹{3s/(s + 2)³}"
+  },
+  {
+   "method": "Solving D.E. by Laplace, y″ + by′ + cy = 0",
+   "q": "y″ − 2y′ + 4y = 0,  y(0) = 1,  y′(0) = 2"
+  },
+  {
+   "method": "Homogeneous 2nd order, equal roots",
+   "q": "y″ − 6y′ + 9y = 0"
+  }
+ ],
+ "why": "Each place was filled by taking the highest subject chance for that template, capped at two uses per subject, and the form with the highest overall chance; subjects with an exact-match rate of 50% or more use the lecture question itself, the rest keep the form with new numbers. Random papers were drawn with weighted random sampling (fixed seeds) over the eligible subjects and forms, excluding the forms used in the most-likely paper, and proofs were kept out of the 10-mark template-1 places because they only fit 5-mark parts."
+}

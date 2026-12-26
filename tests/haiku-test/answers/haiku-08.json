@@ -1,0 +1,47 @@
+{
+  "t1_likely": [
+    {"method": "first-order linear ODE, integrating factor", "q": "x y′ + 3y = 6x²,  y(1) = 2"},
+    {"method": "Bernoulli equation (n = 3)", "q": "y′ + y = x y³"},
+    {"method": "exact differential equation", "q": "(2xy + 3)dx + (x² + 4y)dy = 0"},
+    {"method": "Laplace transform, multiplying by t² (property 3)", "q": "Find L{t² cos 3t}"},
+    {"method": "inverse Laplace, partial fractions with complex roots", "q": "L⁻¹{(5s − 1)/(s² + 4s + 3)}"},
+    {"method": "solve IVP by Laplace transform (2nd order)", "q": "y″ − y′ − 2y = e^(3t),  y(0) = 0,  y′(0) = 1"}
+  ],
+  "t1_random": [
+    {"method": "separable equation", "q": "(1 + x²) dy/dx = x y,  y(0) = 1"},
+    {"method": "2nd order homogeneous, repeated root", "q": "4y″ − 4y′ + y = 0"},
+    {"method": "undetermined coefficients (cos forcing)", "q": "y″ + 2y′ + 5y = 10 cos x"},
+    {"method": "Laplace transform, multiplying by t (shifted cos)", "q": "Find L{t cos 4t}"},
+    {"method": "inverse Laplace by convolution theorem", "q": "L⁻¹{1/(s(s² + 9))} by convolution"},
+    {"method": "simultaneous differential equations by Laplace transform", "q": "x′ − y = eᵗ,  y′ + x = 0,  x(0) = 1,  y(0) = 0"}
+  ],
+  "t2_likely": [
+    {"method": "first-order linear ODE, integrating factor", "q": "y′ + 4y = e^(−x)"},
+    {"method": "separable equation", "q": "(1 − y) dy/dx = x²"},
+    {"method": "exact differential equation", "q": "(y cos x + 2x)dx + (sin x − 4y)dy = 0"},
+    {"method": "Laplace transform, multiplying by t (sinh)", "q": "Find L{t² sinh 2t}"},
+    {"method": "inverse Laplace, linear over complex quadratic", "q": "L⁻¹{(3s + 8)/(s² + 4s + 13)}"},
+    {"method": "inverse Laplace by convolution theorem", "q": "L⁻¹{1/((s² + 1)s²)} by convolution"},
+    {"method": "2nd order homogeneous, complex roots", "q": "y″ − 4y′ + 13y = 0"},
+    {"method": "undetermined coefficients (cos forcing)", "q": "y″ + y = 2 cos 3x"},
+    {"method": "solve IVP by Laplace transform (2nd order)", "q": "y″ − y′ − 2y = e^(3t),  y(0) = 0,  y′(0) = 1"},
+    {"method": "partial fractions, distinct linear factors", "q": "Write the partial fraction decomposition of (4x + 5)/((x + 1)(x − 2))"},
+    {"method": "Bernoulli equation (n = 2)", "q": "y′ − y = x y²"},
+    {"method": "Laplace transform of an integral (integral rule)", "q": "Find L{∫₀ᵗ e^(2u) du}"}
+  ],
+  "t2_random": [
+    {"method": "separable equation", "q": "dy/dx = x e^(−y)"},
+    {"method": "direct integration with initial value", "q": "y′ = sec²x + e^(2x),  y(0) = 0"},
+    {"method": "exact differential equation", "q": "(2xy + y²)dx + (x² + 2xy)dy = 0"},
+    {"method": "first-order linear ODE, integrating factor", "q": "x y′ + 3y = x²,  y(1) = 2"},
+    {"method": "inverse Laplace, complex roots", "q": "L⁻¹{(s − 2)/(s² − 4s + 20)}"},
+    {"method": "Laplace transform, multiplying by t with cos (shift + t)", "q": "Find L{t e^(−3t) cos 2t}"},
+    {"method": "Bernoulli equation (n = 3)", "q": "y′ + y/x = x y³"},
+    {"method": "Laplace transform of an integral (integral rule)", "q": "Find L{∫₀ᵗ (u² + 1) du}"},
+    {"method": "2nd order homogeneous, repeated root", "q": "4y″ + 12y′ + 9y = 0"},
+    {"method": "D-operator, particular integral for sin", "q": "(D² + 1)y = 4 sin 2x"},
+    {"method": "simultaneous differential equations by Laplace transform", "q": "x′ = 2x + y,  y′ = x + 2y,  x(0) = 1,  y(0) = 1"},
+    {"method": "partial fractions, repeated linear factor", "q": "Write the partial fraction decomposition of (3x + 1)/(x²(x − 1))"}
+  ],
+  "why": "I took the topics the lectures spend the most pages on: first-order ODE methods (integrating factor, separable, exact, Bernoulli), Laplace transforms with their shift and multiply-by-t rules, inverse Laplace with partial fractions and convolution, second-order ODEs by D-operator and undetermined coefficients, and simultaneous systems. The likely papers keep the lecture-style forms and examples with new numbers, while the random papers swap in different methods and types from the same list, and the t2 papers split each topic across A and B parts."
+}

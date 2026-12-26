@@ -1,0 +1,47 @@
+{
+  "t1_likely": [
+    {"method": "Integrating factor, form x y′ + a y = f(x), changed numbers", "q": "x y′ + 3y = 12x²,  y(1) = 2"},
+    {"method": "Inverse Laplace, completing the square (ps+q)/(s²+bs+c), changed numbers, two parts", "q": "(a) L⁻¹{(3s − 1)/(s² + 4s + 13)}   (b) L⁻¹{(2s + 5)/(s² − 2s + 10)}"},
+    {"method": "Solving D.E. by Laplace, y″+by′+cy=e^(kt) (exact question)", "q": "y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2"},
+    {"method": "Inverse Laplace by convolution, 1/(s²(s²+a²)) (exact question)", "q": "L⁻¹{1/(s²(s² + 1))} by convolution"},
+    {"method": "D-operator, F(D){e^(ax)V} (exact question)", "q": "(D² − 8D + 16)y = e^(4x) x²"},
+    {"method": "D-operator, F(D²){sin ax} (exact question), open place", "q": "(D² + 5)y = sin 4x, solved by the D-operator method with the complementary function"}
+  ],
+  "t1_random": [
+    {"method": "Bernoulli, y′ + P(x)y = Q(x)yⁿ, changed numbers", "q": "y′ + 3y = 6y²,  y(0) = 1"},
+    {"method": "Inverse Laplace, squared factor and N(s)/((s−a)(s²+b²)), changed numbers, two parts", "q": "(a) L⁻¹{(2s + 5)/((s − 2)²(s + 1))}   (b) L⁻¹{(4s² + 7s − 2)/((s + 2)(s² + 4))}"},
+    {"method": "Simultaneous D.E.s by Laplace (exact question)", "q": "y′ + z = t,  z′ + 4y = 0,  y(0) = 1, z(0) = −1"},
+    {"method": "Solving D.E. by Laplace, y″+by′+cy=0 (exact question)", "q": "y″ − 2y′ + 4y = 0,  y(0) = 1, y′(0) = 2"},
+    {"method": "Undetermined coefficients, ay″+by′+cy=power of x (exact question)", "q": "y″ − 2y′ + 5y = 5x + 3"},
+    {"method": "Separable, f(x)·yⁿ form, changed numbers, open place", "q": "y′ = 4x³ y²,  y(0) = 1/2"}
+  ],
+  "t2_likely": [
+    {"method": "Integrating factor, x y′ + a y = f(x), changed numbers", "q": "x y′ + 4y = 8x³,  y(1) = 3"},
+    {"method": "Inverse Laplace, completing the square, changed numbers", "q": "L⁻¹{(2s − 3)/(s² + 6s + 25)}"},
+    {"method": "Solving D.E. by Laplace, y″+by′+cy=e^(kt) (exact question)", "q": "y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2"},
+    {"method": "D-operator, F(D){e^(ax)V} (exact question)", "q": "(D² − 8D + 16)y = e^(4x) x²"},
+    {"method": "Separable, f(x)·yⁿ form, changed numbers", "q": "y′ = 3x² y²,  y(0) = 1/2"},
+    {"method": "Convolution, 1/(s²(s²+a²)) (exact question)", "q": "L⁻¹{1/(s²(s² + 1))} by convolution"},
+    {"method": "Undetermined coefficients, power of x (exact question)", "q": "y″ − 5y′ + 6y = x²"},
+    {"method": "Inverse Laplace, N(s)/((s−a)²(s−b)), changed numbers", "q": "L⁻¹{(s + 5)/((s − 2)²(s + 1))}"},
+    {"method": "Integrating factor, a y′ + b y = f(x), changed numbers", "q": "3y′ + 5y = 10x,  y(0) = 1"},
+    {"method": "Solving D.E. by Laplace, y′+ay=0 (exact question)", "q": "y′ − 5y = 0,  y(π) = 2"},
+    {"method": "D-operator, F(D²){sin ax} (exact question)", "q": "(D² + 5)y = sin 4x"},
+    {"method": "Convolution, 1/(s(s+a)) (exact question)", "q": "L⁻¹{1/(s(s + 3))} by convolution"}
+  ],
+  "t2_random": [
+    {"method": "Bernoulli, changed numbers", "q": "y′ − (1/x)y = x y²"},
+    {"method": "Inverse Laplace, N(s)/((s−a)(s−b)), changed numbers", "q": "L⁻¹{(2s − 1)/(s² + 3s − 4)}"},
+    {"method": "Direct integration, y′ = f(x) (exact question)", "q": "y′ = 7x² + sin x"},
+    {"method": "Solving D.E. by Laplace, y″+by′+cy=e^(kt) (exact question)", "q": "y″ + 3y′ + 2y = eᵗ,  y(0) = 1, y′(0) = 0"},
+    {"method": "Exact D.E., M dx + N dy = 0 (exact question)", "q": "(3x² + 2y)dx + 2x dy = 0"},
+    {"method": "Convolution, 1/(s²+a²)² (exact question)", "q": "L⁻¹{1/(s² + 1)²} by convolution"},
+    {"method": "Homogeneous 2nd order, two real roots (exact question)", "q": "2y″ + 5y′ − 3y = 0"},
+    {"method": "Proof, L{cos at} by the definition (exact question)", "q": "Prove that L{cos at} = s/(s² + a²)"},
+    {"method": "Undetermined coefficients, k e^(mx) (exact question)", "q": "y″ + 14y′ + 49y = 4e^(5x)"},
+    {"method": "Proof, multiply by tⁿ rule (exact question)", "q": "Prove that L{tⁿ f(t)} = (−1)ⁿ F⁽ⁿ⁾(s)"},
+    {"method": "D-operator, ay″+by′+cy=e^(mx) (exact question)", "q": "y″ + 4y′ + 3y = e^(2x)"},
+    {"method": "Simultaneous D.E.s by Laplace (exact question)", "q": "y′ + z = t,  z′ + 4y = 0,  y(0) = 1, z(0) = −1"}
+  ],
+  "why": "For each place I took the subject with the highest chance under the rule's limits, with at most two of one subject and no repeated form. Where the exact-match chance is 50% or more I used the lecture question with the highest exact chance (ties broken by overall chance); otherwise I kept the top form and changed the numbers. The random papers use lower-chance subjects and forms not used in the likely papers, chosen by rough weighting rather than a random number generator."
+}

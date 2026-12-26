@@ -1,0 +1,47 @@
+{
+  "t1_likely": [
+    {"method": "first-order Bernoulli equation", "q": "y′ + y = e^x y³"},
+    {"method": "exact differential equation", "q": "(2xy + 3)dx + (x² + 4y)dy = 0"},
+    {"method": "Laplace transform by shifting property", "q": "Find L{e^(−2t)(3t + sin 4t)}"},
+    {"method": "inverse Laplace by partial fractions (distinct linear factors)", "q": "L⁻¹{(3s + 7)/(s² + 3s − 10)}"},
+    {"method": "2nd-order ODE solved by Laplace transform with initial conditions", "q": "y″ − 3y′ + 2y = e^(−t),  y(0) = 0, y′(0) = 1"},
+    {"method": "2nd-order non-homogeneous ODE, D-operator / undetermined coefficients", "q": "y″ + 4y′ + 4y = 6e^(3x)"}
+  ],
+  "t1_random": [
+    {"method": "first-order linear ODE, integrating factor with initial condition", "q": "x y′ + y = 4x³,  y(1) = 3"},
+    {"method": "separable first-order ODE with initial condition", "q": "e^y dy/dx = 2x,  y(0) = 0"},
+    {"method": "Laplace transform of t² times sine (multiplication by t²)", "q": "Find L{t² sin 2t}"},
+    {"method": "prove a Laplace transform by the definition (shifting)", "q": "Prove that L{t e^(at)} = 1/(s − a)²"},
+    {"method": "inverse Laplace by the convolution theorem", "q": "L⁻¹{1/(s(s² + 9))}"},
+    {"method": "simultaneous first-order ODEs solved by Laplace transform", "q": "x′ − y = 2t,  y′ + x = 0,  x(0) = 0, y(0) = 1"}
+  ],
+  "t2_likely": [
+    {"method": "direct integration method with initial condition", "q": "y′ = 6x² − 4 sin x,  y(0) = 2"},
+    {"method": "integrating factor method (linear first-order ODE)", "q": "y′ + 4y = e^(−x)"},
+    {"method": "separable method", "q": "dy/dx = x e^(−y)"},
+    {"method": "exact differential equation", "q": "(3x² + 4xy)dx + (2x² + 2y)dy = 0"},
+    {"method": "prove a Laplace property (shifting: L{e^(at) f(t)} = F(s − a))", "q": "Prove that L{e^(at) f(t)} = F(s − a)"},
+    {"method": "Laplace transform of t times sine (multiplication by t)", "q": "Find L{t sin 3t}"},
+    {"method": "inverse Laplace by partial fractions (distinct linear factors)", "q": "L⁻¹{(5s − 1)/(s² − s − 6)}"},
+    {"method": "inverse Laplace by completing the square", "q": "L⁻¹{(2s + 3)/(s² + 6s + 13)}"},
+    {"method": "2nd-order homogeneous ODE, complex roots", "q": "y″ + 2y′ + 5y = 0"},
+    {"method": "2nd-order non-homogeneous ODE, undetermined coefficients", "q": "y″ + 3y′ + 2y = 4 cos x"},
+    {"method": "2nd-order ODE solved by Laplace transform with initial conditions", "q": "y″ + y′ − 2y = 4e^t,  y(0) = 0, y′(0) = 3"},
+    {"method": "simultaneous first-order ODEs solved by Laplace transform", "q": "x′ = 3x − y,  y′ = x + y,  x(0) = 1, y(0) = 0"}
+  ],
+  "t2_random": [
+    {"method": "Bernoulli equation", "q": "y′ − y = x y²"},
+    {"method": "direct integration with initial condition", "q": "y′ = 2x + e^(3x),  y(0) = 1"},
+    {"method": "exact differential equation", "q": "(y cos x + 2x)dx + (sin x − 3)dy = 0"},
+    {"method": "separable method", "q": "dy/dx = (2x + 1)/(3y²)"},
+    {"method": "Laplace transform of t times hyperbolic sine", "q": "Find L{t sinh 3t}"},
+    {"method": "prove a Laplace property (multiplication by t: L{t f(t)} = −F′(s))", "q": "Prove that L{t f(t)} = −F′(s)"},
+    {"method": "inverse Laplace by partial fractions (repeated linear factor)", "q": "L⁻¹{(s + 5)/(s − 1)²}"},
+    {"method": "inverse Laplace by the convolution theorem", "q": "L⁻¹{1/(s(s² + 16))}"},
+    {"method": "2nd-order homogeneous ODE, repeated root", "q": "4y″ + 12y′ + 9y = 0"},
+    {"method": "2nd-order non-homogeneous ODE, D-operator with exponential forcing", "q": "(D² + 3D + 2)y = e^(−4x)"},
+    {"method": "2nd-order ODE solved by Laplace transform with initial conditions", "q": "y″ + 5y′ + 6y = 2e^(−t),  y(0) = 1, y′(0) = 0"},
+    {"method": "simultaneous first-order ODEs solved by Laplace transform", "q": "x′ + y = 2 cos t,  y′ − x = 0,  x(0) = 1, y(0) = 0"}
+  ],
+  "why": "I took the methods that the lectures teach as worked examples (first-order methods, exact equations, Laplace properties, partial-fraction inverse transforms, second-order ODEs, D-operator, and Laplace-based systems) and gave the likely paper the lecture-style types with new numbers. The random papers keep the same topics but change the numbers and the specific question so that they are realistic yet different from the likely paper."
+}

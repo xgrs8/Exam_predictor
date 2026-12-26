@@ -22,6 +22,7 @@ python tests/experiments.py
 | [model.py](model.py) | all formulas of the project |
 | [course.py](course.py) | reads the data |
 | [math1.json](math1.json) | the data: all subjects, exams and questions |
+| [haiku-test/](haiku-test/) | the test with 20 Haikus: the plan, the tasks, the secret exams, all answers and the marking |
 
 This is what it prints:
 

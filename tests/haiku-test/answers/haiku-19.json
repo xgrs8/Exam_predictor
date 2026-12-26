@@ -1,0 +1,155 @@
+{
+ "t1_likely": [
+  {
+   "method": "integrating factor, form x y′ + a y = f(x)",
+   "q": "x y′ + 4y = 6x³,  y(1) = 2"
+  },
+  {
+   "method": "inverse Laplace, completing the square (ps + q)/(s² + bs + c)",
+   "q": "(a) L⁻¹{(s + 3)/(s² + 6s + 25)}   (b) L⁻¹{(2s − 1)/(s² − 4s + 13)}"
+  },
+  {
+   "method": "Laplace solution of D.E., form y″ + by′ + cy = e^(kt)",
+   "q": "y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2"
+  },
+  {
+   "method": "convolution theorem, form 1/(s²(s² + a²)) and 1/(s(s + a))",
+   "q": "(a) L⁻¹{1/(s²(s² + 1))} by convolution   (b) L⁻¹{1/(s(s + 3))} by convolution"
+  },
+  {
+   "method": "D-operator, F(D){e^(ax) V} and F(D²){sin ax, cos ax}",
+   "q": "(a) (D² + 2D − 3){e^(2x) sin x}   (b) 1/(D² + 4){sin 3x + cos 3x}"
+  },
+  {
+   "method": "separable, form y′ = f(x)·yⁿ",
+   "q": "y′ = 4x³ y²,  y(0) = 1"
+  }
+ ],
+ "t1_random": [
+  {
+   "method": "Bernoulli, form y′ + P(x)y = Q(x)yⁿ",
+   "q": "y′ + 3y = 2e^(−x) y²,  y(0) = 1"
+  },
+  {
+   "method": "convolution, forms 1/(s² + a²)² and 1/(s(s² + a²))",
+   "q": "(a) L⁻¹{1/(s² + 1)²} by convolution   (b) L⁻¹{1/(s(s² + 9))} by convolution"
+  },
+  {
+   "method": "Laplace solution of D.E., homogeneous form y″ + by′ + cy = 0",
+   "q": "y″ − 2y′ + 4y = 0,  y(0) = 1, y′(0) = 2"
+  },
+  {
+   "method": "Laplace solution of D.E., form y″ + by′ + cy = power of t with e^(kt)",
+   "q": "y″ − 3y′ + 2y = 4t + e^(3t),  y(0) = 1, y′(0) = −1"
+  },
+  {
+   "method": "undetermined coefficients, form ay″ + by′ + cy = power of x",
+   "q": "y″ − 2y′ + 5y = 5x + 3"
+  },
+  {
+   "method": "D-operator, form ay″ + by′ + cy = e^(mx)",
+   "q": "y″ + 6y′ + 9y = e^(2x)"
+  }
+ ],
+ "t2_likely": [
+  {
+   "method": "inverse Laplace, completing the square",
+   "q": "L⁻¹{(2s + 5)/(s² + 4s + 20)}"
+  },
+  {
+   "method": "integrating factor, form a y′ + b y = f(x)",
+   "q": "2y′ + 5y = 10e^(−x),  y(0) = 1"
+  },
+  {
+   "method": "D-operator, F(D){e^(ax) V}",
+   "q": "(D² + 2D − 3){e^(2x) sin x}"
+  },
+  {
+   "method": "convolution theorem, form 1/(s²(s² + a²))",
+   "q": "L⁻¹{1/(s²(s² + 1))} by convolution"
+  },
+  {
+   "method": "separable, form y′ = f(x)·yⁿ",
+   "q": "y′ = 6x y²,  y(0) = 1/2"
+  },
+  {
+   "method": "Laplace solution of D.E., form y″ + by′ + cy = e^(kt)",
+   "q": "y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2"
+  },
+  {
+   "method": "inverse Laplace, squared factor N(s)/((s − a)²(s − b))",
+   "q": "L⁻¹{(3s + 2)/((s − 1)²(s + 4))}"
+  },
+  {
+   "method": "undetermined coefficients, form ay″ + by′ + cy = power of x",
+   "q": "y″ − 5y′ + 6y = x²"
+  },
+  {
+   "method": "convolution theorem, form 1/(s(s + a))",
+   "q": "L⁻¹{1/(s(s + 3))} by convolution"
+  },
+  {
+   "method": "Laplace solution of D.E., form y′ + ay = 0",
+   "q": "y′ − 5y = 0,  y(π) = 2"
+  },
+  {
+   "method": "D-operator, F(D²){sin ax, cos ax}",
+   "q": "1/(D² + 4){sin 3x + cos 3x}"
+  },
+  {
+   "method": "integrating factor, form x y′ + a y = f(x)",
+   "q": "x y′ + 3y = 12x²,  y(1) = 4"
+  }
+ ],
+ "t2_random": [
+  {
+   "method": "Bernoulli, form y′ + P(x)y = Q(x)yⁿ",
+   "q": "y′ + 4y = 8y²,  y(0) = 1"
+  },
+  {
+   "method": "integrating factor, form cos x·y′ ± sin x·y = ±1",
+   "q": "cos x · y′ − sin x · y = 1,  y(0) = 1"
+  },
+  {
+   "method": "integrating factor, form P(x)y′ + 2axy = x",
+   "q": "(x² + 3) y′ + 2xy = x,  y(0) = 1"
+  },
+  {
+   "method": "Laplace solution of D.E., form y″ + by′ + cy = power of t",
+   "q": "y″ + 3y′ − 4y = t²,  y(0) = 1, y′(0) = −1"
+  },
+  {
+   "method": "inverse Laplace, different factors N(s)/((s − a)(s − b))",
+   "q": "L⁻¹{(5s − 1)/(s² + s − 6)}"
+  },
+  {
+   "method": "Laplace solution of D.E., homogeneous form y″ + by′ + cy = 0",
+   "q": "y″ − 2y′ + 4y = 0,  y(0) = 1, y′(0) = 2"
+  },
+  {
+   "method": "simultaneous D.E. by Laplace, form x′ + ay = f(t), y′ + bx = g(t)",
+   "q": "y′ + z = t,  z′ + 4y = 0,  y(0) = 1, z(0) = −1"
+  },
+  {
+   "method": "inverse Laplace, form 2as/(s² + a²)²",
+   "q": "L⁻¹{4s/(s² + 4)²}"
+  },
+  {
+   "method": "proof, definition of Laplace transform, form L{e^(at)}",
+   "q": "Prove that L{e^(at)} = 1/(s − a)"
+  },
+  {
+   "method": "undetermined coefficients, form ay″ + by′ + cy = power of x",
+   "q": "y″ − 2y′ + 5y = 5x + 3"
+  },
+  {
+   "method": "D-operator, form F(D){e^(ax)}",
+   "q": "(D² + 2D − 3){e^(ax)}"
+  },
+  {
+   "method": "D-operator, form ay″ + by′ + cy = e^(mx)",
+   "q": "y″ + 4y′ + 3y = e^(2x)"
+  }
+ ],
+ "why": "Each place took its subject by the method's chance table: the top choice for the most likely papers, and draws by those chances (seeded Python) for the random papers, with the limits of two per subject and no repeated form. Questions were kept to the lecture's typed style, changed in numbers where the method says the exact question is below 50%, and built as two items for the 10-mark Template 1 questions. The random papers avoid the forms used in the most likely papers, and the Template 2 random draw uses the subject-level chances from method.md."
+}

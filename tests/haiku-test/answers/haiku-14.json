@@ -1,0 +1,155 @@
+{
+ "t1_likely": [
+  {
+   "method": "Integrating factor, x y′ + a y = f(x)",
+   "q": "(a) x y′ + 3y = 6x²,  y(1) = 2\n(b) cos x · y′ + sin x · y = 1,  y(0) = 2"
+  },
+  {
+   "method": "Inverse Laplace, completing the square (ps + q)/(s² + bs + c)",
+   "q": "(a) L⁻¹{(2s − 3)/(s² + 6s + 13)}\n(b) L⁻¹{(s + 1)/(s² − 2s + 5)}"
+  },
+  {
+   "method": "Inverse Laplace, squared factor N(s)/((s − a)²(s − b)), then cube N(s)/(s − a)³",
+   "q": "(a) L⁻¹{(s + 3)/((s − 2)²(s + 1))}\n(b) L⁻¹{(s − 2)/(s + 2)³}"
+  },
+  {
+   "method": "Solving D.E. by Laplace, y″ + by′ + cy = e^(kt)",
+   "q": "y″ + 3y′ + 2y = e^(2t),  y(0) = 0,  y′(0) = 1"
+  },
+  {
+   "method": "D-operator, F(D){e^(ax) V}",
+   "q": "(D² + 2D + 5) y = e^(−x) cos 3x"
+  },
+  {
+   "method": "Integrating factor, a y′ + b y = f(x) (open place)",
+   "q": "y′ + 2y = 4 sin x,  y(0) = 1"
+  }
+ ],
+ "t1_random": [
+  {
+   "method": "Bernoulli, y′ + P(x)y = Q(x)yⁿ with n = 2, then the interval of validity",
+   "q": "(a) y′ + y = 2y²,  y(0) = 1\n(b) State the largest interval of x on which the solution in (a) is valid."
+  },
+  {
+   "method": "Convolution, 1/(s(s + a)) and 1/(s²(s² + a²))",
+   "q": "(a) L⁻¹{1/(s(s + 4))} by convolution\n(b) L⁻¹{1/(s²(s² + 9))} by convolution"
+  },
+  {
+   "method": "Solving D.E. by Laplace, y″ + by′ + cy = power of t",
+   "q": "y″ + 4y′ + 3y = 6t,  y(0) = 0,  y′(0) = 2"
+  },
+  {
+   "method": "Solving D.E. by Laplace, y″ + by′ + cy = 0",
+   "q": "y″ − y′ − 6y = 0,  y(0) = 4,  y′(0) = 1"
+  },
+  {
+   "method": "Undetermined coefficients, ay″ + by′ + cy = k sin(mx)",
+   "q": "y″ + y′ − 2y = 5 sin x"
+  },
+  {
+   "method": "Homogeneous, ay″ + by′ + cy = 0 (open place, exact questions)",
+   "q": "(a) 2y″ + 5y′ − 3y = 0\n(b) y″ − 6y′ + 9y = 0"
+  }
+ ],
+ "t2_likely": [
+  {
+   "method": "IF, x y′ + a y = f(x)",
+   "q": "x y′ + 4y = 10x²,  y(1) = 3"
+  },
+  {
+   "method": "Inverse Laplace, completing the square",
+   "q": "L⁻¹{(2s − 5)/(s² + 4s + 8)}"
+  },
+  {
+   "method": "Separable, y′ = f(x)·yⁿ",
+   "q": "y′ = 3x² y²,  y(0) = 1"
+  },
+  {
+   "method": "Solving D.E. by Laplace, y″ + by′ + cy = e^(kt)",
+   "q": "y″ + 5y′ + 4y = e^(3t),  y(0) = 1,  y′(0) = 0"
+  },
+  {
+   "method": "Inverse Laplace, squared factor N(s)/((s − a)²(s − b))",
+   "q": "L⁻¹{(s + 2)/((s − 1)²(s + 3))}"
+  },
+  {
+   "method": "Convolution, 1/(s²(s² + a²))",
+   "q": "L⁻¹{1/(s²(s² + 4))} by convolution"
+  },
+  {
+   "method": "D-operator, F(D){e^(ax) V}",
+   "q": "(D² + 4D + 3) y = e^(2x) sin x"
+  },
+  {
+   "method": "Undetermined coefficients, ay″ + by′ + cy = power of x",
+   "q": "y″ − 3y′ + 2y = x²"
+  },
+  {
+   "method": "IF, a y′ + b y = f(x)",
+   "q": "y′ + 2y = 4 sin x,  y(0) = 1"
+  },
+  {
+   "method": "Solving D.E. by Laplace, y″ + by′ + cy = power of t",
+   "q": "y″ + 2y′ + 5y = 4t,  y(0) = 0,  y′(0) = 0"
+  },
+  {
+   "method": "D-operator, F(D²){sin ax or cos ax}",
+   "q": "(D² − 3) y = 5 cos 2x"
+  },
+  {
+   "method": "Convolution, 1/(s(s + a))",
+   "q": "L⁻¹{1/(s(s + 5))} by convolution"
+  }
+ ],
+ "t2_random": [
+  {
+   "method": "IF, P(x)y′ + 2axy = x",
+   "q": "(x² + 1) y′ + 2xy = x,  y(0) = 1"
+  },
+  {
+   "method": "Inverse Laplace, different factors N(s)/((s − a)(s − b))",
+   "q": "L⁻¹{(5s + 1)/(s² − s − 6)}"
+  },
+  {
+   "method": "Bernoulli, y′ + P(x)y = Q(x)y⁻¹",
+   "q": "y′ − (2/x) y = 3x y⁻¹,  y(1) = 1"
+  },
+  {
+   "method": "Properties, proof of multiply by tⁿ: L{tⁿ f(t)} = (−1)ⁿ F⁽ⁿ⁾(s)",
+   "q": "Prove that L{tⁿ f(t)} = (−1)ⁿ F⁽ⁿ⁾(s)"
+  },
+  {
+   "method": "IF, cos x · y′ ± sin x · y = ±1",
+   "q": "cos x · y′ − sin x · y = 1,  y(0) = 2"
+  },
+  {
+   "method": "Solving D.E. by Laplace, y″ + by′ + cy = 0",
+   "q": "y″ + 2y′ + 2y = 0,  y(0) = 1,  y′(0) = 0"
+  },
+  {
+   "method": "Inverse Laplace, straight from the table",
+   "q": "L⁻¹{(2s + 3)/(s² + 9)}"
+  },
+  {
+   "method": "Undetermined coefficients, ay″ + by′ + cy = k e^(mx)",
+   "q": "y″ − 3y′ + 2y = 4e^(−x)"
+  },
+  {
+   "method": "Properties, integral L{∫f}",
+   "q": "L{∫₀ᵗ e^(3u) du}"
+  },
+  {
+   "method": "Undetermined coefficients, ay″ + by′ + cy = k sin(mx)",
+   "q": "y″ + 4y′ + 3y = 10 sin 2x"
+  },
+  {
+   "method": "Simultaneous D.E. by Laplace, x′ + ay = f(t), y′ + bx = g(t)",
+   "q": "y′ + z = t,  z′ + 4y = 0,  y(0) = 1,  z(0) = −1"
+  },
+  {
+   "method": "D-operator, F(D){e^(ax)}",
+   "q": "(D² − 2D − 3) y = e^(4x)"
+  }
+ ],
+ "why": "Each place took the highest-chance subject still allowed (max two per subject, no repeated form), so the most-likely papers use the top Inverse Laplace, Laplace-DE, IF and D-operator forms; simultaneous D.E.s (28.1%) lost to the higher-chance subjects and are absent. The random papers were drawn with a seeded weighted draw over the subject chances, and they avoid the forms used in the most-likely papers; questions with exact-match chance of 50% or more are copied from the lectures, others keep their form with new numbers."
+}

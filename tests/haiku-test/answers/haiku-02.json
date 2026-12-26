@@ -1,0 +1,47 @@
+{
+  "t1_likely": [
+    {"method": "first-order linear ODE, integrating factor, with initial condition", "q": "y′ + 3y = 2e^(−x),  y(0) = 1"},
+    {"method": "exact differential equation, find F(x,y) and the general solution", "q": "(4x + 3y)dx + (3x + 2y)dy = 0"},
+    {"method": "Laplace transform solution of a 2nd order IVP", "q": "y″ + 3y′ + 2y = 4e^(−t),  y(0) = 0, y′(0) = 1"},
+    {"method": "inverse Laplace by partial fractions / completing the square", "q": "L⁻¹{(2s + 1)/(s² + 6s + 13)}"},
+    {"method": "2nd order non-homogeneous, undetermined coefficients (D-operator)", "q": "y″ + 2y′ + 5y = 10 sin x"},
+    {"method": "Laplace of a product with t and an exponential shift", "q": "Find L{t e^(2t) cos 3t}"}
+  ],
+  "t1_random": [
+    {"method": "Bernoulli equation (n = 3), substitution v = y^(1−n)", "q": "y′ − y = x y³"},
+    {"method": "separable variables, then integrate both sides", "q": "dy/dx = (y + 1) sin x"},
+    {"method": "direct integration with an initial condition", "q": "dy/dx = e^(2x) + 6x,  y(0) = 1"},
+    {"method": "Laplace of t^n times exponential (multiplying by t^n, derivative of F(s))", "q": "Find L{t³ e^(−2t)}"},
+    {"method": "inverse Laplace by the convolution theorem", "q": "L⁻¹{1/(s(s² + 9))} by convolution"},
+    {"method": "2nd order homogeneous, complex conjugate roots", "q": "4y″ + 4y′ + 17y = 0"}
+  ],
+  "t2_likely": [
+    {"method": "proof of Laplace transform of exponential from the definition", "q": "Prove that L{e^(at)} = 1/(s − a)"},
+    {"method": "Laplace of t times hyperbolic sine (multiplying by t, differentiating F(s))", "q": "Find L{t sinh 2t}"},
+    {"method": "inverse Laplace, partial fractions with distinct linear factors", "q": "L⁻¹{(3s + 1)/(s² − 3s − 4)}"},
+    {"method": "inverse Laplace, shifted completed square (e^(−2t) times cos and sin)", "q": "L⁻¹{(s + 2)/(s² + 6s + 10)}"},
+    {"method": "linear first-order ODE with variable coefficient, integrating factor", "q": "x y′ + 3y = 12x²,  y(1) = 2"},
+    {"method": "Bernoulli equation with n = 2", "q": "y′ + 2y = 4x y²"},
+    {"method": "exact differential equation check and solution", "q": "(4x + y)dx + (x − 6y)dy = 0"},
+    {"method": "2nd order homogeneous with repeated root", "q": "y″ − 4y′ + 4y = 0"},
+    {"method": "undetermined coefficients for a quadratic forcing term", "q": "y″ − 3y′ + 2y = 4x²"},
+    {"method": "D-operator, particular integral of a cosine forcing term (Theorem III)", "q": "(D² + 4D + 5)y = 3 cos x"},
+    {"method": "Laplace solution of a 2nd order IVP with exponential forcing", "q": "y″ + 3y′ + 2y = 2e^(−t),  y(0) = 0, y′(0) = 1"},
+    {"method": "Laplace solution of a simultaneous first-order system", "q": "x′ + y = 1,  y′ − x = 0,  x(0) = 0, y(0) = 1"}
+  ],
+  "t2_random": [
+    {"method": "Laplace of t squared times exponential (multiplying by t^2)", "q": "Find L{t² e^(−3t)}"},
+    {"method": "Laplace of exponential times cosine (shifting property)", "q": "Find L{e^(2t) cos 5t}"},
+    {"method": "inverse Laplace by convolution, quadratic factor", "q": "L⁻¹{1/(s(s² + 4))} by convolution"},
+    {"method": "inverse Laplace, complete the square in the denominator", "q": "L⁻¹{(4s − 2)/(s² − 2s + 5)}"},
+    {"method": "first-order linear ODE, integrating factor, exponential forcing", "q": "y′ − 2y = e^(3x)"},
+    {"method": "separable variables with a rational function of x", "q": "dy/dx = x²/(y(1 + x³))"},
+    {"method": "direct integration with an exponential term and an initial condition", "q": "dy/dx = 6x² − e^(−x),  y(0) = 2"},
+    {"method": "exact differential equation with trigonometric M and N", "q": "(y cos x + 2x)dx + (sin x − 3y²)dy = 0"},
+    {"method": "2nd order homogeneous, equal roots of auxiliary equation", "q": "9y″ − 6y′ + y = 0"},
+    {"method": "D-operator, exponential forcing with a difference of squares operator", "q": "(D² − 1)y = 5e^(3x)"},
+    {"method": "Laplace solution of a 2nd order IVP with exponential forcing and two roots", "q": "y″ − y′ − 2y = 4e^(−t),  y(0) = 0, y′(0) = 3"},
+    {"method": "Laplace solution of a simultaneous system with an exponential forcing", "q": "x′ − y = e^t,  y′ + x = 0,  x(0) = 1, y(0) = 0"}
+  ],
+  "why": "I chose the topics that appear most often in the lectures and that a final would test in a mixed paper: first-order methods (integrating factor, exact, Bernoulli), Laplace transforms with their properties, inverse Laplace, and second-order ODEs with undetermined coefficients and the D-operator. The likely papers reuse the lecture types with new numbers, while the random papers switch to other methods from the same lectures (separable, direct integration, convolution, complex roots). Template 2 parts are kept short, so each one tests a single method."
+}

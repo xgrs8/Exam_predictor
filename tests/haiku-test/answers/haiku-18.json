@@ -1,0 +1,155 @@
+{
+ "t1_likely": [
+  {
+   "method": "Integrating factor, form x y′ + a y = f(x), changed numbers",
+   "q": "x y′ + 3y = 9x²,  y(1) = 4"
+  },
+  {
+   "method": "Inverse Laplace, completing the square (ps+q)/(s²+bs+c), changed numbers",
+   "q": "L⁻¹{(3s + 7)/(s² + 6s + 13)}"
+  },
+  {
+   "method": "Inverse Laplace, squared factor N(s)/((s−a)²(s−b)), partial fractions",
+   "q": "L⁻¹{(2s + 1)/((s + 2)²(s − 1))}"
+  },
+  {
+   "method": "Solve D.E. by Laplace, y″ + by′ + cy = e^(kt), exact",
+   "q": "y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2"
+  },
+  {
+   "method": "D-operator, F(D){e^(ax)V} (Theorem II), exact",
+   "q": "1/(D² − 8D + 16){e^(4x) x²}"
+  },
+  {
+   "method": "D-operator, ay″ + by′ + cy = sin mx (Theorem III), exact",
+   "q": "y″ + 3y′ + 2y = sin 2x"
+  }
+ ],
+ "t1_random": [
+  {
+   "method": "Bernoulli, y′ + P(x)y = Q(x)yⁿ, changed numbers",
+   "q": "y′ + y = x y³,  y(0) = 1"
+  },
+  {
+   "method": "Inverse Laplace by convolution, 1/(s(s+a)), exact",
+   "q": "L⁻¹{1/(s(s + 3))} by convolution"
+  },
+  {
+   "method": "Solve D.E. by Laplace, y′ + ay = 0, exact",
+   "q": "y′ − 5y = 0,  y(π) = 2"
+  },
+  {
+   "method": "Solve D.E. by Laplace, y″ + by′ + cy = 0, exact",
+   "q": "y″ − 2y′ + 4y = 0,  y(0) = 1, y′(0) = 2"
+  },
+  {
+   "method": "Undetermined coefficients, ay″ + by′ + cy = power of x, exact",
+   "q": "y″ − 2y′ + 5y = 5x + 3"
+  },
+  {
+   "method": "D-operator, F(D²){sin ax or cos ax}, exact",
+   "q": "1/(D² − 3){cos 2x}"
+  }
+ ],
+ "t2_likely": [
+  {
+   "method": "Integrating factor, form x y′ + a y = f(x), changed numbers",
+   "q": "x y′ + 4y = 12x²,  y(1) = 5"
+  },
+  {
+   "method": "Inverse Laplace by convolution, 1/(s²(s²+a²)), exact",
+   "q": "L⁻¹{1/(s²(s² + 1))} by convolution"
+  },
+  {
+   "method": "Separable, y′ = f(x)·yⁿ, changed numbers",
+   "q": "y′ = 3x² y²,  y(0) = 1"
+  },
+  {
+   "method": "Inverse Laplace, completing the square, changed numbers",
+   "q": "L⁻¹{(2s − 3)/(s² − 2s + 5)}"
+  },
+  {
+   "method": "Integrating factor, a y′ + b y = f(x), changed numbers",
+   "q": "2y′ + 5y = 10e^(−x),  y(0) = 1"
+  },
+  {
+   "method": "Solve D.E. by Laplace, y″ + by′ + cy = e^(kt), exact",
+   "q": "y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2"
+  },
+  {
+   "method": "Inverse Laplace, squared factor N(s)/((s−a)²(s−b)), changed numbers",
+   "q": "L⁻¹{(s + 5)/((s + 2)(s − 1)²)}"
+  },
+  {
+   "method": "D-operator, F(D){e^(ax)V} (Theorem II), exact",
+   "q": "(D² + 2D − 3){e^(2x) sin x}"
+  },
+  {
+   "method": "Inverse Laplace by convolution, 1/(s(s+a)), exact",
+   "q": "L⁻¹{1/(s(s + 3))} by convolution"
+  },
+  {
+   "method": "Undetermined coefficients, ay″ + by′ + cy = power of x, exact",
+   "q": "y″ − 5y′ + 6y = x²"
+  },
+  {
+   "method": "Solve D.E. by Laplace, y′ + ay = 0, exact",
+   "q": "y′ − 5y = 0,  y(π) = 2"
+  },
+  {
+   "method": "D-operator, F(D²){sin ax or cos ax}, exact",
+   "q": "1/(D² + 4){sin 3x + cos 3x}"
+  }
+ ],
+ "t2_random": [
+  {
+   "method": "Bernoulli, y′ + P(x)y = Q(x)yⁿ, changed numbers",
+   "q": "y′ + (1/x) y = x y²,  y(1) = 1"
+  },
+  {
+   "method": "Inverse Laplace by convolution, 1/(s²+a²)², changed numbers",
+   "q": "L⁻¹{1/(s² + 4)²} by convolution"
+  },
+  {
+   "method": "Inverse Laplace, different linear factors N(s)/((s−a)(s−b)), changed numbers",
+   "q": "L⁻¹{(4s + 1)/(s² + 5s + 4)}"
+  },
+  {
+   "method": "D-operator, ay″ + by′ + cy = e^(mx), exact",
+   "q": "y″ + 4y′ + 3y = e^(2x)"
+  },
+  {
+   "method": "Separable, f(x)/(a+y)·y′ = g(x), changed numbers",
+   "q": "sin 2x/(2 + y) · y′ = cos 2x"
+  },
+  {
+   "method": "Simultaneous D.E. by Laplace, changed numbers",
+   "q": "x′ − y = cos t,  y′ + x = sin t,  x(0) = 0, y(0) = 1"
+  },
+  {
+   "method": "Inverse Laplace, N(s)/((s−a)(s²+b²)), changed numbers",
+   "q": "L⁻¹{(5s² + 8s − 1)/((s + 3)(s² + 1))}"
+  },
+  {
+   "method": "D-operator, F(D²){cos ax}, exact",
+   "q": "1/(D² − 3){cos 2x}"
+  },
+  {
+   "method": "Separable, y′ = y² + a², changed numbers",
+   "q": "y′ = y² + 4,  y(0) = 0"
+  },
+  {
+   "method": "Solve D.E. by Laplace, y″ + by′ + cy = 0, changed numbers",
+   "q": "y″ + 5y′ + 6y = 0,  y(0) = 0, y′(0) = 1"
+  },
+  {
+   "method": "Inverse Laplace by convolution, 1/(s²(s²+a²)), changed numbers",
+   "q": "L⁻¹{1/(s²(s² + 4))} by convolution"
+  },
+  {
+   "method": "Homogeneous, equal roots, changed numbers",
+   "q": "y″ − 6y′ + 9y = 0,  y(0) = 1, y′(0) = 2"
+  }
+ ],
+ "why": "For each place I took the highest-chance subject allowed by the slot type, with at most two of one subject and no repeated form, then the highest-Overall form. I used the lecture question when Exactly-the-same was 50% or more, and changed numbers otherwise. The random papers draw each subject by its chance, using forms that are not in the likely papers."
+}

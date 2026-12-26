@@ -1,0 +1,155 @@
+{
+ "t1_likely": [
+  {
+   "method": "First order, integrating factor; form x y′ + a y = f(x), changed numbers",
+   "q": "x y′ + 3y = 6x²,  y(1) = 5"
+  },
+  {
+   "method": "Inverse Laplace, completing the square; form (ps+q)/(s²+bs+c), changed numbers",
+   "q": "L⁻¹{(3s + 2)/(s² + 4s + 13)}"
+  },
+  {
+   "method": "Solve D.E. by Laplace, y″ + by′ + cy = e^(kt); exact question",
+   "q": "y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2"
+  },
+  {
+   "method": "Inverse Laplace, squared factor N(s)/((s−a)²(s−b)); changed numbers",
+   "q": "L⁻¹{(5s − 1)/((s − 2)²(s + 1))}"
+  },
+  {
+   "method": "Second order, D-operator, F(D){e^(ax)V}; exact question",
+   "q": "(D² + 2D − 3)y = e^(2x) sin x,  solve by the D-operator method"
+  },
+  {
+   "method": "First order, integrating factor; form a y′ + b y = f(x), changed numbers",
+   "q": "2y′ + 3y = e^(−x),  y(0) = 1"
+  }
+ ],
+ "t1_random": [
+  {
+   "method": "First order, Bernoulli; form y′ + P(x)y = Q(x)yⁿ, changed numbers",
+   "q": "y′ + y = 4y³,  y(0) = 1/2"
+  },
+  {
+   "method": "Convolution, 1/(s(s+a)); exact question",
+   "q": "L⁻¹{1/(s(s + 3))} by convolution"
+  },
+  {
+   "method": "Solve D.E. by Laplace, homogeneous y″ + by′ + cy = 0; changed numbers",
+   "q": "y″ − 4y′ + 3y = 0,  y(0) = 2, y′(0) = 0"
+  },
+  {
+   "method": "Properties, shifting L{e^(at) f(t)}; changed numbers, two parts",
+   "q": "(a) L{t³ e^(−2t)}   (b) L{e^(−4t) cos 3t}"
+  },
+  {
+   "method": "Second order, undetermined coefficients, k sin mx; changed numbers",
+   "q": "y″ − 3y′ + 2y = 4 sin x"
+  },
+  {
+   "method": "First order, separable; form y′ = f(x)·yⁿ (open place), changed numbers",
+   "q": "y′ = 3x² y³,  y(0) = 1/2"
+  }
+ ],
+ "t2_likely": [
+  {
+   "method": "First order, integrating factor; form x y′ + a y = f(x), changed numbers",
+   "q": "x y′ + 4y = 8x²,  y(1) = 2"
+  },
+  {
+   "method": "Inverse Laplace, completing the square; changed numbers",
+   "q": "L⁻¹{(4s − 3)/(s² − 6s + 25)}"
+  },
+  {
+   "method": "Solve D.E. by Laplace, y″ + by′ + cy = e^(kt); exact question",
+   "q": "y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2"
+  },
+  {
+   "method": "D-operator, F(D){e^(ax)V}; exact question",
+   "q": "(D + 4){e^(3x) x²}"
+  },
+  {
+   "method": "First order, integrating factor; form a y′ + b y = f(x), changed numbers",
+   "q": "3y′ + 2y = e^(−x),  y(0) = 1"
+  },
+  {
+   "method": "Inverse Laplace, squared factor; changed numbers",
+   "q": "L⁻¹{(3s − 2)/((s + 1)²(s − 3))}"
+  },
+  {
+   "method": "Solve D.E. by Laplace, y′ + ay = 0; exact question",
+   "q": "y′ − 5y = 0,  y(π) = 2"
+  },
+  {
+   "method": "D-operator, F(D²){sin ax or cos ax}; exact question",
+   "q": "(D² + 5){sin 4x}"
+  },
+  {
+   "method": "First order, separable; form y′ = f(x)·yⁿ, changed numbers",
+   "q": "y′ = 2x³ y²,  y(0) = 1"
+  },
+  {
+   "method": "Convolution, 1/(s²(s²+a²)); exact question",
+   "q": "L⁻¹{1/(s²(s² + 1))} by convolution"
+  },
+  {
+   "method": "Convolution, 1/(s(s+a)); exact question",
+   "q": "L⁻¹{1/(s(s + 3))} by convolution"
+  },
+  {
+   "method": "Second order, undetermined coefficients, power of x; exact question",
+   "q": "y″ − 5y′ + 6y = x²"
+  }
+ ],
+ "t2_random": [
+  {
+   "method": "First order, separable; form y′ = y² + a²; changed numbers",
+   "q": "y′ = y² + 4,  y(0) = 0"
+  },
+  {
+   "method": "Solve D.E. by Laplace, homogeneous y″ + by′ + cy = 0; changed numbers",
+   "q": "y″ + 4y′ + 5y = 0,  y(0) = 1, y′(0) = 0"
+  },
+  {
+   "method": "First order, integrating factor; cos x·y′ ± sin x·y = ±1 form; changed numbers",
+   "q": "cos x · y′ − sin x · y = −1,  y(0) = 2"
+  },
+  {
+   "method": "D-operator, F(D){e^(ax)}; changed numbers",
+   "q": "(D² + 3D − 4){e^(2x)}"
+  },
+  {
+   "method": "Convolution, 1/(s²+a²)²; changed numbers",
+   "q": "L⁻¹{1/(s² + 4)²} by convolution"
+  },
+  {
+   "method": "First order, integrating factor; P(x)y′ + 2axy = x form; changed numbers",
+   "q": "(x² + 1) y′ + 2xy = x,  y(0) = 1"
+  },
+  {
+   "method": "Properties, multiply by t; changed numbers",
+   "q": "L{t cos 3t}"
+  },
+  {
+   "method": "Solve D.E. by Laplace, y″ + by′ + cy = power of t; changed numbers",
+   "q": "y″ + y′ − 2y = t,  y(0) = 0, y′(0) = 1"
+  },
+  {
+   "method": "Properties, integral rule L{∫f}; changed numbers",
+   "q": "L{∫₀ᵗ cos 2u du}"
+  },
+  {
+   "method": "Definition, proof of L{sin at}; proofs never change",
+   "q": "Prove that L{sin at} = a/(s² + a²)"
+  },
+  {
+   "method": "Second order, undetermined coefficients, k e^(mx); changed numbers",
+   "q": "y″ + 4y′ + 4y = 3e^(−x)"
+  },
+  {
+   "method": "Second order, undetermined coefficients, constant; changed numbers",
+   "q": "y″ + 3y′ + 2y = 6"
+  }
+ ],
+ "why": "Each place took the top-chance subject allowed by the place rules, with the highest-overall form and exact or changed questions set by the exact-percentage rule. The random papers drew subjects and forms by weighted chance from the same tables, excluding the most-likely forms and one-line questions too small for their marks."
+}

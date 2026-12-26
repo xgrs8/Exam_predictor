@@ -1,0 +1,47 @@
+{
+  "t1_likely": [
+    {"method": "first-order linear ODE: integrating factor", "q": "x y′ + 3y = 12x²,  y(1) = 5"},
+    {"method": "Bernoulli equation with n = 2", "q": "y′ + 4y = 2y²"},
+    {"method": "inverse Laplace by partial fractions (distinct linear factors)", "q": "L⁻¹{(3s + 5)/(s² + 2s − 3)}"},
+    {"method": "solve 2nd-order IVP with Laplace transform", "q": "y″ − 3y′ + 2y = 4e^(−t),  y(0) = 1, y′(0) = 0"},
+    {"method": "2nd-order homogeneous, complex conjugate roots", "q": "y″ − 4y′ + 13y = 0"},
+    {"method": "prove a transform from the definition", "q": "Prove that L{sinh at} = a/(s² − a²)"}
+  ],
+  "t1_random": [
+    {"method": "direct integration with initial condition", "q": "y′ = 3e^(2x) + x,  y(0) = 1"},
+    {"method": "separable variables", "q": "y′ = x(1 + y²)"},
+    {"method": "exact differential equation", "q": "(y cos x + 2x) dx + (sin x − 3) dy = 0"},
+    {"method": "inverse Laplace by completing the square", "q": "L⁻¹{(2s + 3)/(s² + 4s + 13)}"},
+    {"method": "Laplace transform with multiplication by t and a shift", "q": "L{t e^(−2t) sin 4t}"},
+    {"method": "D-operator particular integral, forcing cos 2x", "q": "y″ + 2y′ + 5y = 10 cos 2x"}
+  ],
+  "t2_likely": [
+    {"method": "prove L{f} from the definition (constant function)", "q": "Prove that L{1} = 1/s"},
+    {"method": "prove L{f} from the definition (power function)", "q": "Prove that L{t} = 1/s²"},
+    {"method": "first shifting theorem with t^n", "q": "Find L{t³ e^t}"},
+    {"method": "shifting theorem with sine", "q": "Find L{e^(−2t) sin 5t}"},
+    {"method": "inverse Laplace by partial fractions", "q": "L⁻¹{(s + 1)/(s² − 7s + 6)}"},
+    {"method": "inverse Laplace by convolution", "q": "L⁻¹{1/(s²(s² + 1))}"},
+    {"method": "first-order linear ODE: integrating factor", "q": "y′ + y = x,  y(0) = 2"},
+    {"method": "Bernoulli equation with n = 2", "q": "y′ + 2y = 3y²"},
+    {"method": "exact differential equation", "q": "(3x² + 2y) dx + 2x dy = 0"},
+    {"method": "separable variables", "q": "y′ = xy²"},
+    {"method": "2nd-order non-homogeneous, undetermined coefficients (polynomial forcing)", "q": "y″ − 5y′ + 6y = x²"},
+    {"method": "2nd-order non-homogeneous, undetermined coefficients (exponential forcing, repeated root)", "q": "y″ + 14y′ + 49y = 4e^(5x)"}
+  ],
+  "t2_random": [
+    {"method": "Laplace of t² times exponential (shifting theorem)", "q": "Find L{t² e^(−3t)}"},
+    {"method": "Laplace of a power of t", "q": "Find L{t⁴}"},
+    {"method": "Laplace of t times sine (multiplication by t)", "q": "Find L{t sin 3t}"},
+    {"method": "Laplace of an integral (integration rule)", "q": "Find L{∫₀ᵗ cos 3u du}"},
+    {"method": "inverse Laplace by completing the square", "q": "L⁻¹{(4s + 1)/(s² + 2s + 5)}"},
+    {"method": "inverse Laplace with the integral rule", "q": "L⁻¹{2/(s(s² + 4))}"},
+    {"method": "first-order linear ODE: integrating factor", "q": "y′ − 2y = e^(3x)"},
+    {"method": "first-order linear ODE in x y′ + y form, integrating factor", "q": "x y′ + y = 3x,  y(1) = 2"},
+    {"method": "separable variables", "q": "e^y y′ = 2x"},
+    {"method": "exact differential equation", "q": "(2xy + 1) dx + (x² − 1) dy = 0"},
+    {"method": "D-operator particular integral, exponential forcing", "q": "(D² − 4D + 3)y = e^(2x)"},
+    {"method": "D-operator particular integral, sine forcing (Theorem III)", "q": "(D² + 4)y = 8 sin x"}
+  ],
+  "why": "Both templates were built from the typed questions in lectures.md: the likely papers reuse the lecture and sheet examples that recur across topics (integrating factor, Bernoulli, exact, Laplace proofs and inverse transforms, Laplace ODEs, undetermined coefficients), while the random papers keep the same question types but change the numbers, functions and forcing terms. Each topic appears once per paper so no question is repeated, and the 12-part papers pair two parts from each of the six topic slots."
+}

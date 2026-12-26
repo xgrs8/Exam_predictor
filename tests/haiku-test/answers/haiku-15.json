@@ -1,0 +1,155 @@
+{
+ "t1_likely": [
+  {
+   "method": "Integrating factor, first order linear x y′ + a y = f(x), new numbers",
+   "q": "x y′ + 3y = 12x²,  y(1) = 2"
+  },
+  {
+   "method": "Inverse Laplace, completing the square (ps + q)/(s² + bs + c), new numbers",
+   "q": "L⁻¹{(s − 3)/(s² + 6s + 13)}"
+  },
+  {
+   "method": "Solving D.E. by Laplace, y″ + by′ + cy = e^(kt)",
+   "q": "y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2"
+  },
+  {
+   "method": "Inverse Laplace by convolution, 1/(s²(s² + a²))",
+   "q": "L⁻¹{1/(s²(s² + 1))} by convolution"
+  },
+  {
+   "method": "D-operator, F(D){e^(ax) V}",
+   "q": "(D² + 2D − 3){e^(2x) sin x}"
+  },
+  {
+   "method": "Integrating factor, a y′ + b y = f(x), new numbers",
+   "q": "3y′ + 2y = 6e^(−x),  y(0) = 4"
+  }
+ ],
+ "t1_random": [
+  {
+   "method": "Integrating factor, P(x) y′ + 2axy = x, new numbers",
+   "q": "(x² + 3)y′ + 2xy = x,  y(0) = 1"
+  },
+  {
+   "method": "Shifting property, L{e^(at) f(t)}",
+   "q": "Find L{t³ e^(−2t)}"
+  },
+  {
+   "method": "Inverse Laplace by convolution, 1/(s(s + a))",
+   "q": "L⁻¹{1/(s(s + 3))} by convolution"
+  },
+  {
+   "method": "Inverse Laplace, N(s)/((s − a)²(s − b))",
+   "q": "L⁻¹{(s + 5)/((s − 2)²(s + 1))}"
+  },
+  {
+   "method": "Undetermined coefficients, ay″ + by′ + cy = power of x",
+   "q": "y″ − 2y′ + 5y = 5x + 3"
+  },
+  {
+   "method": "Integrating factor, cos x y′ ± sin x y = ±1, new numbers",
+   "q": "cos x · y′ − sin x · y = 1,  y(0) = 2"
+  }
+ ],
+ "t2_likely": [
+  {
+   "method": "Integrating factor, x y′ + a y = f(x), new numbers",
+   "q": "x y′ + 2y = 8x²,  y(1) = 5"
+  },
+  {
+   "method": "Inverse Laplace, completing the square (ps + q)/(s² + bs + c)",
+   "q": "L⁻¹{(2s − 5)/(s² + 2s + 10)}"
+  },
+  {
+   "method": "D-operator, F(D){e^(ax) V}",
+   "q": "(D + 4){e^(3x) x²}"
+  },
+  {
+   "method": "Solving D.E. by Laplace, y″ + by′ + cy = e^(kt)",
+   "q": "y″ − 5y′ + 6y = e^(3t),  y(0) = 0, y′(0) = −2"
+  },
+  {
+   "method": "Integrating factor, a y′ + b y = f(x), new numbers",
+   "q": "y′ + 3y = e^(−2x),  y(0) = 2"
+  },
+  {
+   "method": "Convolution, 1/(s²(s² + a²))",
+   "q": "L⁻¹{1/(s²(s² + 1))} by convolution"
+  },
+  {
+   "method": "Undetermined coefficients, ay″ + by′ + cy = power of x",
+   "q": "y″ − 5y′ + 6y = x²"
+  },
+  {
+   "method": "Inverse Laplace, N(s)/((s − a)²(s − b))",
+   "q": "L⁻¹{(2s + 1)/((s + 2)²(s − 1))}"
+  },
+  {
+   "method": "Properties, Laplace of an integral L{∫f}",
+   "q": "L{∫₀ᵗ cos 3u du}"
+  },
+  {
+   "method": "Separable, y′ = f(x)·yⁿ, new numbers",
+   "q": "y′ = 2x y²,  y(0) = 1"
+  },
+  {
+   "method": "D-operator, F(D²){sin ax or cos ax}",
+   "q": "(D² + 5){sin 4x}"
+  },
+  {
+   "method": "Solving D.E. by Laplace, y″ + by′ + cy = power of t",
+   "q": "y″ + 3y′ − 4y = t²,  y(0) = 1, y′(0) = −1"
+  }
+ ],
+ "t2_random": [
+  {
+   "method": "Integrating factor, cos x y′ ± sin x y = ±1, new numbers",
+   "q": "cos x · y′ + sin x · y = 1,  y(0) = 3"
+  },
+  {
+   "method": "Inverse Laplace, different linear factors N(s)/((s − a)(s − b))",
+   "q": "L⁻¹{(3s − 1)/(s² + s − 2)}"
+  },
+  {
+   "method": "Undetermined coefficients, ay″ + by′ + cy = k e^(mx)",
+   "q": "y″ + 14y′ + 49y = 4e^(5x)"
+  },
+  {
+   "method": "Solving D.E. by Laplace, y″ + by′ + cy = 0",
+   "q": "y″ − 2y′ + 4y = 0,  y(0) = 1, y′(0) = 2"
+  },
+  {
+   "method": "Integrating factor, P(x) y′ + 2axy = x, new numbers",
+   "q": "(x² + 1)y′ + 2xy = x,  y(0) = 2"
+  },
+  {
+   "method": "Convolution, 1/(s(s + a))",
+   "q": "L⁻¹{1/(s(s + 3))} by convolution"
+  },
+  {
+   "method": "Proof, L{f(t)/t} = ∫ F(s) ds",
+   "q": "Prove that L{f(t)/t} = ∫ₛ^∞ F(s) ds"
+  },
+  {
+   "method": "Inverse Laplace, N(s)/((s − a)(s² + b²))",
+   "q": "L⁻¹{(2s² + 5s + 1)/((s + 1)(s² + 4))}"
+  },
+  {
+   "method": "Separable, f(x)/(a + y)·y′ = g(x), new numbers",
+   "q": "cos x/(2 + y) · y′ = sin x,  y(0) = 1"
+  },
+  {
+   "method": "Simultaneous D.E. by Laplace, x′ + ay = f(t), y′ + bx = g(t)",
+   "q": "y′ + z = t,  z′ + 4y = 0,  y(0) = 1, z(0) = −1"
+  },
+  {
+   "method": "D-operator, ay″ + by′ + cy = e^(mx)",
+   "q": "y″ + 4y′ + 3y = e^(2x)"
+  },
+  {
+   "method": "Undetermined coefficients, ay″ + by′ + cy = k sin mx",
+   "q": "y″ − 5y′ + 6y = 2 sin 4x"
+  }
+ ],
+ "why": "Each place took the top-chance subject from method.md (IF and Laplace inverse/DE/convolution for the most likely papers), with the top form for changed or exact questions as the rules require. Proofs were kept out of the 10-mark Template 1 papers because the method marks them as 5-mark-only, and the random papers used forms different from the likely ones. The random subjects were drawn with weights equal to the chance column, subject to the two-per-subject limit."
+}

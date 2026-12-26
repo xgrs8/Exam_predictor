@@ -1,0 +1,47 @@
+{
+  "t1_likely": [
+    {"method": "first-order linear ODE, integrating factor", "q": "x y′ + 3y = x²,  y(1) = 2"},
+    {"method": "Bernoulli equation", "q": "y′ + y = x y³"},
+    {"method": "Laplace transform of t² f(t) (multiplying by t^n)", "q": "Find L{t² sin 2t}"},
+    {"method": "inverse Laplace, completing the square then shifting", "q": "L⁻¹{(s + 5)/(s² + 6s + 13)}"},
+    {"method": "second-order ODE solved with Laplace transform", "q": "y″ + 5y′ + 6y = 2e^(−t),   y(0) = 0,  y′(0) = 1"},
+    {"method": "D-operator, particular integral for sin forcing (Theorem III)", "q": "(D² + 2D + 5)y = 10 sin 2x"}
+  ],
+  "t1_random": [
+    {"method": "direct integration with initial condition", "q": "y′ = 6x² − 2 sin x,  y(0) = 3"},
+    {"method": "separable variables", "q": "dy/dx = x²(1 + y²)"},
+    {"method": "exact differential equation", "q": "(2xy + 1) dx + (x² + 3y²) dy = 0"},
+    {"method": "Laplace transform of an integral (division by s rule)", "q": "L{∫₀ᵗ u e^(−u) du}"},
+    {"method": "simultaneous first-order ODEs by Laplace transform", "q": "x′ + y = 0,   y′ − x = 0,   x(0) = 1,  y(0) = 2"},
+    {"method": "undetermined coefficients, cosine forcing", "q": "y″ + y = 3 cos 2x"}
+  ],
+  "t2_likely": [
+    {"method": "Laplace transform of t f(t) (differentiating the transform)", "q": "Find L{t sin 3t}"},
+    {"method": "inverse Laplace by partial fractions, distinct linear factors", "q": "L⁻¹{5/(s² − 2s − 3)}"},
+    {"method": "first-order linear ODE, integrating factor", "q": "y′ − 2y = e^(3x)"},
+    {"method": "separable variables", "q": "dy/dx = x/y²"},
+    {"method": "exact differential equation", "q": "(3x² − y) dx + (2y − x) dy = 0"},
+    {"method": "second-order homogeneous, auxiliary equation", "q": "y″ − y′ − 2y = 0,   y(0) = 1,  y′(0) = 0"},
+    {"method": "Laplace transform proof using derivative of transform", "q": "Prove that L{t sin at} = 2as/(s² + a²)²"},
+    {"method": "inverse Laplace, completing the square (shifting)", "q": "L⁻¹{(s − 1)/(s² − 4s + 13)}"},
+    {"method": "D-operator, exponential forcing (Theorem I)", "q": "(D² + 3D + 2)y = 5e^(3x)"},
+    {"method": "D-operator, sine forcing (Theorem III)", "q": "y″ + 2y′ + 2y = 4 sin x"},
+    {"method": "inverse Laplace of 1/(s(s² + a²)) via integral rule or convolution", "q": "L⁻¹{1/(s(s² + 4))}"},
+    {"method": "Bernoulli equation", "q": "y′ − y = x y²"}
+  ],
+  "t2_random": [
+    {"method": "Laplace transform, shifting property with t²", "q": "Find L{t² e^(−t)}"},
+    {"method": "inverse Laplace, partial fractions with repeated factor", "q": "L⁻¹{(s + 2)/(s²(s + 1))}"},
+    {"method": "direct integration with initial condition", "q": "y′ = e^(2x) + cos x,  y(0) = 1"},
+    {"method": "separable variables", "q": "dy/dx = y cos x"},
+    {"method": "exact differential equation", "q": "(y cos x + 2x) dx + (sin x − 3y²) dy = 0"},
+    {"method": "first-order linear ODE, integrating factor", "q": "y′ + y/x = x²,  y(1) = 0"},
+    {"method": "Laplace transform of an integral (integral rule)", "q": "L{∫₀ᵗ (u + 1) du}"},
+    {"method": "Laplace transform proof of shifting for cosine", "q": "Prove that L{e^(at) cos bt} = (s − a)/((s − a)² + b²)"},
+    {"method": "simultaneous ODEs by Laplace transform", "q": "x′ − y = e^(−t),   y′ + x = 0,   x(0) = 0,  y(0) = 1"},
+    {"method": "second-order non-homogeneous ODE by Laplace transform", "q": "y″ + 4y = 4t,   y(0) = 0,  y′(0) = 2"},
+    {"method": "D-operator, exponential times polynomial (Theorem II)", "q": "(D² − 4D + 3)y = x e^(2x)"},
+    {"method": "undetermined coefficients, cosine forcing with repeated root", "q": "y″ + 6y′ + 9y = 2 cos 3x"}
+  ],
+  "why": "I took the four topics that recur in lectures.md (first-order ODEs, Laplace transforms and their properties, inverse Laplace with partial fractions, and second-order ODEs by Laplace or D-operator) and built each paper from them. The likely papers use the textbook styles and sheet-type forms, while the random papers keep the same topics with different coefficients and forcing terms, and no question is repeated within a paper."
+}
