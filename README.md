@@ -51,7 +51,7 @@ This is what comes out at the end, for a final with 6 big questions:
 | Q5 | y″ + 4y′ + 3y = e^(2x) | D-operator | exact | 2.0% |
 | Q6 | y′ = −4x/(y e^(x²)), y(0) = 2 | Separable | new numbers | 10.9% |
 
-*Exact* means word for word from the lectures. For *new numbers* the chance belongs to the type of the question. All 4 exams with every step are on [page 9](mathematical-foundation-and-steps/09-building-the-exam.md), and you can print them from [results/](results/).
+*Exact* means word for word from the lectures. For *new numbers* the chance belongs to the type of the question. All 4 exams with every step are on [page 9](mathematical-foundation-and-steps/09-building-the-exam.md), and you can print every exam from [exams/](exams/).
 
 ## The idea in one minute
 
@@ -97,6 +97,7 @@ In a hurry? Read pages 1, 7, 9 and 12.
 |---|---|
 | [mathematical-foundation-and-steps/](mathematical-foundation-and-steps/) | the 17 pages above and the formula sheet |
 | [data/](data/) | all numbers as CSV tables: subjects, questions, forms, exams, tests |
+| [exams/](exams/) | **all templates and exam questions**: the 3 templates, the 7 practice exams with answers, and the questions of the 12 old exams |
 | [results/](results/) | the finished files: 5 Excel files, the practice exams and their answers as PDF |
 | [tests/](tests/) | the experiments behind every number inside the formulas, and the whole [test with 20 Haikus](tests/haiku-test/) |
 | [index.html](index.html) | the 3D graph |

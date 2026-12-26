@@ -14,6 +14,8 @@ These are the files that a student gets. Read them in this order.
 | [8-fixed-template-exams.pdf](8-fixed-template-exams.pdf) | 3 more exams (5, 6 and 7), where every place has its own subject ([page 17](../mathematical-foundation-and-steps/17-the-fixed-template.md)) |
 | [9-fixed-template-answers.pdf](9-fixed-template-answers.pdf) | their answers |
 
+Every exam as its own PDF, and all questions to read online: [exams/](../exams/).
+
 The Excel files calculate with real formulas, not with fixed numbers. So you can change a number and see what happens.
 
 How to learn with them:
