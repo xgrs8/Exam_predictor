@@ -10,7 +10,7 @@ So the goal is not to say "question 90 will come". The goal is to say "question 
 
 ## The course
 
-Engineering Mathematics I, first year. It teaches differential equations and the Laplace transform.
+Engineering Mathematics I, second year. It teaches differential equations and the Laplace transform.
 
 | What we have | How much |
 |---|---:|
